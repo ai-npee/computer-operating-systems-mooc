@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\fontsize{8}{10}\selectfont,box/.style={draw,align=center,inner sep=3pt,minimum height=.52cm}]
+\draw[rounded corners](2.55,-.15)rectangle(4.75,2.88);\node at(3.65,1.37){内存};
+\draw[rounded corners](8.76,-.15)rectangle(10.97,2.88);\node at(9.87,1.37){内存};
+\foreach \y/\t in {2.12/输入,.50/输出}{
+\node[box](d\t)at(1.53,\y){\t 设备};\node[box,fill=MOOCTint,rounded corners](a\t)at(3.65,\y){\t 缓冲区1};\node[box,fill=MOOCTint,rounded corners](b\t)at(9.87,\y){\t 缓冲区2};}
+\draw(6.83,2.92)ellipse(1.48 and .17);\draw(5.35,2.92)--(5.35,-.23);\draw(8.31,2.92)--(8.31,-.23);
+\foreach\y in{-.23,1.36}{\draw[dashed](5.35,\y)arc[start angle=180,end angle=0,x radius=1.48,y radius=.13];\draw(5.35,\y)arc[start angle=180,end angle=360,x radius=1.48,y radius=.13];}
+\foreach\y/\t in{2.12/输入,.50/输出}{
+\node[inner sep=0pt](w\t)at(6.58,\y){\begin{tabular}{|c|}\hline 作业1\t\\\hline$\cdots$\\\hline 作业$n$\t\\\hline\end{tabular}};\node[text=MOOCBlue,align=center]at(7.98,\y){\t\\井};}
+\draw[->](d输入)--(a输入);\draw[->](a输入)--(w输入);\draw[->](w输入)--(b输入);
+\draw[<-](d输出)--(a输出);\draw[->](w输出.west)--(a输出.east);\draw[->](b输出.west)--(w输出.east);
+\node[box,fill=MOOCTint,rounded corners](p)at(12.27,1.36){井管理\\程序};\node[box,rounded corners](j)at(12.27,-.8){运行的作业};
+\draw[->](b输入)--(p);\draw[->](p)--(b输出);\draw[<->](p.south)--(j.north);
+\node[box,fill=MOOCTint,rounded corners](ip)at(1.53,3.57){输入进程};\node[box,fill=MOOCTint,rounded corners](op)at(1.53,-1.15){输出进程};
+\draw[->,line width=.8pt](ip)--(d输入);\draw[->,line width=.8pt](op)--(d输出);
+\draw[dashed,rounded corners](.48,1.72)rectangle(5.35,2.52);\draw[dashed,rounded corners](.48,.10)rectangle(5.35,.90);
+\end{tikzpicture}

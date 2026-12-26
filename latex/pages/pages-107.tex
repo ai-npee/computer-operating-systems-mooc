@@ -1,0 +1,34 @@
+\MOOCPage{107}
+\fontsize{9.6bp}{13.7bp}\selectfont
+\noindent 1，2，3，4，5的顺序到达。请说明分别采用FCFS、RR（时间片为1）、SJF及非抢占式优先级调度算法时，这些作业的执行情况（优先级的高低顺序依次为1到5）。针对上述每种调度算法，给出平均周转时间和平均带权周转时间。
+\MOOCTabCaption{3-3}{作业执行时间表}
+\begin{center}\begin{tikzpicture}[x=.324\linewidth,y=-.39cm,font=\small]
+\fill[blue!48!gray](0,0)rectangle(3,1);\foreach\x/\s in {.5/作业,1.5/执行时间,2.5/优先级}\node[white,font=\small\bfseries]at(\x,.5){\s};
+\foreach\x in {1,2}\draw[blue!40!gray,thin](\x,0)--(\x,6);\foreach\y in {2,3,4,5,6}\draw[blue!40!gray,thin](0,\y)--(3,\y);
+\foreach\i/\a/\b in {1/10/3,2/1/1,3/2/3,4/1/4,5/5/2}{\node at(.5,\i+.5){\i};\node at(1.5,\i+.5){\a};\node at(2.5,\i+.5){\b};}
+\end{tikzpicture}\end{center}
+\MOOCQuestion{21}{\MOOCTerm{（考研真题）}将一组进程分为4类，如图3-23所示。各类进程之间采用优先级调度算法，而各类进程的内部采用RR调度算法。请简述$\mathrm P_1,\mathrm P_2,\mathrm P_3,\mathrm P_4,\mathrm P_5,\mathrm P_6,\mathrm P_7,\mathrm P_8$进程的调度过程。}
+\begin{center}\input{pages/figures/p128-fig01.tex}
+\MOOCFigCaption{3-23}{进程分类图}\end{center}
+\MOOCQuestion{22}{由5个进程组成进程集合$\mathrm P=\{\mathrm P_0,\mathrm P_1,\mathrm P_2,\mathrm P_3,\mathrm P_4\}$，且系统中有3类资源A，B，C，假设在某时刻有表3-4所示的进程资源分配情况。}
+\MOOCTabCaption{3-4}{进程资源分配情况}
+\begin{center}\begin{tikzpicture}[x=.243\linewidth,y=-.38cm,font=\small,every node/.style={inner sep=1pt,align=center}]
+\fill[blue!48!gray](0,0)rectangle(4,2);\foreach\x/\s in {1.5/Allocation,2.5/Max,3.5/Available}{\node[white,font=\small\bfseries]at(\x,.5){\s};\node[white,font=\small\bfseries]at(\x,1.5){A\quad B\quad C};}
+\node[white,font=\small\bfseries]at(.5,1){进程};\foreach\x in {1,2,3}\draw[blue!40!gray,thin](\x,0)--(\x,7);
+\draw[blue!40!gray,thin](1,1)--(4,1);\foreach\y in {3,4,5,6}\draw[blue!40!gray,thin](0,\y)--(3,\y);\draw[blue!45!gray](0,7)--(4,7);
+\foreach\y/\i/\a/\b in {2.5/0/{0\quad0\quad3}/{0\quad0\quad4},3.5/1/{1\quad0\quad0}/{1\quad7\quad5},4.5/2/{1\quad3\quad5}/{2\quad3\quad5},5.5/3/{0\quad0\quad2}/{0\quad6\quad4},6.5/4/{0\quad0\quad1}/{0\quad6\quad5}}{\node at(.5,\y){P$_{\i}$};\node at(1.5,\y){\a};\node at(2.5,\y){\b};}
+\node at(3.5,4.5){$x\quad y\quad z$};
+\end{tikzpicture}\end{center}
+请问当$x,y,z$取下列值时，系统是否处于安全状态？
+
+（1）1,4,0；（2）0,6,2；（3）1,1,1；（4）0,4,7。
+\MOOCExerciseType{三、综合应用题}
+\MOOCQuestion{23}{\MOOCTerm{（考研真题）}假设系统中有下述3种解决死锁的方法：}
+
+（1）银行家算法；
+
+（2）检测死锁，终止处于死锁状态的进程，释放该进程所占有的资源；
+
+（3）资源预分配。
+
+简述上述哪种方法允许最大的并发性？请按“并发性”从大到小对上述3种方法进行排序。

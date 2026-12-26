@@ -1,0 +1,10 @@
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,font=\songti\fontsize{6.4bp}{7.3bp}\selectfont,box/.style={draw,minimum width=15mm,minimum height=4.8mm,inner sep=0pt}]
+\foreach \y/\t in {53/内存,48.2/设备,43.4/文件,38.6/进程}{\node[box]at(0,\y){\t};}
+\foreach \y/\t/\id in {58/内存表/m,48.2/设备表/d,38.6/文件表/f}{\node[box](\id)at(29,\y){\t};}
+\draw[->](7.5,53)--(14,53)|-(m.west);\draw[->](7.5,48.2)--(d.west);\draw[->](7.5,43.4)--(14,43.4)|-(f.west);
+\foreach \y/\t/\id in {25/进程1/p1,20.2/进程2/p2,15.4/进程3/p3,0/{进程$n$}/pn}{\node[box,fill=MOOCBlue!22](\id)at(29,\y){\t};}
+\draw[->](7.5,38.6)--(10,38.6)|-(p1.west);\node[text=MOOCBlue]at(29,7.5){$\vdots$};
+\node[draw,minimum height=9.5mm,minimum width=12mm](r1)at(60,38.6){进程1};\node[draw,minimum height=9.5mm,minimum width=12mm](rn)at(60,15.4){进程$n$};
+\draw[->](p1.east)--(46,25)|-(r1.west);\draw[->](pn.east)--(46,0)|-(rn.west);\node at(60,29){$\vdots$};
+\node at(62,46.5){进程实体及所用资源列表};\node at(62,23){进程实体及所用资源列表};
+\end{tikzpicture}\MOOCFigCaption{2-10}{OS控制表的一般结构}\end{center}

@@ -1,0 +1,46 @@
+\MOOCPage{330}
+\MOOCDense
+\noindent 服务队列排队。与此同时，系统将所有已服务事件的标号保留，并形成一个称为事件计数的栈E。实际上，E是保存已出现的某特定类型事件标号计数的对象（object），其初值为0，当前值是栈顶的标号。对于事件计数，有下面3种操作。
+
+\MOOCTerm{（1）await(E,V)。}
+
+每当进程要进入临界区之前，先执行await(E,V)操作，如果E$\!<$V，则将执行进程插入EQ队列，并重新调度；否则进程继续执行。await(E,V)操作可描述如下：
+\par\noindent\colorbox{MOOCTint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\fontsize{9.1bp}{12.4bp}\selectfont
+\begin{tabular}{@{}rl@{}}
+1 & await(E,V) \{\\
+2 & \quad if（E$<$V）\{\\
+3 & \qquad i=EP;\\
+4 & \qquad stop();\\
+5 & \qquad i->status="block";\\
+6 & \qquad i->sdata=EQ;\\
+7 & \qquad insert(EQ,i);\\
+8 & \qquad scheduler();\\
+9 & \quad \}\\
+10 & \qquad else continue;\\
+11 & \}
+\end{tabular}}}\par
+\MOOCTerm{（2）advance(E)。}
+
+每当进程退出临界区时，应执行advance(E)操作，使E值增1。如果EQ队列不空，则进一步检查队首进程的V值；若E=V，则唤醒该进程。advance(E)操作可描述如下：
+\par\noindent\colorbox{MOOCTint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\fontsize{9.1bp}{12.4bp}\selectfont
+\begin{tabular}{@{}rl@{}}
+1 & advance(eventcount E) \{\\
+2 & \quad E=E+1;\\
+3 & \quad if (EQ$<>$NIL) \{\\
+4 & \qquad V=inspect(EQ,1);\\
+5 & \qquad if (E==V) wakeup(EQ,1);\\
+6 & \quad \}\\
+7 & \}
+\end{tabular}}}\par
+进程执行临界区的操作序列如下：
+\par\noindent\colorbox{MOOCTint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\fontsize{9.1bp}{12.4bp}\selectfont
+\begin{tabular}{@{}rl@{}}
+1 & await(E,V);\\
+2 & Access the critical resources;\\
+3 & advance(E);
+\end{tabular}}}\par
+\MOOCTerm{（3）read(E)。}
+
+read(E)操作表示返回E的当前值，将其提供给进程参考，以决定是否要转去处理其他事件。如果设计得当，则允许await、advance和read这3个操作在同一事件上并发执行，但是定序器必须互斥使用。
+\MOOCSubsection{10.4.6}{面包房算法}
+面包房算法是最早的分布式同步算法，该算法利用事件排序的方法对要求访问临界资源的全部事件进行排序，按照FCFS原则对事件进行处理。该算法可以被非常直观地类比为顾客去面包店采购这样的场景：假设有$n$位顾客要进入面包店采购，但面包店同一时间只能接待一位顾客，因此安排他们按照次序在前台登记一个签到号码，签到号码逐次加1；顾客根据签到号码由

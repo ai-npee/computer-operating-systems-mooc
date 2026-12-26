@@ -1,0 +1,10 @@
+\begin{center}\resizebox{.71\linewidth}{!}{\begin{tikzpicture}[x=5.5mm,y=4.4mm,font=\small]
+\fill[MOOCTint](2.5,-8.5)rectangle(3.5,.5);
+\draw(2.5,-8.5)rectangle(3.5,.5);
+\foreach\y in{-.5,-1.5,-2.5,-3.5,-4.5,-5.5,-6.5,-7.5}\draw(2.5,\y)--(3.5,\y);
+\foreach\x/\a/\b in{0/M/7,1/E/4,2/G/5,3/A/1,4/B/2,5/U/8,6/C/3,7/K/6}{\node[text=MOOCBlue]at(\x,1){\a};\node[text=MOOCBlue]at(\x,0){\b};}
+\foreach\y/\a/\b/\c/\d/\e/\f/\g/\h in{-1/p/l/e/a/s/e/t/r,-2/a/n/s/f/e/r/o/n,-3/e/m/i/l/l/i/o/n,-4/d/o/l/l/a/r/s/t,-5/o/m/y/s/w/i/s/s,-6/b/a/n/k/a/c/c/o,-7/u/n/t/s/i/x/t/w,-8/o/t/w/o/a/b/c/d}{
+\foreach\x/\t in{0/\a,1/\b,2/\c,3/\d,4/\e,5/\f,6/\g,7/\h}\node at(\x,\y){\t};}
+\node[text=MOOCBlue,anchor=north west]at(10,1.35){明文};\node[align=left,anchor=north west]at(10,.45){Please transfer one\\million dollars to my\\Swiss Bank account six\\two two $\cdots$};
+\node[text=MOOCBlue,anchor=north west]at(10,-4.35){密文};\node[align=left,anchor=north west]at(10,-5.25){AFLLSKSOSELAWAIA\\TOOSSCTCLNMOMANT\\ESIL YNTWRNNTSOWD\\FAEDOBNO $\cdots$};
+\end{tikzpicture}}\end{center}

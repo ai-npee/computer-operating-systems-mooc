@@ -1,0 +1,19 @@
+\MOOCFrontPage{projectinfo}{2}{开源信息与交流}
+\begingroup
+\input{front/project-info/settings.tex}
+\definecolor{InfoText}{HTML}{243039}\definecolor{InfoLabel}{HTML}{515C66}\definecolor{InfoLink}{HTML}{1B5777}
+\def\InfoURL#1{\edef\InfoExpanded{\noexpand\nolinkurl{#1}}\InfoExpanded}
+\setmonofont{Latin Modern Mono}
+\ifdefined\thispdfpagelabel\thispdfpagelabel{开源信息与交流}\fi
+\newsavebox{\MOOCInfoRepoBox}\begin{lrbox}{\MOOCInfoRepoBox}\begin{minipage}{137.6mm}\centering
+{\color{InfoLabel}\heiti\fontsize{13bp}{17bp}\selectfont GitHub 源码\par}\vspace{1.1mm}
+{\color{InfoLink}\fontsize{10.5bp}{14bp}\selectfont\InfoURL{\BookInfoRepoURL}\par}\end{minipage}\end{lrbox}
+\null\begin{tikzpicture}[remember picture,overlay,shift={(current page.north west)},x=1mm,y=-1mm]
+\node[anchor=north,inner sep=0] at(92.5,68){\begin{minipage}{139mm}\centering\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+{\color{InfoText}\heiti\fontsize{21bp}{26bp}\selectfont 开源信息与交流\par}\vspace{10mm}
+\href{\BookInfoRepoURL}{\XeTeXLinkBox{\usebox{\MOOCInfoRepoBox}}}\par\vspace{10mm}
+\href{\BookInfoJoinURL}{\XeTeXLinkBox{\input{front/project-info/book-info-qq-vector.tex}}}\par\vspace{2.6mm}
+{\color{InfoText}\fontsize{12bp}{16bp}\selectfont QQ群号：\BookInfoQQGroup\par}\vspace{1.4mm}
+{\color{InfoLink}\fontsize{10.5bp}{14bp}\selectfont\href{\BookInfoJoinURL}{\InfoURL{\BookInfoJoinURL}}\par}
+\end{minipage}};
+\end{tikzpicture}\endgroup

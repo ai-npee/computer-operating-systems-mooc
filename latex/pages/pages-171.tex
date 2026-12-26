@@ -1,0 +1,29 @@
+\MOOCPage{171}
+\MOOCTabCaption{5-2}{段表}
+\noindent{\arrayrulecolor{MOOCBlue}\renewcommand{\arraystretch}{1.16}\begin{tabular}{@{}>{\centering\arraybackslash}p{.31\linewidth}|>{\centering\arraybackslash}p{.31\linewidth}|>{\centering\arraybackslash}p{.31\linewidth}@{}}
+\rowcolor{MOOCBlue}\textcolor{white}{\bfseries 段号}&\textcolor{white}{\bfseries 内存起始地址}&\textcolor{white}{\bfseries 段长}\\\hline
+0&50K&10KB\\\hline 1&60K&3KB\\\hline 2&70K&5KB\\\hline 3&120K&8KB\\\hline 4&150K&4KB\\\hline
+\end{tabular}}\par
+\MOOCExerciseType{三、综合应用题}
+\MOOCQuestion{18}{\MOOCTerm{（考研真题）}某系统采用动态分区分配方式管理内存，内存空间为640KB，低端40KB存放OS。系统为用户作业分配空间时，从低地址区开始。针对下列作业请求序列，画图表示使用首次适应算法进行内存分配和回收后内存的最终映像。作业请求序列如下：}
+作业1申请200KB，作业2申请70KB；
+
+作业3申请150KB，作业2释放70KB；
+
+作业4申请80KB，作业3释放150KB；
+
+作业5申请100KB，作业6申请60KB；
+
+作业7申请50KB，作业6释放60KB。
+\MOOCQuestion{19}{某OS采用分段存储管理方式，用户区内存为512KB，空闲块链入空闲块表，分配时截取空闲块的前半部分（小地址部分）。初始时全部空闲。执行申请、释放操作序列request（300KB）、request（100KB）、release（300KB）、request（150KB）、request（50KB）、request（90KB）后：}
+（1）若采用首次适应算法，则空闲块表中有哪些空闲块（指出大小及起始地址）？
+
+（2）若采用最佳适应算法，则空闲块表中有哪些空闲块（指出大小及起始地址）？
+
+（3）若随后又要申请80KB，则针对上述两种情况会产生什么后果？这说明了什么问题？
+\MOOCQuestion{20}{某系统的空闲分区如表5-3所示，采用可变分区分配策略处理作业。现有作业序列96KB、20KB、200KB，若采用首次适应算法和最佳适应算法来处理这些作业序列，则哪种算法能满足该作业序列的请求？为什么？}
+\MOOCTabCaption{5-3}{空闲分区表}
+\noindent{\arrayrulecolor{MOOCBlue}\renewcommand{\arraystretch}{1.16}\begin{tabular}{@{}>{\centering\arraybackslash}p{.31\linewidth}|>{\centering\arraybackslash}p{.31\linewidth}|>{\centering\arraybackslash}p{.31\linewidth}@{}}
+\rowcolor{MOOCBlue}\textcolor{white}{\bfseries 分区号}&\textcolor{white}{\bfseries 分区大小}&\textcolor{white}{\bfseries 分区起始地址}\\\hline
+1&32KB&100K\\\hline 2&10KB&150K\\\hline 3&5KB&200K\\\hline 4&218KB&220K\\\hline 5&96KB&530K\\\hline
+\end{tabular}}\par

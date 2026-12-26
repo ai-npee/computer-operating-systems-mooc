@@ -1,0 +1,8 @@
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,font=\songti\fontsize{6.7bp}{7.4bp}\selectfont,c/.style={draw,circle,minimum size=9.5mm,inner sep=0pt}]
+\foreach \x/\y/\t/\n in {0/0/阻塞/B,17/24/就绪/R,34/0/执行/E}{\node[c,fill=MOOCBlue!23](\n)at(\x,\y){\t};}
+\draw[->](B)--node[sloped,above]{I/O完成}(R);
+\draw[->](R.290)--node[sloped,below,inner sep=.3mm]{进程调度}(E.132);
+\draw[->](E.110)--node[sloped,above]{时间片完}(R.311);
+\draw[->](E)--node[below]{I/O请求}(B);
+
+\end{tikzpicture}\MOOCFigCaption{2-6}{进程的3种基本状态及其转换关系}\end{center}

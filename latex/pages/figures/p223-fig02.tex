@@ -1,0 +1,36 @@
+\begin{tikzpicture}[x=1cm,y=.9cm,>=Stealth,font=\fontsize{8}{10}\selectfont,box/.style={draw,minimum height=.65cm,align=center,inner sep=2pt},arr/.style={->},band/.style={draw,fill=MOOCTint}]
+\node[box,minimum width=11.4cm,minimum height=.94cm](app)at(5.7,7.9){应用程序};
+\node[box,minimum width=1.25cm](file)at(1.13,6.55){文件\\系统};
+\node[box,minimum width=1.25cm](mem)at(2.7,6.55){虚拟内存\\管理};
+\draw[band](0,5.7)rectangle(3.75,5.79);
+\draw[band](4.28,5.7)rectangle(7.93,5.79);
+\draw[band](8.28,5.7)rectangle(11.02,5.79);
+\draw[arr](1.13,7.38)--(file);\draw[arr](2.7,7.38)--(mem);
+\draw[arr](file)--(1.13,5.79);\draw[arr](mem)--(2.7,5.79);
+\foreach \x in {3.55,6.1,9.65}{\draw[arr](\x,7.38)--(\x,5.79);}
+\node[box,minimum width=3.75cm](m1)at(1.875,4.29){块设备管理};
+\node[box,minimum width=3.65cm](m2)at(6.105,4.29){流设备管理};
+\node[box,minimum width=2.74cm](m3)at(9.65,4.29){网络通信软件};
+\draw[arr](1.875,5.7)--(m1);\draw[arr](6.105,5.7)--(m2);\draw[arr](9.65,5.7)--(m3);
+\node[align=left]at(1.04,5.34){块设备接口};\node[align=left]at(2.72,5.18){打开/关闭\\读/写};
+\node[align=left]at(5.24,5.34){流设备接口};\node[align=left,font=\fontsize{7}{7.8}\selectfont]at(6.86,5.24){打开/关闭\\取/放\\io\_control};
+\node[align=left]at(8.92,5.16){网络通信\\接口};\node[align=left,font=\fontsize{7}{7.8}\selectfont]at(10.38,5.24){打开/关闭\\读/写\\发送/接收};
+\draw[band](0,1.14)rectangle(11.12,1.24);
+\foreach \id/\x/\dev/\mgr in {a/.85/CD-ROM/m1,b/2.9/硬盘/m1,c/5.2/键盘/m2,d/7.0/打印机/m2,e/9.65/网络/m3}{
+\node[box,minimum width=1.6cm](d\id)at(\x,3.42){\dev\\驱动程序};
+\node[box,minimum width=1.64cm](i\id)at(\x,2.23){\dev\\中断处理程序};
+\node[box,minimum width=1.35cm](c\id)at(\x,.35){\dev\\控制器};
+\draw[arr](\x,3.92)--(d\id);\draw[arr](d\id)--(i\id);\draw[arr](i\id)--(\x,1.24);
+\draw[arr](\x,1.14)--(c\id);
+}
+\foreach\x in{4.02,8.32,10.91}{\foreach\y in {3.42,2.23,.35}{\node at(\x,\y){$\cdots$};}}
+\foreach \id/\x/\text in {a/.85/{CD-ROM\\驱动器},b/2.9/{硬盘\\驱动器},c/5.2/键盘,d/7.0/打印机,e/9.65/网络}{
+\node[draw,circle,minimum size=.98cm,inner sep=0pt,align=center](z\id)at(\x,-.93){\text};\draw[arr](c\id)--(z\id);}
+\draw(11.52,8.42)--(11.6,8.42)--(11.6,7.9)--(11.68,7.9)--(11.6,7.9)--(11.6,7.38)--(11.52,7.38);\node[text=MOOCBlue,anchor=west]at(11.72,7.9){用户层软件};
+\node[text=MOOCBlue,anchor=west]at(11.55,5.75){I/O系统接口};
+\draw(11.38,5.48)--(11.46,5.48)--(11.46,4.72)--(11.54,4.72)--(11.46,4.72)--(11.46,4.04)--(11.38,4.04);\node[text=MOOCBlue,anchor=west]at(11.55,4.72){与设备无关的I/O软件};
+\draw(11.38,3.91)--(11.46,3.91)--(11.46,3.42)--(11.54,3.42)--(11.46,3.42)--(11.46,2.93)--(11.38,2.93);\node[text=MOOCBlue,anchor=west]at(11.55,3.42){设备驱动程序};
+\draw(11.38,2.72)--(11.46,2.72)--(11.46,2.23)--(11.54,2.23)--(11.46,2.23)--(11.46,1.74)--(11.38,1.74);\node[text=MOOCBlue,anchor=west]at(11.55,2.23){中断处理程序};
+\node[text=MOOCBlue,anchor=west]at(11.55,1.19){软件/硬件接口};
+\draw(11.38,1.04)--(11.46,1.04)--(11.46,.15)--(11.54,.15)--(11.46,.15)--(11.46,-.73)--(11.38,-.73);\node[text=MOOCBlue,anchor=west]at(11.55,.35){设备控制器};
+\end{tikzpicture}

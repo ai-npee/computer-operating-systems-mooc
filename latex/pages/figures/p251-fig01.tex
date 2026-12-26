@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1cm,y=.74cm,>=Stealth,font=\fontsize{8}{10}\selectfont,box/.style={draw,rounded corners,align=center,inner sep=3pt,minimum height=.61cm}]
+\draw(2.35,2.95)ellipse(1.18 and .37);\draw(1.17,2.95)--(1.17,6.48);\draw(3.53,2.95)--(3.53,6.48);\draw(2.35,6.48)ellipse(1.18 and .37);
+\foreach\y/\rad in{2.95/.37,4.14/.25,5.29/.29}{\draw[dashed](1.17,\y)arc[start angle=180,end angle=0,x radius=1.18,y radius=\rad];\draw(1.17,\y)arc[start angle=180,end angle=360,x radius=1.18,y radius=\rad];}
+\node at(2.35,5.85){输入井};\node at(2.35,3.55){输出井};
+\node[box,fill=MOOCTint,minimum height=1.98cm](c1)at(.28,4.85){通\\道};
+\node[box,fill=MOOCTint,minimum height=1.98cm](c2)at(4.44,4.85){通\\道};
+\foreach \id/\y in {1/5.57,n/4.15}{
+\node[box](i\id)at(-1.47,\y){输入设备\id};\node[box](o\id)at(6.13,\y){输出设备\id};
+\draw[->](i\id.east)--(.03,\y);\draw[->](4.69,\y)--(o\id.west);}
+\node at(-1.47,4.86){\vdots};\node at(6.13,4.86){\vdots};
+\draw[->](.53,5.57)--(1.17,5.57);\draw[->](3.53,4.13)--(4.16,4.13);
+\node[box,fill=MOOCTint,minimum width=1.98cm](c)at(2.35,1.85){通道};\draw[->](c.north)--(2.35,2.58);
+\draw(-1.8,-.1)rectangle(6.45,.96); \node at(2.35,.43){主机};
+\node[box](in)at(-.09,.43){输入进程};\node[box](out)at(4.87,.43){输出进程};\fill[gray!85!black](2.35,1.43)--(2.48,1.28)--(2.40,1.28)--(2.40,1.13)--(2.48,1.13)--(2.35,.97)--(2.22,1.13)--(2.30,1.13)--(2.30,1.28)--(2.22,1.28)--cycle;
+\end{tikzpicture}

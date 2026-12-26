@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\fontsize{8}{10}\selectfont,box/.style={draw,minimum width=2.93cm,minimum height=.55cm,inner sep=2pt}]
+\node[box](a)at(0,2.20){用户工作区};
+\node[box](b)at(0,1.12){系统缓冲区};
+\node[box](c)at(0,0){外设};
+\draw[->](c)--node[right]{100}(b);\draw[->](b)--node[right]{5}(a);
+\draw[->](.46,2.48)arc[start angle=0,end angle=180,radius=.52cm];\node at(0,2.76){90};
+\end{tikzpicture}

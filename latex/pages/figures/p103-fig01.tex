@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1cm,y=.68cm,>=stealth,every node/.style={font=\scriptsize,inner sep=1pt,align=center}]
+\draw[->](2.4,0)--(7,0) node[midway,above]{时间};
+\foreach \s/\e/\w in {3.3/5.8/6.95}{\draw[fill=blue!14](\s,-1.65)rectangle(\e,-1.4);\draw(\e,-1.65)rectangle(\w,-1.4);\begin{scope}\clip(\e,-1.65)rectangle(\w,-1.4);\foreach \x in {5.5,5.62,...,7.1}\draw[thin](\x,-1.65)--++(.2,.26);\end{scope}
+\draw[<-](\s,-1.4)--++(0,.4) node[above]{分配给进程的\\时间片};\draw[<-](\e,-1.4)--++(0,.4)node[above]{交互结束};
+\draw[->](\s,-1.95)--(\e,-1.95)node[midway,below]{响应时间$s_a$};\draw[<->](\e,-1.95)--(\w,-1.95)node[midway,below]{$q-s_a$};\draw[<->](\s,-2.7)--(\w,-2.7)node[midway,below]{时间片$q$};}
+\node at (4.8,-3.55){（a）时间片大于典型交互的时间};
+\draw[fill=blue!14](.4,-5.45)rectangle(9.3,-5.2);
+\draw[fill=white](3.9,-5.45)rectangle(7.45,-5.2);\begin{scope}\clip(3.9,-5.45)rectangle(7.45,-5.2);\foreach \x in {3.6,3.72,...,7.5}\draw[thin](\x,-5.45)--++(.21,.26);\end{scope}
+\foreach \x/\s in {.4/{分配给进程的\\时间片},3.9/进程被抢占,7.45/{分配给进程的\\时间片},9.3/交互完成}{\draw[<-](\x,-5.2)--++(0,.42)node[above]{\s};}
+\draw[<->](.4,-5.8)--(3.9,-5.8)node[midway,below]{时间片$q$};\draw[<->](3.9,-5.8)--(7.45,-5.8)node[midway,below]{其他进程运行};\draw[<->](.4,-6.62)--(9.3,-6.62)node[midway,below]{响应时间$s_b$};
+\node at (4.8,-7.45){（b）时间片小于典型交互的时间};
+\end{tikzpicture}

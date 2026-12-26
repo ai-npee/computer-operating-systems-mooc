@@ -1,0 +1,12 @@
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,font=\songti\fontsize{6.6bp}{7.7bp}\selectfont]
+\fill[MOOCBlue!22](24,0)rectangle(123,16);
+\draw[dashed,thin](24,0)rectangle(123,16) (24,19)rectangle(123,35);
+\draw[dashed](22,17.7)--(139,17.7);
+\node[anchor=west]at(26,32){用户程序};\node[anchor=west]at(26,13){内核};
+\foreach \x/\y/\t in {41/26/执行用户程序,68/26/调用系统调用,109/26/从系统调用返回,87/5/执行系统调用}
+{\node[draw,inner xsep=2mm,minimum height=4.6mm](b\x) at(\x,\y){\t};}
+\draw[->](b41)--(b68);\draw[->](b68.south)--(b87.north west);\draw[->](b87.north east)--(b109.south);
+\node[align=center]at(70,12){陷入\\模式位=0};\node[align=center]at(108,12){返回\\模式位=1};
+\node[align=center]at(133,27){用户态\\（模式位=1）};\node[align=center]at(133,8){内核态\\（模式位=0）};
+\node[align=center,fill=MOOCBlue!14,inner sep=1.2mm]at(10,6){处理机的双重\\工作模式};
+\end{tikzpicture}\MOOCFigCaption{1-8}{用户态到内核态的切换}\end{center}

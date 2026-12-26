@@ -1,0 +1,15 @@
+\MOOCPage{202}
+之，是驱动I/O设备工作的驱动程序。
+
+\MOOCTerm{（4）中断处理程序}，用于保存被中断进程的CPU现场环境，保存完成后转入相应的中断处理程序处理中断，处理完成后再恢复被中断进程的CPU现场环境，最后返回被中断进程。
+\par\noindent{\centering\resizebox{.57\linewidth}{!}{\input{pages/figures/p223-fig01}}
+\MOOCFigCaption{7-2}{I/O系统的层次结构}}
+\MOOCLead{2}{I/O 系统的模型}
+为了能更清晰地描述I/O系统中主要模块之间的关系，这里进一步介绍I/O系统的模型，即I/O系统中各种I/O模块之间的层次视图，如图7-3所示。
+\par\noindent{\centering\resizebox{.94\linewidth}{!}{\input{pages/figures/p223-fig02}}
+\MOOCFigCaption{7-3}{I/O系统中各种I/O模块之间的层次视图}}
+\MOOCTerm{（1）I/O系统的上/下接口。}
+
+\MOOCTerm{\MOOCCirc{1} I/O系统接口。}上接口是I/O系统接口，它是I/O系统与上层系统之间的接口，向上层系统提供对设备进行操作的抽象I/O命令，以方便上层系统对设备进行使用。有不少OS在用户层提供了与I/O操作有关的库函数供用户使用。在上层系统中有文件系统、虚拟存储器系统以及用户进程等。
+
+\MOOCTerm{\MOOCCirc{2} 软件/硬件接口。}下接口是软件/硬件接口。它的上面是中断处理程序和用于不同设备的设备驱动程序。它的下面是各种设备的控制器，如CD-ROM控制器、硬盘控制器、键盘控制

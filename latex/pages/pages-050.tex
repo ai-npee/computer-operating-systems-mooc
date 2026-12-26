@@ -1,0 +1,13 @@
+\MOOCPage{50}
+\MOOCTerm{（1）线性方式。}将系统中所有的PCB都组织在一张线性表中，将该表的起始地址存放在内存的一个专用区域中。该方式实现简单且开销小，但每次查找时都需要扫描整张表，因此适合进程数目不多的系统。图2-11所示为PCB线性表示意。
+
+\MOOCTerm{（2）链接方式。}通过PCB中的链接字，将具有相同状态的进程的PCB分别链接成一个队列。这样即可形成就绪队列、若干个阻塞队列和空闲队列等。对就绪队列而言，其往往会按进程的优先级将PCB从高到低进行排列，即将优先级高的进程的PCB排在队列的前面。同样，也可根据阻塞原因的不同，把处于阻塞状态的进程的PCB排成多个阻塞队列，如等待I/O操作完成的队列和等待分配内存的队列等。图2-12所示为PCB链接队列示意。
+
+\MOOCTerm{（3）索引方式。}系统根据所有进程状态的不同，建立几张索引表，如就绪索引表、阻塞索引表等，并把各索引表在内存中的起始地址记录在内存的一些专用单元中。在每个索引表的表目中，记录具有相应状态的某个PCB在PCB表中的地址。图2-13所示为PCB索引方式示意。
+\par\noindent\begin{minipage}[t]{.34\linewidth}\centering\input{pages/figures/p071-fig01}\MOOCFigCaption{2-11}{PCB线性表示意}\end{minipage}\hfill\begin{minipage}[t]{.63\linewidth}\centering\input{pages/figures/p071-fig02}\MOOCFigCaption{2-12}{PCB链接队列示意}\end{minipage}\par
+\noindent\begin{minipage}[b]{.18\linewidth}\centering{\footnotesize\color{MOOCBlue}进程控制}\end{minipage}\hfill\begin{minipage}[b]{.80\linewidth}\centering\input{pages/figures/p071-fig03}\MOOCFigCaption{2-13}{PCB索引方式示意}\end{minipage}\par
+\MOOCSection{2.3}{进程控制}
+进程控制是进程管理中最基本的功能，其负责创建新进程、终止已完成的进程、将因发生异常情况而无法继续运行的进程置于阻塞状态、转换运行中进程的状态等。例如，当一个正在运行的进程因等待某事件而暂时不能继续运行时，将其置于阻塞状态；而在该进程所期待的事件出现后，又将其置于就绪状态。进程控制一般是由OS内核中的原语来实现的。
+\MOOCSubsection{2.3.1}{进程的创建}
+\MOOCLead{1}{进程的层次结构}
+在OS中，允许一个进程创建另一个进程，通常把创建进程的进程称为\MOOCTerm{父进程}（parent

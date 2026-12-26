@@ -1,0 +1,10 @@
+\begin{tikzpicture}[font=\small,x=.60cm,y=.55cm]
+\fill[MOOCTint](-2,1.95)rectangle(0,3);
+\draw(-4,1.95)rectangle(6,3);
+\foreach\x in{-2,0,2,4}\draw(\x,1.95)--(\x,3);
+\foreach\x/\s in{-3/引导块,-1/块组0,1/块组1,3/{\(\cdots\)},5/{块组\(n\)}}\node at(\x,2.48){\s};
+\fill[MOOCTint](-7,0)rectangle(9,1.05);\draw(-7,0)rectangle(9,1.05);
+\foreach \x in{-4.3,-1.6,1.1,4.4,7.2}\draw(\x,0)--(\x,1.05);
+\foreach \x/\s in{-5.65/超级块,-2.95/组描述符,-.25/块位图,2.75/索引节点位图,5.8/索引节点表,8.1/数据块}\node[font=\scriptsize]at(\x,.525){\s};
+\draw(-2,1.95)--(-7,1.05)(0,1.95)--(9,1.05);
+\end{tikzpicture}

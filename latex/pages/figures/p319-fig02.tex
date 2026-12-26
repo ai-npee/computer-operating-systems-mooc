@@ -1,0 +1,5 @@
+\begin{center}\begin{tikzpicture}[font=\small,line width=.4pt]
+\node[draw,minimum width=.8cm,minimum height=2.0cm,align=center](host) at (0,0){主\\机};
+\foreach \y/\n in {.73/1,-.73/2}{\node[draw,fill=MOOCTint,minimum width=1.3cm,minimum height=.9cm,align=center](c\n) at (2.1,\y){磁盘\\控制器};\draw (host.east |- c\n.west)--node[above]{通道}(c\n.west); \draw (c\n.east)--(4.1,\y); \draw (4.75,\y) ellipse (.65cm and .21cm);}
+\node at (4.75,0){磁盘驱动器};
+\end{tikzpicture}\end{center}

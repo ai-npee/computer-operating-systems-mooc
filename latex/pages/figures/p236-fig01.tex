@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=1cm,y=.75cm,>=Stealth,font=\fontsize{8}{10}\selectfont]
+\foreach \x/\cap in {0/{（a）顺序中断处理},6.4/{（b）嵌套中断处理}}{
+\begin{scope}[xshift=\x cm]
+\draw(0,0)rectangle(.72,5.8);\node[above]at(.36,5.8){用户程序};
+\foreach\i in{1,...,31}{\draw(.23,.182*\i)--(.49,.182*\i);}
+\draw[MOOCBlue](.23,4.16)--(.49,4.16);\draw[MOOCBlue](.23,3.98)--(.49,3.98);
+\draw(2.15,3.16)rectangle(2.88,6.06);\node[above]at(2.52,6.06){中断处理器X};
+\foreach\i in{1,...,15}{\draw(2.39,3.16+.175*\i)--(2.65,3.16+.175*\i);}
+\draw(4.06,-.34)rectangle(4.78,2.55);\node[above]at(4.65,2.66){中断处理器Y};
+\foreach\i in{1,...,15}{\draw(4.29,-.34+.175*\i)--(4.55,-.34+.175*\i);}
+\draw[->](.51,4.16)--(2.39,5.79);
+\ifdim\x pt=0pt
+\draw[->](2.39,3.34)--(.51,4.16);
+\draw[->](.51,4.1)--(4.29,2.28);
+\draw[->](4.29,-.165)--(.51,4.03);
+\else
+\draw[MOOCBlue](2.39,5.01)--(2.65,5.01);
+\draw[->](2.65,3.88)--(4.29,2.28);
+\draw[->](4.29,-.165)--(2.65,3.88);
+\draw[->](2.39,3.34)--(.51,4.16);
+\fi
+\node at(2.4,-.85){\cap};
+\end{scope}
+}
+\end{tikzpicture}

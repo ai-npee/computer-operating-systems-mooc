@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=.74cm,y=.78cm,>=stealth,font=\scriptsize,every node/.style={inner sep=1pt}]
+\foreach\s/\id/\lab in {0/1/{（a）简化前},5.2/2/{（b）第一次简化后},10.4/3/{（c）完全简化后}}{
+\begin{scope}[shift={(\s,0)}]
+\node[draw,circle,inner sep=1.5pt](a)at(0,1.45){P$_1$};\node[draw,circle,inner sep=1.5pt](b)at(0,-1.45){P$_2$};
+\draw[fill=blue!15](-1.85,-.22)rectangle(-1.05,.22);\node[left]at(-1.85,0){R$_1$};\draw[fill=blue!15](1.15,-.22)rectangle(1.95,.22);\node[right]at(1.95,0){R$_2$};
+\foreach\x/\y in {-1.65/.08,-1.26/.08,-1.46/-.1,1.35/.01,1.72/.01}{\filldraw[fill=white](\x,\y)circle(.065);}
+\ifnum\id=1
+\draw[->](-1.65,.22)to[bend left=27](a.150);\draw[->](-1.26,.22)to[bend left=18](a.190);\draw[->](a.east)to[bend left=32](1.57,.22);
+\fi
+\ifnum\id<3
+\draw[->](1.56,-.22)to[bend left=32](b.east);\draw[->](b.west)to[bend left=25](-1.44,-.22);\draw[->](-1.67,-.22)to[bend right=34](b.152);
+\fi
+\node at(0,-2.05){\lab};
+\end{scope}}
+\end{tikzpicture}

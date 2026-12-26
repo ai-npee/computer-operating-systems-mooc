@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=1mm,y=1mm,font=\songti\fontsize{7bp}{8bp}\selectfont,>=stealth,blk/.style={draw,rounded corners=.65mm,minimum height=6mm,minimum width=14mm,inner sep=.4mm},line width=.33pt]
+\fill[MOOCBlue!46,rounded corners=2mm](1.2,-1.1)rectangle(80.5,23.4);\draw[fill=white,rounded corners=2mm](0,0)rectangle(79.3,24.5);\node[anchor=west] at(2,3){调度程序};
+\draw[fill=gray!60,draw=none](15.4,34)ellipse(9.7 and 3.6);\draw[fill=white](14.2,34.8)ellipse(9.7 and 3.6);\node at(14.2,34.8){就绪进程};
+\draw[fill=MOOCBlue!46,draw=none](49,32.5)rectangle(67,40.4);\draw[fill=white](47.8,33.4)rectangle(65.8,41.3);\node at(56.8,37.35){PCB};
+\draw[fill=MOOCBlue!46,draw=none](94,6.9)ellipse(7.4 and 3.4);\draw[fill=white](93,7.7)ellipse(7.4 and 3.4);\node at(93,7.7){CPU};
+\node[blk,text=MOOCBlue] (qa) at(14.6,18.5){排队器};\node[blk](q)at(37,18.5){就绪队列};\node[blk,text=MOOCBlue](d)at(36.8,7.7){分派器};\node[blk,text=MOOCBlue](ctx)at(62.2,7.7){上下文切换器};
+\draw[->](-12,40)--(3.8,40)--(8.7,37.9);\node[above]at(-4,40){来自其他状态};\draw[->](14.6,31.2)--(qa.north);\draw[->](qa.east)--(q.west);\draw[->](33.4,15.4)--(33.4,10.8);\draw[->](d.east)--(ctx.west);\draw[->](ctx.east)--(85.5,7.7);\draw[->](93,11.1)--(93,42.2)--(28.5,42.2)--(21.5,37.7);\node[above]at(56.8,42.2){移出运行进程};
+\draw[dashed,->](36.2,10.8)|-(52.4,14.2)--(52.4,33.3);\draw[dashed,->](56.1,33.3)|-(39.7,12.9)--(39.7,10.8);\draw[dashed,->](59.9,10.8)--(59.9,33.3);\draw[dashed,->](63.9,33.3)--(63.9,10.8);
+\end{tikzpicture}

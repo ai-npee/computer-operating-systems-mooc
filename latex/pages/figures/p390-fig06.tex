@@ -1,0 +1,8 @@
+\begin{center}\resizebox{.88\linewidth}{!}{\begin{tikzpicture}[x=9mm,y=8mm,font=\small,>=Stealth,b/.style={draw,align=center,minimum height=5.5mm,minimum width=15mm},d/.style={diamond,draw,fill=MOOCTint,aspect=2.4,align=center,inner sep=.3mm}]
+\node[anchor=east](s)at(-.35,2.1){存入口令};\node[b](f)at(2,2.1){$f(x)$};\node[b](p)at(4.35,2.1){口令文件};
+\node[anchor=east](u)at(-.35,0){用户输入口令};\node[b](g)at(2,0){$f(x)$};\node[b](c)at(4.35,0){进行口令\\比较};
+\node[d](v)at(7.7,0){口令是否\\合法？};\node[d](t)at(7.7,2.25){是否超过\\规定次数？};
+\node[b](no)at(11.2,2.25){拒绝\\进入系统};\node[b](yes)at(7.7,-1.85){进入系统};
+\draw[->](s.east)--(f.west);\draw[->](f)--(p);\draw[->](u.east)--(g.west);\draw[->](g)--(c);\draw[->](p)--(c);\draw[->](c)--(v);\draw[->](v.south)--(yes.north)node[midway,right,inner sep=1bp]{是};\draw[->](v.north)--(t.south)node[midway,right,inner sep=1bp]{否};\draw[->](t.east)--(no.west)node[midway,above]{是};
+\draw[->](t.north)--(7.7,3.72)node[midway,right,inner sep=1bp]{否}--(.48,3.72)--(.48,2.27)arc[start angle=90,end angle=-90,radius=.17]--(.48,0);
+\end{tikzpicture}}\end{center}

@@ -1,0 +1,9 @@
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm,font=\songti\fontsize{6.6bp}{7.6bp}\selectfont,>=stealth]
+\draw(0,0)rectangle(94,16.5)(0,8.5)--(94,8.5);
+\foreach \x in {13,26,39,52,65,78}{\draw(\x,8.5)--(\x,16.5);}
+\foreach \x/\lab in {6.5/{客户\\进程},19.5/{客户\\进程},32.5/{进程\\服务器},45.5/{I/O设备\\服务器},58.5/{……},71.5/{文件\\服务器},86/{虚拟存储器\\服务器}}{\node[align=center]at(\x,12.5){\lab};}
+\draw[MOOCBlue,->](16,8.5)--(16,4);\draw[MOOCBlue,->](75,8.5)--(75,4);
+\draw[MOOCBlue,<-](22,8.5)--(22,4.2)--(68,4.2);\draw[MOOCBlue,->](68,4.2)--(68,8.5);
+\foreach \x/\lab in {16/请求,45/核心,75/回答}{\node[text=MOOCBlue]at(\x,2){\lab};}
+\node[anchor=west,text=MOOCBlue]at(95,12.5){\} 用户方式};\node[anchor=west,text=MOOCBlue]at(95,4.1){\} 核心方式};
+\end{tikzpicture}\MOOCFigCaption{1-10}{单处理机环境下的客户/服务器模式}\end{center}

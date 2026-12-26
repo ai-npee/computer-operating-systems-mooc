@@ -1,0 +1,10 @@
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,font=\songti\fontsize{6.4bp}{7bp}\selectfont,c/.style={circle,draw,minimum size=9.5mm,inner sep=.2mm,align=center}]
+\node[c](E)at(40,38){执行};\node[c](R)at(21,20){活动\\就绪};\node[c](SR)at(57,20){静止\\就绪};\node[c](B)at(0,0){活动\\阻塞};\node[c](SB)at(39,0){静止\\阻塞};
+\draw[->](E.178)to[out=180,in=97]node[sloped,above,pos=.65]{请求I/O}(B.134);
+\draw[->](R.40)--node[sloped,below,inner sep=.4mm]{调度}(E.238);\draw[->](E.223)--node[sloped,above,inner sep=.4mm]{时间片完}(R.61);
+\draw[->](E)--node[sloped,above,text=MOOCBlue]{挂起}(SR);
+\draw[->](SR.174)--node[above]{激活}(R.6);\draw[->](R.343)--node[below,text=MOOCBlue]{挂起}(SR.197);
+\draw[->](SB.170)--node[above]{激活}(B.10);\draw[->](B.343)--node[below,text=MOOCBlue]{挂起}(SB.197);
+\draw[->](B)--node[sloped,above]{释放}(R);\draw[->](SB)--node[sloped,below]{释放}(SR);
+\node[c,fill=MOOCBlue!23](C)at(-11,35){创建};\node[c,fill=MOOCBlue!23](T)at(76,38){终止};\draw[->](E)--node[above]{释放}(T);\draw[dashed,->](C.335)--node[sloped,below,pos=.16,inner sep=.4mm]{许可}(R.146);\draw[dashed,->](C.348)--node[sloped,above,pos=.15]{许可}(SR.120);
+\end{tikzpicture}\MOOCFigCaption{2-9}{具有创建、终止和挂起状态的进程状态图}\end{center}

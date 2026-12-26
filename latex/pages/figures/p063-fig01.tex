@@ -1,0 +1,6 @@
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,font=\fontsize{6.5bp}{7bp}\selectfont,c/.style={draw,circle,minimum size=5mm,inner sep=0pt}]
+\foreach \y/\s/\shift in {28/I/0,14/C/14,0/P/28}{
+\foreach \i in {1,...,4}{\pgfmathtruncatemacro{\tint}{25*(\i+(\shift/14)==3)}\node[c,fill=MOOCBlue!\tint](\s\i)at({(\i-1)*14+\shift},\y){$\mathrm{\s}_{\i}$};}
+\foreach \i/\j in {1/2,2/3,3/4}{\draw[->](\s\i)--(\s\j);}\draw[->](\s4)--++(12,0);}
+\foreach \i in {1,...,4}{\draw[->](I\i)--(C\i);\draw[->](C\i)--(P\i);}
+\end{tikzpicture}\MOOCFigCaption{2-4}{程序并发执行时的前趋图}\end{center}

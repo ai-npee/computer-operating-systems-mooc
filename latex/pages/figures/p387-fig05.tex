@@ -1,0 +1,10 @@
+\begin{center}\resizebox{.76\linewidth}{!}{\begin{tikzpicture}[x=7mm,y=6mm,font=\small,>=Stealth,b/.style={draw,fill=MOOCTint,minimum width=1.5*7mm,minimum height=.85*6mm}]
+\node[b](a)at(4,4.4){D};\node[b](b)at(8.5,4.4){E};
+\draw[->](2,4.4)--(a.west)node[midway,above]{P};\draw[->](a.east)--(b.west)node[midway,above]{$D_{\mathrm{Kda}}(\mathrm P)$};\draw[->](b.east)--(13.6,4.4)node[midway,above]{$E_{\mathrm{Kea}}[D_{\mathrm{Kda}}(\mathrm P)]=\mathrm P$};
+\foreach\n/\t in{a/Kda,b/Kea}{\draw[<-](\n.south)--++(0,-.8)node[below]{\t};}
+\node at(6.3,2.1){（a）简单数字签名};
+\node[b](c)at(1.5,0){D};\node[b](d)at(5.5,0){E};\node[b](e)at(10.5,0){D};\node[b](f)at(14.5,0){E};
+\draw[->](-.5,0)--(c.west)node[midway,above]{P};\draw[->](c.east)--(d.west)node[midway,above]{$D_{\mathrm{Kda}}(\mathrm P)$};\draw[->](d.east)--(e.west)node[midway,above]{$E_{\mathrm{Keb}}[D_{\mathrm{Kda}}(\mathrm P)]$};\draw[->](e.east)--(f.west)node[midway,above]{$D_{\mathrm{Kda}}(\mathrm P)$};\draw[->](f.east)--(16.6,0)node[midway,above]{P};
+\foreach\n/\t in{c/Kda,d/Keb,e/Kdb,f/Kea}{\draw[<-](\n.south)--++(0,-.8)node[below]{\t};}
+\node at(8,-2.45){（b）保密数字签名};
+\end{tikzpicture}}\end{center}

@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{8}{10}\selectfont,box/.style={draw,fill=MOOCTint,minimum height=.66cm,minimum width=1.53cm,inner sep=3pt}]
+\node[box](m)at(0,0){存储器};
+\node[box](a)at(2.1,.66){通道1};
+\node[box](b)at(2.1,-.66){通道2};
+\node[box,minimum width=1.75cm](c)at(4.65,.66){设备控制器1};
+\node[box,minimum width=1.75cm](d)at(4.65,-.66){设备控制器2};
+\draw(m.east)--++(.28,0)|-(a.west);\draw(m.east)--++(.28,0)|-(b.west);
+\draw(a.east)--(3.10,.66)--(3.10,.78)--(c.west |- 0,.78);
+\draw(3.10,.66)--(3.10,-.54)--(3.39,-.54)--(3.59,-.54)--(d.west |- 0,-.54);
+\draw(b.east)--(3.49,-.66)--(3.49,-.78)--(d.west |- 0,-.78);
+\draw(3.49,-.66)--(3.49,-.64);\draw(3.49,-.44)--(3.49,.54)--(c.west |- 0,.54);\draw[white,line width=1.6pt](3.49,-.64)arc[start angle=-90,end angle=90,radius=.10cm];\draw(3.49,-.64)arc[start angle=-90,end angle=90,radius=.10cm];
+\fill(3.10,.66)circle(.044);\fill(3.49,-.66)circle(.044);
+\foreach \n/\y/\fill in {1/1.56/white,2/.66/white,3/-.24/white,4/-1.14/MOOCTint}{\node[box,fill=\fill](e\n)at(7.83,\y){设备\n};}
+\draw(c.east)--(5.89,.66);
+\draw(d.east)--(5.79,-.66)--(5.99,-.66)--(6.34,-.66);
+\draw(5.89,1.68)--(5.89,-.56);\draw(5.89,-.76)--(5.89,-1.02);\draw[white,line width=1.6pt](5.89,-.76)arc[start angle=-90,end angle=90,radius=.10cm];\draw(5.89,-.76)arc[start angle=-90,end angle=90,radius=.10cm];\draw(6.34,1.44)--(6.34,-1.26);
+\fill(5.89,.66)circle(.04);\fill(6.34,-.66)circle(.04);
+\foreach \n/\y in {1/1.56,2/.66,3/-.24,4/-1.14}{\draw(5.89,\y+.12)--(6.24,\y+.12); \draw[white,line width=1.6pt](6.24,\y+.12)arc[start angle=180,end angle=0,radius=.1cm];\draw(6.24,\y+.12)arc[start angle=180,end angle=0,radius=.1cm]--(e\n.west |- 0,\y+.12);\draw(6.34,\y-.12)--(e\n.west |- 0,\y-.12);\fill(5.89,\y+.12)circle(.04);\fill(6.34,\y-.12)circle(.04);}
+\end{tikzpicture}

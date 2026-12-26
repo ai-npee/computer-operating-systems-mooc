@@ -1,0 +1,15 @@
+\MOOCPage{129}
+\par\noindent\colorbox{MOOCTint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\fontsize{9.4bp}{13bp}\selectfont\begin{tabular}{@{}r@{\quad}l}3&\qquad $\cdots$\\4&\qquad eat\\5&\qquad $\cdots$\\6&\quad dp.putdown (i);\\7&\} while[TRUE];\end{tabular}}}\par
+很容易看出，这个方案确保了相邻的两个哲学家不会同时进餐，且不会死锁。然而，存在一个问题，即哲学家可能会饿死。
+\MOOCThink{很容易看出，上述方案确保了相邻的两个哲学家不会同时进餐，且不会死锁。然而，存在一个问题，即哲学家可能会饿死。请读者思考该如何解决这一问题。}
+\MOOCSubsection{4.6.3}{读者－写者问题}
+一个数据文件或记录可被多个进程共享，我们把只要求读该文件的进程称为“reader进程”，其他进程称为“writer进程”。允许多个进程同时读一个共享对象，因为读操作不会使数据文件混乱。但不允许一个writer进程和其他reader进程或writer进程同时访问共享对象，因为这种访问将会引起混乱。所谓“读者-写者问题”（reader-writer problem）是指保证一个writer进程必须与其他进程互斥地访问共享对象的同步问题。读者-写者问题常被用于测试新同步原语。
+
+读者-写者问题被提出后，就一直被用于测试几乎所有的新同步原语。该问题有多个变种，它们都与优先级有关。最为简单的通常被称为“第一”读者-写者问题，该问题要求没有读者需要保持等待，除非有一个写者已被允许使用共享对象。换言之，如果有读者在访问对象，则不管有没有写者在等待，后续读者都可以进行读操作。“第二”读者-写者问题要求，一旦写者就绪，那么写者会尽可能快地执行写操作。换言之，如果有一个写者在等待访问对象，那么就不会有新读者开始读操作。
+
+对这两个问题的解答都有可能导致饥饿。第一种情况下，写者可能饥饿；第二种情况下，读者可能饥饿。本小节所介绍的都是对“第一”读者-写者问题的解答。
+\MOOCLead{1}{利用记录型信号量解决读者－写者问题}
+为了实现reader与writer进程在读/写时的互斥，设置了一个互斥信号量wmutex。另外，又设置了一个整型变量readcount，用于表示正在读的进程数目。由于只要有一个reader进程在读，便不允许writer进程去写。因此，仅当readcount=0表示尚无reader进程在读时，reader进程才需要执行wait(wmutex)操作。若wait(wmutex)操作成功，reader进程便可去读，相应地做readcount+1操作。同理，reader进程仅当在执行了readcount$-$1操作后其值为0时，才执行signal(wmutex)操作，以便让writer进程写。又因为readcount是一个可被多个reader进程访问的临界资源，因此，也应该为它设置一个互斥信号量rmutex。
+
+读者-写者问题可描述如下：
+\par\noindent\colorbox{MOOCTint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\fontsize{9.4bp}{13bp}\selectfont\begin{tabular}{@{}r@{\quad}l}1&semaphore rmutex=1, wmutex=1 ;\\2&int readcount=0 ;\\3&\quad void reader( ) \{\\4&\qquad do \{\end{tabular}}}\par

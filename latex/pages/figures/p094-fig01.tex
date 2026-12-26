@@ -1,0 +1,7 @@
+\begin{center}\begin{tikzpicture}[x=1mm,y=-1mm,font=\songti\fontsize{7.1bp}{8bp}\selectfont,box/.style={draw=black!80,line width=.32bp,inner sep=.5mm,minimum height=5.85mm},ed/.style={black!80,line width=.32bp}]
+\node[box,fill=MOOCBlue,text=white,minimum width=24mm,minimum height=8mm](rt)at(0,34){处理机调度与死锁};
+\foreach \y/\n/\t in {14/s/处理机调度,52/d/死锁}{\node[box,minimum width=16.5mm](\n)at(27.5,\y){\t};\draw[ed](rt.east)--++(4,0)|-(\n.west);}
+\foreach \y/\n/\parent/\t in {0/sa/s/处理机调度概述,8.8/sb/s/调度算法,17.5/sc/s/实时调度,27/sd/s/调度实例,40/da/d/死锁概述,49/db/d/死锁预防,58/dc/d/死锁避免,66.5/dd/d/死锁的检测与解除}{\node[box,minimum width=23mm](\n)at(57,\y){\t};\draw[ed](\parent.east)--++(5.1,0)|-(\n.west);}
+\foreach \y/\n/\t in {.5/a/先来先服务调度算法,8.8/b/短作业优先调度算法,17/c/优先级调度算法,25.7/e/轮转调度算法,34/f/多级队列调度算法,42.2/g/多级反馈队列调度算法,50.5/h/基于公平原则的调度算法}{\node[box,minimum width=31mm](\n)at(92,\y){\t};\draw[ed](sb.east)--++(4.5,0)|-(\n.west);}
+\node[box,minimum width=31mm](banker) at(92,58){银行家算法};\draw[ed](dc.east)--(banker.west);
+\end{tikzpicture}\end{center}

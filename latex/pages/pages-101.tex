@@ -1,0 +1,19 @@
+\MOOCPage{101}
+\fontsize{9.6bp}{13.65bp}\selectfont
+\MOOCLead{3}{安全性算法}
+系统所执行的安全性算法可描述如下。
+
+（1）设置两个向量。第一，工作向量Work：它表示系统可提供给进程继续运行所需的各类资源数目，它含有$m$个元素，在开始执行安全算法时，Work=Available。第二，完成向量Finish：它表示系统是否有足够的资源分配给进程，使之运行完成。开始时先令$\mathrm{Finish}[i]=\mathrm{FALSE}$；当有足够的资源可分配给进程时，再令$\mathrm{Finish}[i]=\mathrm{TRUE}$。
+
+（2）从进程集合中寻找一个能满足下述条件的进程：\MOOCCirc{1}$\mathrm{Finish}[i]=\mathrm{FALSE}$；\MOOCCirc{2}$\mathrm{Need}[i,j]\le\mathrm{Work}[j]$。若能找到，则执行步骤（3）；否则，执行步骤（4）。
+
+（3）当进程$\mathrm P_i$获得资源后，可顺利执行直至完成，并释放分配给它的资源，故应执行：
+\MOOCShaded{$\mathrm{Work}[j]=\mathrm{Work}[j]+\mathrm{Allocation}[i,j]$；\\\hspace*{2em}$\mathrm{Finish}[i] =\mathrm{TRUE}$；\\\hspace*{2em}go to step 2；}
+（4）如果所有进程都满足$\mathrm{Finish}[i]=\mathrm{TRUE}$，则表示系统处于安全状态；否则，系统处于不安全状态。
+\MOOCLead{4}{银行家算法举例}
+假定系统中有5个进程$\{\mathrm P_0,\mathrm P_1,\mathrm P_2,\mathrm P_3,\mathrm P_4\}$和3类资源$\{\mathrm A,\mathrm B,\mathrm C\}$，各类资源的数量分别为10、5、7，在$t_0$时刻的资源分配情况如图3-17所示。
+\begin{center}\input{pages/figures/p122-fig01.tex}
+\MOOCFigCaption{3-17}{$t_0$时刻的资源分配情况}\end{center}
+（1）$t_0$时刻的安全性：利用安全性算法对$t_0$时刻的资源分配情况进行分析（见图3-18）可知，在$t_0$时刻存在着一个安全序列$\{\mathrm P_1,\mathrm P_3,\mathrm P_4,\mathrm P_2,\mathrm P_0\}$，故系统是安全的。
+\begin{center}\input{pages/figures/p122-fig02.tex}
+\MOOCFigCaption{3-18}{$t_0$时刻的安全序列}\end{center}

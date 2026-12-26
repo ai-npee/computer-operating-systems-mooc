@@ -1,0 +1,9 @@
+\begin{center}
+\begin{tikzpicture}[font=\fontsize{7bp}{7.8bp}\selectfont,x=.72cm,y=.55cm]
+\draw(0,0)rectangle(5.4,1.2);\draw(1.8,0)--(1.8,1.2)(3.6,0)--(3.6,1.2);
+\foreach \x/\t/\v in {.9/P_1/10,2.7/P_2/10,4.5/d/12}{\node at(\x,.6){\(\t\)};\node at(\x,-.55){\v};}
+\draw(0,1.2)..controls(0,1.9)and(1.8,1.2)..(1.8,2.05)..controls(1.8,1.2)and(3.6,1.9)..(3.6,1.2);
+\draw(3.6,1.2)..controls(3.6,1.9)and(4.5,1.2)..(4.5,2.05)..controls(4.5,1.2)and(5.4,1.9)..(5.4,1.2);
+\node[text=MOOCBlue]at(1.8,2.35){页码};\node[text=MOOCBlue]at(4.5,2.35){页内偏移};
+\end{tikzpicture}
+\end{center}

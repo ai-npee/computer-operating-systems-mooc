@@ -1,0 +1,14 @@
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.55cm,font=\small]
+\draw (-1.4,6)--(1.4,6)--(3.1,0)--(-3.1,0)--cycle;
+\foreach \y in {1,...,5}{\pgfmathsetmacro{\xx}{3.1-1.7*\y/6}\draw (-\xx,\y)--(\xx,\y);}
+\foreach \y/\t in {5.5/寄存器,4.5/高速缓存,3.5/主存储器,2.5/磁盘缓存,1.5/固定磁盘,.5/可移动存储介质}{\node at (0,\y){\t};}
+\draw[dashed] (-3.1,6)--(-1.4,6) (-3.1,5)--(-1.683,5) (-3.1,2)--(-2.533,2);
+\draw (-3.1,6) .. controls (-3.6,6) and (-3.05,5.55) .. (-3.65,5.5) .. controls (-3.05,5.45) and (-3.6,5) .. (-3.1,5);
+\draw (-3.1,5) .. controls (-3.55,5) and (-3.05,3.65) .. (-3.65,3.5) .. controls (-3.05,3.35) and (-3.55,2) .. (-3.1,2);
+\draw (-3.1,2) .. controls (-3.55,2) and (-3.05,1.15) .. (-3.65,1) .. controls (-3.05,.85) and (-3.55,0) .. (-3.1,0);
+\node[anchor=east,text=MOOCBlue] at (-3.65,5.5){CPU寄存器};
+\node[anchor=east,text=MOOCBlue] at (-3.65,3.5){主存储器};
+\node[anchor=east,text=MOOCBlue] at (-3.65,1){辅助存储器};
+\end{tikzpicture}
+\end{center}

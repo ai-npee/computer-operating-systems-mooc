@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\fontsize{8}{10}\selectfont]
+\draw(0,0)rectangle(3.45,2.25);\node[above]at(1.73,2.25){I/O设备};
+\draw(.55,1.38)rectangle(2.95,1.86);\draw(1.7,1.38)--(1.7,1.86);
+\node at(1.13,1.62){缓冲};\node at(2.32,1.62){转换器};
+\draw(.55,.51)rectangle(2.95,.99);\node at(1.75,.75){控制逻辑};
+\draw[<->](-2.2,1.62)--(.55,1.62);\node[text=MOOCBlue,above]at(-.97,1.62){数据信号线};
+\node[left,align=center]at(-2.2,1.62){至设备\\控制器};
+\draw[<-](-2.2,.87)--(.55,.87);\node[text=MOOCBlue,above]at(-.97,.87){状态信号线};
+\draw[->](-2.2,.62)--(.55,.62);\node[text=MOOCBlue,below]at(-.97,.62){控制信号线};
+\draw[<->](2.95,1.62)--(4.1,1.62);\node[right,align=center]at(4.1,1.62){信号\\数据};
+\end{tikzpicture}

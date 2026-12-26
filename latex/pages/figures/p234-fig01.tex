@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1cm,y=.86cm,>=Stealth,font=\fontsize{8}{10}\selectfont,box/.style={draw,minimum width=2.85cm,align=center,inner sep=3pt}]
+\node[box](a)at(0,5.9){设置MAR和DC初值};
+\node[box](b)at(0,4.99){启动DMA传送数据};
+\node[box](c)at(0,3.92){挪用存储器周期\\传送数据字};
+\node[box](d)at(0,2.67){内存地址寄存器加1\\数据计数器减1};
+\node[draw,diamond,aspect=3.6,fill=MOOCTint,minimum width=2.84cm,inner sep=1pt](e)at(0,1.37){DC=0?};
+\node[box](f)at(0,.32){请求中断};
+\node[box](g)at(4.4,3.24){在继续执行用户程序\\的同时，准备下一次传送};
+\draw[->](0,6.65)--(a);\draw[->](a)--(b);\draw[->](b)--(c);\draw[->](c)--(d);\draw[->](d)--(e);\draw[->](e)--node[right]{是}(f);
+\draw[->](e.east)--node[above right]{否}(4.4,1.37)--(g.south);
+\draw[->](g.north)--(4.4,4.64)--(0,4.64);
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+\usepackage{etoolbox}
+\newcommand{\MOOCEntry}[4]{\par\nointerlineskip\begingroup\parindent=0pt
+
+\ifstrequal{#1}{chapter}{\vskip1.7mm\noindent\makebox[0pt][l]{\kern-\bleedL\color{MOOCBlue}\rule[-1.7mm]{\dimexpr\hsize+\bleedL+\bleedR\relax}{8.0mm}}\hbox to\hsize{\color{white}\heiti\sffamily\bfseries\fontsize{11.4bp}{13.5bp}\selectfont\hypertarget{mooc.toc.page.#4}{}\MOOCLink{#4}{#2\ifstrempty{#2}{}{\enspace}#3}\hfill\MOOCLink{#4}{#4}}\par\vskip1.9mm}
+{\ifstrequal{#1}{sub}{\def\inset{4.5mm}\def\numwid{12mm}\color{black!87}\heiti\sffamily\fontsize{9.75bp}{12.3bp}\selectfont}{\def\inset{0mm}\def\numwid{9.8mm}\color{MOOCBlue}\heiti\sffamily\bfseries\fontsize{10.1bp}{13.1bp}\selectfont}
+\hangindent=\dimexpr\inset+\numwid\relax\hangafter=1\rightskip=0pt plus 1fil\noindent\hskip\inset\ifstrempty{#2}{\hypertarget{mooc.toc.item.#4}{}}{\makebox[\numwid][l]{\hypertarget{mooc.toc.num.#2}{}\MOOCLink{#4}{#2}}}\MOOCLink{#4}{#3}\nobreak\hfill\penalty75\hskip.3em\hbox{\MOOCLink{#4}{#4}}\par}
+\endgroup\vskip.6mm plus 1fil}
+\newcommand{\MOOCColumns}[3]{\begingroup\ifodd#1\relax\def\xl{25}\def\xr{99}\else\def\xl{20}\def\xr{94}\fi
+\ifnum#1=12\def\yt{34.6}\def\hc{211}\else\def\yt{25.3}\ifnum#1=18\def\hc{162}\else\def\hc{220}\fi\fi
+\null\begin{tikzpicture}[remember picture,overlay,shift={(current page.north west)},x=1mm,y=-1mm]
+\draw[MOOCRule,line width=.25bp]({\xr-4},\yt)--({\xr-4},{\yt+\hc});
+\node[anchor=north west,inner sep=0]at(\xl,\yt){\vbox to\hc mm{\def\bleedL{\xl mm}\def\bleedR{4mm}\hsize=66mm\linewidth=66mm\parindent=0pt\offinterlineskip#2\vskip0pt}};
+\node[anchor=north west,inner sep=0]at(\xr,\yt){\vbox to\hc mm{\def\bleedL{4mm}\edef\bleedR{\the\dimexpr185mm-\xr mm-66mm\relax}\hsize=66mm\linewidth=66mm\parindent=0pt\offinterlineskip#3\vskip0pt}};
+\end{tikzpicture}\endgroup}

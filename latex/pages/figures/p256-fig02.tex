@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\fontsize{8}{10}\selectfont]
+\foreach \x/\label in{0/A,2.36/B}{\draw(\x,0)rectangle(\x+1.64,2.68);\node[above]at(\x+.82,2.68){\label 机};\filldraw[fill=MOOCTint](\x+.89,1.02)rectangle(\x+1.28,1.57);\node[below]at(\x+1.03,.98){缓冲区};}
+\draw[MOOCBlue](1.28,1.29)--(3.25,1.29);
+\node[below]at(2,.0){（a）单缓冲区};
+\foreach \x/\label in{5.38/A,8.15/B}{\draw(\x,0)rectangle(\x+2.04,2.68);\node[above]at(\x+1.02,2.68){\label 机};}
+\foreach \y/\l/\r in{1.91/发送/接收,.25/接收/发送}{
+\filldraw[fill=MOOCTint](6.69,\y)rectangle(7.08,\y+.55);\filldraw[fill=MOOCTint](8.59,\y)rectangle(8.98,\y+.55);
+\node[left,align=left]at(6.61,\y+.275){\l\\缓冲区};\node[right,align=left]at(9.04,\y+.275){\r\\缓冲区};}
+\draw[MOOCBlue,->](7.08,2.185)--(8.59,2.185);\draw[MOOCBlue,<-](7.08,.525)--(8.59,.525);
+\node[below]at(7.79,0){（b）双缓冲区};
+\end{tikzpicture}

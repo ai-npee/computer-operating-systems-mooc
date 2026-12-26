@@ -1,0 +1,14 @@
+\MOOCPage{128}
+\MOOCLead{3}{利用管程解决哲学家进餐问题}
+利用管程解决哲学家进餐问题时，可使一个哲学家只有在左右两根筷子都可用时才被允许拿起筷子。为了对这个方案进行编码，需要区分哲学家所处的3个状态。为此，引入以下枚举类型变量：
+\MOOCShaded{enum \{thinking, hungry,eating\} state[5];}
+哲学家i只有在其左右两个邻居不进餐时才能将变量state[i]设置为eating，即\linebreak[4] state[(i+4)\%5]!=\allowbreak eating \&\& \allowbreak state[(i+1)\%5]!=eating。
+
+还需要声明条件变量：
+\MOOCShaded{condition self [5];}
+其中，哲学家i在饥饿且又不能拿到所需筷子时，需要阻塞自己。
+
+对筷子的拿起与否由管程dp来控制，管程dp的定义如下所示。
+\par\noindent\colorbox{MOOCTint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\fontsize{9.1bp}{12.7bp}\selectfont\begin{tabular}{@{}r@{\quad}l}1&monitor dp\{\\2&\quad enum \{ thinking, hungry, eating\} state [5];\\3&\quad condition self [5];\\4&\quad initialization\_code( ) \{\\5&\qquad for (int i = 0; i < 5; i++)\\6&\qquad state[i] = thinking;\\7&\quad \}\\8&\quad void pickup (int i) \{\\9&\qquad state[i] = hungry;\\10&\qquad test(i);\\11&\qquad if (state[i] != eating) self [i].wait( );\\12&\quad \}\\13&\quad void putdown (int i) \{\\14&\qquad state[i] = thinking;\\15&\qquad // test left and right neighbors\\16&\qquad test((i + 4) \% 5);\\17&\qquad test((i + 1) \% 5);\\18&\quad \}\\19&\quad void test (int i) \{\\20&\qquad if ( (state[(i + 4) \% 5] != eating) \&\&(state[i] == hungry) \&\&\\21&\qquad (state[(i + 1) \% 5] != eating) ) \{\\22&\qquad\quad state[i] = eating ;\\23&\qquad\quad self[i].signal( ) ;\\24&\qquad \}\\25&\quad \}\\26&\}\end{tabular}}}\par
+每个哲学家在进餐前必须调用pickup操作，这有可能会挂起该哲学家进程。在成功完成该操作后，哲学家才可进餐。接着，哲学家调用putdown操作以放下筷子，并开始思考。因此，哲学家的活动可描述为：
+\par\noindent\colorbox{MOOCTint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\fontsize{9.4bp}{13bp}\selectfont\begin{tabular}{@{}r@{\quad}l}1&do \{\\2&\quad dp.pickup (i);\end{tabular}}}\par

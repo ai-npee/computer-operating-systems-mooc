@@ -1,0 +1,51 @@
+\MOOCPage{61}\fontsize{9.9bp}{14.45bp}\selectfont
+{\par\begingroup\setlength{\fboxsep}{0pt}
+\begin{SaveVerbatim}{moocbodyexcerpt}
+    }
+    if(pid == 0) {                              /* 执行子进程 */
+        printf("in the spawned (child) process···/n");
+        /* 子进程向父进程写数据，关闭管道的读端 */
+        close(file_descriptors[INPUT]);
+        write(file_descriptors[OUTPUT], "test data", strlen("test data"));
+        exit(0);
+    }
+    else {                                      /* 执行父进程 */
+        printf("in the spawning (parent) process···/n");
+        /* 父进程从管道读取子进程写的数据，关闭管道的写端 */
+        close(file_descriptors[OUTPUT]);
+        returned_count = read(file_descriptors[INPUT], buf, sizeof(buf));
+        printf("%d bytes of data received from spawned process: %s/n",returned_count, buf);
+    }
+}
+\end{SaveVerbatim}
+\noindent\colorbox{MOOCTint}{\parbox{\linewidth}{\fontsize{8.6bp}{12.1bp}\selectfont\UseVerbatim[fontfamily=rm,numbers=left,firstnumber=12,numbersep=6pt,xleftmargin=2em]{moocbodyexcerpt}}}\par\endgroup}
+（2）\MOOCTerm{有名管道}可由两种命令行方式创建：函数mkfifo和系统调用mknod。下面的两种方式都在当前目录下生成了一个名为myfifo的有名管道。
+
+方式一：mkfifo("myfifo","rw");
+
+方式二：mknod myfifo p;
+
+生成了有名管道后，就可以使用一般的文件I/O函数（如open、close、read、write等）来对它进行操作。下面给出了一个简单的例子，假设我们已经创建了一个名为myfifo的有名管道。
+{\par\begingroup\setlength{\fboxsep}{0pt}
+\begin{SaveVerbatim}{moocbodyexcerpt}
+#include <stdio.h>
+#include <unistd.h>
+void main() {
+    FILE * in_file, *out_file;
+    int count = 1;
+    char buf[80];
+    in_file = fopen("mypipe", "r");             /* 读有名管道 */
+    if (in_file == NULL) {
+        printf("Error in fdopen./n");
+        exit(1);
+    }
+    while ((count = fread(buf, 1, 80, in_file)) > 0) printf("received from pipe: %s/n", buf );
+    fclose(in_file);
+    out_file = fopen("mypipe", "w");            /* 写有名管道 */
+    if (out_file == NULL) {
+        printf("Error in fdopen./n");
+        exit(1);
+    }
+    sprintf(buf,"this is test data for the named pipe example./n");
+\end{SaveVerbatim}
+\noindent\colorbox{MOOCTint}{\parbox{\linewidth}{\fontsize{8.6bp}{12.1bp}\selectfont\UseVerbatim[fontfamily=rm,numbers=left,firstnumber=1,numbersep=6pt,xleftmargin=2em]{moocbodyexcerpt}}}\par\endgroup}

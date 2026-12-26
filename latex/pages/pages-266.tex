@@ -1,0 +1,13 @@
+\MOOCPage{266}
+\noindent 有3个父目录，分别是\(D_5\)、\(D_6\)、\(D_3\)，其中\(D_5\)和\(D_3\)还使用了相同的名字p；目录\(D_6\)有两个父目录\(D_2\)和\(D_1\)。
+\par\noindent
+{\centering\resizebox{.70\linewidth}{!}{\input{pages/figures/p287-fig01}}\par}
+\MOOCFigCaption{8-14}{无环图目录}
+\MOOCSubsection{8.3.5}{目录查询技术}
+当用户要访问一个已保存的文件时，系统首先会利用用户提供的文件名对目录进行查询，找出该文件的FCB或对应的索引节点。然后，根据FCB或索引节点中记录的文件物理地址（盘块号），换算出文件在磁盘上的物理位置。最后，通过磁盘驱动程序将所需文件读入内存。目前，对目录进行查询的方法主要有两种：线性检索法和Hash方法。
+\MOOCLead{1}{线性检索法}
+线性检索法又称为顺序检索法。在单级文件目录中，基于用户提供的文件名，可以利用顺序查找法直接从文件目录中找到指定文件的目录项。在树形目录中，用户提供的文件名是由多个文件分量名所组成的路径名，此时须对多级文件目录进行查找。假设用户指定的文件路径名是/usr/ast/mbox，则查找/usr/ast/mbox的过程如图8-15所示。
+\par\noindent
+{\centering\resizebox{.84\linewidth}{!}{\input{pages/figures/p287-fig02}}\par}
+\MOOCFigCaption{8-15}{查找/usr/ast/mbox的过程}
+上述查找过程具体说明如下。

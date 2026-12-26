@@ -1,0 +1,18 @@
+\MOOCPage{88}
+\fontsize{9.85bp}{14.45bp}\selectfont
+\begin{center}\input{pages/figures/p109-fig01.tex}
+\MOOCFigCaption{3-8}{EDF算法用于抢占式调度方式之例}\end{center}
+\MOOCSubsection{3.3.4}{最低松弛度优先算法}
+最低松弛度优先（least laxity first，LLF）算法在确定任务的优先级时，根据的是任务的紧急程度（或松弛度）。任务紧急程度越高，赋予该任务的优先级就越高，以使其可被优先执行。例如，一个任务在200ms时必须完成，而它本身所需的运行时长是100ms，因此调度程序必须在100ms之前调度执行，该任务的松弛度为100ms。再如，另一任务在400ms时必须完成，它本身需要运行150ms，因此其松弛度为250ms。在实现该算法时，要求系统中有一个按松弛度排序的实时任务就绪队列，松弛度最低的任务排在最前面，调度程序会选择队列中的队首任务执行。
+
+该算法主要用于抢占式调度方式中。假如在一个实时系统中有两个周期性实时任务A和B，任务A要求每20ms执行一次，执行时长为10ms，任务B要求每50ms执行一次，执行时长为25ms。由此可知，任务A和任务B每次必须完成的子任务$\mathrm A_1$、$\mathrm A_2$、$\mathrm A_3$\ldots 和$\mathrm B_1$、$\mathrm B_2$、$\mathrm B_3$\ldots 的时间情况如图3-9所示。为保证不遗漏任何一次截止时间，应采用最低松弛度优先的抢占式调度机制。
+\begin{center}\input{pages/figures/p109-fig02.tex}
+\MOOCFigCaption{3-9}{任务A和任务B每次必须完成的子任务的时间情况}\end{center}
+在刚开始（$t_1=0$）时，$\mathrm A_1$必须在20ms时完成，而它本身运行又需10ms，因此可算出$\mathrm A_1$的松弛度为10ms。$\mathrm B_1$必须在50ms时完成，而它本身运行又需25ms，因此可算出$\mathrm B_1$的松弛度为25ms，故调度程序应先调度$\mathrm A_1$执行。在$t_2=10$ms时，$\mathrm A_1$执行完毕，此时，$\mathrm A_2$的松弛度可按下式算出：
+\[
+\begin{aligned}
+\mathrm A_2\text{的松弛度}&=\text{必须完成时间}-\text{其本身的运行时长}-\text{当前时间}\\
+&=40\mathrm{ms}-10\mathrm{ms}-10\mathrm{ms}\\
+&=20\mathrm{ms}\text{。}
+\end{aligned}
+\]

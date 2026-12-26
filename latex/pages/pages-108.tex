@@ -1,0 +1,11 @@
+\MOOCPage{108}
+\MOOCQuestion{24}{\MOOCTerm{（考研真题）}某银行要实现一个电子转账系统，基本业务流程是：首先对转出方和转入方的账户进行加锁，然后办理转账业务，最后对转出方和转入方的账户进行解锁。若不采取任何措施，则系统会不会发生死锁？为什么？请设计一个能够避免死锁的方法。}
+\MOOCQuestion{25}{\MOOCTerm{（考研真题）}设有进程$\mathrm P_1$和进程$\mathrm P_2$并发执行，它们都需要使用资源$\mathrm R_1$和$\mathrm R_2$，使用资源情况如表3-5所示。}
+\MOOCTabCaption{3-5}{进程使用资源情况}
+\begin{center}\begin{tikzpicture}[x=.486\linewidth,y=-.42cm,font=\small,every node/.style={inner sep=1pt}]
+\fill[blue!48!gray](0,0)rectangle(2,1);
+\foreach\x/\n in {.5/1,1.5/2}\node[white,font=\small\bfseries]at(\x,.5){进程P$_{\n}$};
+\draw[blue!40!gray,thin](1,0)--(1,4);\foreach\y in {2,3,4}\draw[blue!40!gray,thin](0,\y)--(2,\y);
+\foreach\y/\s/\t in {1.5/{申请资源R$_1$}/{申请资源R$_2$},2.5/{申请资源R$_2$}/{申请资源R$_1$},3.5/{释放资源R$_1$}/{释放资源R$_2$}}{\node at(.5,\y){\s};\node at(1.5,\y){\t};}
+\end{tikzpicture}\end{center}
+试判断是否会发生死锁，并解释和说明发生死锁的原因与必要条件。

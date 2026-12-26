@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,font=\songti\fontsize{6.2bp}{7.1bp}\selectfont,line width=.3pt]
+\foreach \dx/\k/\t in {0/1/{（a）多对一模型},45/2/{（b）一对一模型},90/3/{（c）多对多模型}}{\begin{scope}[shift={(\dx,0)}]
+\draw (0,0)rectangle(27.5,27.5)(0,13.75)--(27.5,13.75);
+\foreach \ya/\yb/\txt in {0/13.75/核心空间,13.75/27.5/用户空间}{\draw (28,\ya) .. controls(29.3,\ya)and(29.3,\ya+.4)..(29.3,\ya+1.7) --(29.3,{(\ya+\yb)/2-1.4}) .. controls(29.3,{(\ya+\yb)/2-.4})and(29.6,{(\ya+\yb)/2})..(30.2,{(\ya+\yb)/2}) .. controls(29.6,{(\ya+\yb)/2})and(29.3,{(\ya+\yb)/2+.4})..(29.3,{(\ya+\yb)/2+1.4})--(29.3,\yb-1.7)..controls(29.3,\yb-.4)and(29.3,\yb)..(28,\yb);\node[right,inner sep=.2mm] at(30.3,{(\ya+\yb)/2}){\txt};}
+\node at(24.2,31.4){ULT};\node at(22.6,-5){KST};\node at(13.7,-10){\t};
+\ifnum\k=1\foreach \x in {10,13.3,16.6}{\draw[fill=MOOCTint](\x-1.2,17.5)rectangle(\x+1.2,25.2);\draw(\x,17.5)--(\x,15.9)--(13.3,15.9);\draw[->](23.5,30)--(\x,25.2);}\draw(13.3,15.9)--(13.3,9.8);\draw[fill=MOOCTint](12.1,2.4)rectangle(14.5,9.8);\draw[->](21.5,-3.4)--(13.3,2.4);\fi
+\ifnum\k=2\foreach \x/\c in {8/white,11.8/white,15.6/MOOCTint,19.4/white}{\draw[fill=\c](\x-1.2,17.5)rectangle(\x+1.2,25.2);\draw[fill=\c](\x-1.2,2.4)rectangle(\x+1.2,9.8);\draw(\x,9.8)--(\x,17.5);\draw[->](22.4,30)--(\x,25.2);\draw[->](21.7,-3.4)--(\x,2.4);}\fi
+\ifnum\k=3\foreach \x in {6,9.8,13.6,17.4,21.2}{\draw[fill=MOOCTint](\x-1.2,17.5)rectangle(\x+1.2,25.2);\draw[->](17.1,30)--(\x,25.2);\draw(\x,17.5)--(\x,15.4);}\draw(6,15.4)--(21.2,15.4);\draw(9.8,10.4)--(17.4,10.4);\draw(13.6,15.4)--(13.6,10.4);\foreach \x in {9.8,13.6,17.4}{\draw(\x,10.4)--(\x,9.8);\draw[fill=MOOCTint](\x-1.2,2.4)rectangle(\x+1.2,9.8);\draw[->](19.8,-3.4)--(\x,2.4);}\fi
+\end{scope}}
+\end{tikzpicture}

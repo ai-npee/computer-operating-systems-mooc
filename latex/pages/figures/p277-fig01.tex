@@ -1,0 +1,16 @@
+\begin{tikzpicture}[font=\small,x=.78cm,y=.48cm,>=Stealth]
+\draw(0,0)rectangle(1.8,9);
+\foreach \y/\lab in {8.5/R_0,7.5/R_1,6.5/R_2,5.5/R_3,4/\vdots,2.5/R_i,1/\vdots}{\node at(.9,\y){$\lab$};}
+\foreach \y in{8,7,6,5,3,2}{\draw(0,\y)--(1.8,\y);}
+\foreach \y/\s in {9/0,8/L,7/2L,6/3L,5/4L,3/iL,2/{(i+1)L}}{\draw[dashed](1.8,\y)--(3.85,\y);\node[right]at(3.85,\y){$\s$};}
+\foreach \y in {8.5,7.5,6.5,5.5,2.5}\node at(2.7,\y){\(\left.\vphantom{\frac12}\right\}L\)};
+\draw[->,MOOCBlue](-1.3,3)--(0,3)node[left,pos=0]{Rptr};\node at(.9,-.6){（a）定长记录顺序文件};
+\begin{scope}[shift={(6.5,0)}]
+\draw(0,0)rectangle(1.8,9.5);
+\foreach \y in{8.6,7.65,6.7,5.75,3.8,2.85,1.9}{\draw(0,\y)--(1.8,\y);}
+\foreach \y/\s in{9.1/L_0,8.15/R_0,7.2/L_1,6.25/R_1,4.75/\vdots,3.3/L_i,2.38/R_i,.8/\vdots}{\node at(.9,\y){$\s$};}
+\foreach \y/\s in{9.5/0,7.65/{L_0+1},5.75/{L_0+L_1+2},3.8/{\sum_{k=0}^{i-1}(L_k+1)},1.9/{\sum_{k=0}^{i}(L_k+1)}}{\draw[dashed](1.8,\y)--(3.4,\y);\node[right]at(3.4,\y){$\s$};}
+\foreach \y/\s in{8.1/L_0,6.2/L_1,2.3/L_i}\node at(2.7,\y){\(\left.\vphantom{\frac12}\right\}\s\)};
+\draw[->,MOOCBlue](-1.3,3.8)--(0,3.8)node[left,pos=0]{Wptr};\node at(.9,-.6){（b）变长记录顺序文件};
+\end{scope}
+\end{tikzpicture}

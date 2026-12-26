@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=1cm,y=.52cm,font=\small]
+\foreach \x/\s in {0/0,5.7/1}{
+\begin{scope}[shift={(\x,0)}]\draw(0,0)rectangle(5.15,4);
+\draw(1.55,0)--(1.55,4);\foreach \k in{2.75,3.95}\draw(\k,0)--(\k,4);
+\foreach \y in{1,2,3}\draw(0,\y)--(5.15,\y);
+\draw(0,4)--(1.55,3);\node[font=\scriptsize,inner sep=0pt] at(.27,3.22){域};\node[font=\scriptsize,inner sep=0pt] at(1.1,3.8){对象};
+\foreach \i/\xx in{1/2.15,2/3.35,3/4.55}\node at(\xx,3.5){\(F_\i\)};
+\foreach \y/\i in{2.5/1,1.5/2,.5/3}{\node at(.78,\y){域\(D_\i\)};\node[MOOCBlue]at(2.15,\y){E};}
+\node[MOOCBlue]at(4.55,2.5){W\('\)};\node[MOOCBlue]at(3.35,1.5){R\('\)};\node[MOOCBlue]at(4.55,1.5){E};
+\ifnum\s=1 \node[MOOCBlue]at(3.35,.5){R};\node[MOOCBlue]at(4.55,.5){W};\node[below]at(2.57,-.1){（b）增加复制权后的访问矩阵};
+\else\node[below]at(2.57,-.1){（a）增加复制权前的访问矩阵};\fi
+\end{scope}}
+\end{tikzpicture}

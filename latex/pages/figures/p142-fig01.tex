@@ -1,0 +1,17 @@
+\resizebox{.48\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=stealth]
+\draw (0,0)ellipse(1.45 and 2.2);
+\draw (-1.18,1.22)--(1.18,1.22); \draw(-1.2,-1.22)--(1.2,-1.22);
+\node[font=\footnotesize] at(0,1.83){共享数据};\node[anchor=east] at(-1.12,1.69){条件（不忙）队列};
+\foreach \x in {-.70,0,.70}{\draw(\x-.13,1.37)rectangle(\x+.13,1.64);}
+\draw[->](-.57,1.505)--(-.13,1.505);\draw[->](.13,1.505)--(.57,1.505);
+\foreach \x in {-.90,-.27,.85}{\draw(\x-.22,.05)rectangle(\x+.22,.98);}
+\node at(.25,.55){$\cdots$};
+\draw(-1.21,.05).. controls(-1.19,-.32)and(-.90,-.16)..(-.65,-.16)--(-.28,-.16)..controls(-.11,-.16)and(0,-.27)..(0,-.40)..controls(.03,-.27)and(.12,-.16)..(.28,-.16)--(.65,-.16)..controls(.98,-.16)and(1.16,-.28)..(1.21,.05);
+\node at(0,-.69){一组操作过程};\node at(0,-1.6){初始化代码};
+\begin{scope}[shift={(1.25,1.80)},rotate=40]
+\foreach \i in {0,...,3}{\draw[fill=white](.5*\i,-.15) rectangle(.5*\i+.39,.15);}
+\foreach \i in {0,...,2}{\draw[->](.5*\i+.39,0)--(.5*\i+.50,0);}
+\draw (1.89,-.2)--(2.18,-.2)--(2.18,.24) (2.0,.24)--(2.18,.24);
+\end{scope}
+\node[anchor=west]at(2.25,2.03){进入队列};
+\end{tikzpicture}}

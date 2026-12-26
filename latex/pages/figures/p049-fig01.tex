@@ -1,0 +1,7 @@
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm,font=\songti\fontsize{6.6bp}{7.7bp}\selectfont,block/.style={draw,minimum height=4.8mm,minimum width=15.5mm,inner sep=.5mm}]
+\node[block,fill=MOOCBlue!21,minimum width=25mm](OS)at(68,33){OS};
+\foreach \x/\s in {29/进程管理,68/存储器管理,105/文件管理}{\node[block](m\x)at(\x,20){\s};\draw(OS.south)--(m\x.north);}
+\foreach \x/\parent/\s in {18/29/进程控制,39/29/进程调度,58/68/内存分配,77/68/内存保护,96/105/磁盘管理,115/105/目录管理}{\node[block](s\x)at(\x,3){\s};\draw(m\parent.south)--(s\x.north);}
+\foreach \x/\y in {47/20,85/20}{\node at(\x,\y){$\cdots\cdots$};}
+\node[inner sep=0,font=\fontsize{5bp}{6bp}\selectfont]at(28.5,3){$\cdots\cdots$};\node[text=MOOCBlue]at(4,20){模块};\node[text=MOOCBlue]at(3,3){子模块};
+\end{tikzpicture}\MOOCFigCaption{1-9}{具有模块化结构的OS}\end{center}

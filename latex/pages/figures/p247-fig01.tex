@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\fontsize{8}{10}\selectfont]
+\node[anchor=north west,inner sep=0pt](a)at(0,3.0){\renewcommand{\arraystretch}{1.3}\begin{tabular}{|l|}\hline
+\textcolor{MOOCBlue}{控制器}标识符：controllerid\\\hline
+\textcolor{MOOCBlue}{控制器}状态：忙/闲\\\hline
+与\textcolor{MOOCBlue}{控制器}连接的通道控制表指针\\\hline
+\textcolor{MOOCBlue}{控制器}队列的队首指针\\\hline
+\textcolor{MOOCBlue}{控制器}队列的队尾指针\\\hline
+\end{tabular}};
+\node[anchor=north west,inner sep=0pt](b)at(4.85,3.0){\renewcommand{\arraystretch}{1.3}\begin{tabular}{|l|}\hline
+\textcolor{MOOCBlue}{通道}标识符：channelid\\\hline
+\textcolor{MOOCBlue}{通道}状态：忙/闲\\\hline
+与\textcolor{MOOCBlue}{通道}连接的控制器控制表指针\\\hline
+\textcolor{MOOCBlue}{通道}队列的队首指针\\\hline
+\textcolor{MOOCBlue}{通道}队列的队尾指针\\\hline
+\end{tabular}};
+\node[below]at(a.south){（a）控制器控制表};\node[below]at(b.south){（b）通道控制表};
+\fill[MOOCTint](9.6,.75)rectangle(10.8,1.5);\draw(9.6,0)rectangle(10.8,3.12);
+\foreach\y in {.75,1.5,2.25}{\draw(9.6,\y)--(10.8,\y);}
+\node at(10.2,2.68){表目1};\node at(10.2,1.87){\vdots};\node at(10.2,1.12){表目$i$};\node at(10.2,.37){\vdots};
+\node[anchor=west,inner sep=0pt](t)at(11.68,1.31){\renewcommand{\arraystretch}{1.26}\begin{tabular}{|l|}\hline
+设备类型\\\hline
+设备标识符\\\hline
+DCT\\\hline
+设备驱动程序入口\\\hline
+\end{tabular}};
+\draw[dashed,MOOCBlue,->](10.8,1.5)--(t.north west);\draw[dashed,MOOCBlue,->](10.8,.75)--(t.south west);
+\node[below]at(11.9,0){（c）系统设备表};
+\end{tikzpicture}

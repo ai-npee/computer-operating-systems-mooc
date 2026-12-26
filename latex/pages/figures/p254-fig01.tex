@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1cm,y=.84cm,>=Stealth,font=\fontsize{8}{10}\selectfont]
+\begin{scope}[yshift=.55cm]
+\filldraw[fill=MOOCTint](2.65,5.9)rectangle(3.01,6.43);
+\draw[->](.65,6.165)--(2.65,6.165)node[above left]{9.6kbit/s};
+\draw[->](3.01,6.165)--(3.84,6.165)node[right]{1位缓冲};
+\node at(2.83,5.51){（a）1位缓冲};
+\end{scope}
+\foreach\y/\t in {4.38/{（b）8位缓冲寄存器},2.32/{（c）两个8位缓冲寄存器}}{
+\foreach\i in{0,...,7}{\filldraw[fill=MOOCTint](1.46+.344*\i,\y)rectangle(1.46+.344*\i+.344,\y+.53);}
+\node[above]at(2.836,\y+.53){8位缓冲寄存器};
+\draw[->](-.55,\y+.265)--(1.46,\y+.265)node[above left]{9.6kbit/s};
+}
+\draw[->](4.21,4.645)--(5.14,4.645)node[right]{送内存};\node at(2.83,4.0){（b）8位缓冲寄存器};
+\foreach\i in{0,...,7}{\filldraw[fill=MOOCTint](1.46+.344*\i,1.31)rectangle(1.46+.344*\i+.344,1.84);\draw[->](1.632+.344*\i,2.32)--(1.632+.344*\i,1.84);}
+\draw[->](4.21,1.575)--(5.14,1.575)node[right]{送内存};\node at(2.83,.93){（c）两个8位缓冲寄存器};
+\end{tikzpicture}

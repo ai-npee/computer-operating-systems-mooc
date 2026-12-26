@@ -1,0 +1,6 @@
+\begin{tikzpicture}[x=.78cm,y=.76cm,>=stealth,font=\scriptsize]
+\node[draw,circle,inner sep=2pt](a) at(0,1.42){P$_1$};\node[draw,circle,inner sep=2pt](b)at(0,-1.42){P$_2$};
+\draw[fill=blue!15](-1.85,-.22)rectangle(-1.05,.22);\node[left]at(-1.85,0){R$_1$};\draw[fill=blue!15](1.15,-.22)rectangle(1.95,.22);\node[right]at(1.95,0){R$_2$};
+\foreach\x/\y in {-1.65/.08,-1.26/.08,-1.46/-.1,1.35/.01,1.72/.01}{\filldraw[fill=white](\x,\y)circle(.065);}
+\draw[->](-1.65,.16)to[bend left=28](a.150);\draw[->](-1.26,.16)to[bend left=18](a.190);\draw[->](a.east)to[bend left=32](1.57,.22);\draw[->](1.56,-.22)to[bend left=32](b.east);\draw[->](b.west)to[bend left=25](-1.44,-.22);\draw[->](-1.67,-.22)to[bend right=34](b.152);
+\end{tikzpicture}

@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\fontsize{8}{10}\selectfont]
+\draw(0,0)rectangle(2.95,2.74);\node at(1.48,.23){内存};
+\foreach \x in{.36,.98,1.6,2.22}{\draw(\x,1.97)rectangle(\x+.34,2.42);}
+\filldraw[fill=MOOCTint](.72,1.22)rectangle(2.35,1.82);\node at(1.54,1.52){打印缓冲区};
+\draw(-2.3,1.11)rectangle(-.84,1.98);\node[align=center]at(-1.57,1.55){共享\\打印机};
+\draw[fill=MOOCTint](.55,.65)circle(.31);\draw[fill=MOOCTint](2.41,.65)circle(.31);
+\draw[->](.55,1.97)--(.55,.96);\draw[->](2.41,.96)--(2.41,1.97);
+\draw[->](.55,.65)--(-.47,.28);\node[text=MOOCBlue,align=center,left]at(-.3,.22){假脱机\\打印进程};
+\draw[->](2.41,.65)--(3.28,-.32);\node[text=MOOCBlue,align=center,below]at(3.28,-.32){假脱机\\管理进程};
+\draw(5.19,1.27)circle(1.77);\draw[dashed](3.87,.47)rectangle(6.46,2.05);
+\foreach \x in{4.12,4.74,5.36,5.98}{\foreach \y in{.66,1.46}{\filldraw[fill=MOOCTint](\x,\y)rectangle(\x+.37,\y+.43);}}
+\node at(5.19,2.29){空盘块队列};\node at(5.19,.21){满盘块队列};
+\foreach\yy in{1.66,1.45}{\draw[dashed](-.84,\yy)--(.72,\yy);\draw[dashed](2.35,\yy)--(3.87,\yy);}
+\draw[->](.48,2.19)--(-.34,2.64);\node[above left,align=center]at(-.34,2.54){假脱机\\文件队列};
+\draw[->](5.92,-.01)--(6.7,-.29)node[right]{磁盘};
+\end{tikzpicture}

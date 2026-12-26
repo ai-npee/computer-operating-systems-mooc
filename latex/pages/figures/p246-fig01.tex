@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\fontsize{8}{10}\selectfont]
+\fill[MOOCTint](0,.66)rectangle(1.34,1.98);
+\draw(0,0)rectangle(1.34,3.3);\foreach\y in {.66,1.32,1.98,2.64}{\draw(0,\y)--(1.34,\y);}
+\node at(.67,2.97){DCT1};\node at(.67,1.65){DCT2};\node at(.67,.33){DCT$n$};\node[left,align=center]at(0,1.65){DCT\\集合};
+\node[anchor=north west,inner sep=0pt](t)at(3.15,2.95){\renewcommand{\arraystretch}{1.05}\begin{tabular}{|l|}\hline
+设备类型：type\\\hline
+设备标识符：deviceid\\\hline
+设备状态：忙/闲\\\hline
+控制器控制表指针\\\hline
+重复执行次数（或时间）\\\hline
+设备队列的队首指针\\\hline
+\end{tabular}};
+\draw[MOOCBlue,dashed,->](1.34,1.98)--(t.north west);\draw[MOOCBlue,dashed,->](1.34,.66)--(t.south west);
+\end{tikzpicture}

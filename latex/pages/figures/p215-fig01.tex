@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\fontsize{8}{10}\selectfont]
+\newcommand\RingSector[1]{\begin{scope}[xshift=#1cm]\draw(0,0)--(-151:3.15)arc[start angle=-151,end angle=-29,radius=3.15]--cycle;\foreach \r in {1.05,2.08}{\draw(-151:\r)arc[start angle=-151,end angle=-29,radius=\r];}\node[text=MOOCBlue,above]at(-.83,-.28){环0};\node[text=MOOCBlue,above]at(-1.75,-.73){环1};\node[text=MOOCBlue,above]at(-2.64,-1.24){环2};\end{scope}}
+\RingSector{0}\RingSector{6.9}
+\foreach \y in {-1.25,-1.49,-1.73}{\filldraw[fill=MOOCTint](-.24,\y-.105)rectangle(.24,\y+.105);}
+\draw[fill=white](0,-.62)circle(.12);\draw[fill=white](1.25,-1.43)circle(.12);\draw[fill=white](.48,-2.46)circle(.12);
+\draw[->](-.07,-1.145)--(-.07,-.74);\draw[->](.07,-.74)--(.07,-1.145);
+\node[left]at(-.12,-.62){调用};\node[right]at(.12,-.62){返回};
+\draw[->](.24,-1.41)--(1.12,-1.41);\draw[->](1.12,-1.54)--(.24,-1.54); \node[above]at(.64,-1.41){调用};\node[below]at(.64,-1.54){返回};
+\draw[->](.07,-1.84)--(.43,-2.34);\draw[->](.56,-2.33)--(.23,-1.84);
+\node at(0,-3.59){（a）程序调用};
+\begin{scope}[xshift=6.9cm]
+\filldraw[fill=MOOCTint](-.69,-1.65)rectangle(-.21,-1.43);
+\filldraw[fill=MOOCTint](.5,-1.7)rectangle(.98,-1.48);
+\draw[fill=white](.79,-1.11)circle(.12);\draw[fill=white](1.33,-2.24)circle(.12);
+\draw[->](-.21,-1.54)--(.675,-1.15);\node[left]at(-.75,-1.27){访问};
+\draw[->](.74,-1.7)--(1.22,-2.13);\node[right]at(1.33,-1.86){访问};
+\node at(0,-3.59){（b）数据访问};
+\end{scope}
+\end{tikzpicture}

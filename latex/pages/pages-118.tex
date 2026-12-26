@@ -1,0 +1,8 @@
+\MOOCPage{118}
+\noindent 为之分配的资源，也不分配给它。亦即，对若干个临界资源的分配，采取原子操作方式：要么把它所请求的资源全部分配给它，要么一个也不分配。由死锁理论可知，这样可以避免上述死锁情况的发生。为此，在wait(S)操作中增加了一个“AND”条件，故称之为AND同步，或同时wait(S)操作，即Swait(simultaneous wait)，其定义如下：
+\par\noindent\colorbox{MOOCTint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\fontsize{9.1bp}{12.7bp}\selectfont\begin{tabular}{@{}r@{\quad}l}1&Swait(S1, S2, $\cdots$, Sn)\{\\2&\quad while (TRUE) \{\\3&\qquad if (S1>=1 \&\& $\cdots$ \&\& Sn>=1) \{\\4&\qquad\quad for (i =1; i<=n; i++) Si$--$; ;\\5&\qquad\quad break;\\6&\qquad \}\\7&\qquad else\quad \{\\8&\qquad\quad place the process in the waiting queue associated with the first\\9&\qquad\quad Si found with Si<1, and set the program count of this process to\\10&\qquad\quad the beginning of Swait operation\\11&\qquad \}\\12&\quad \}\\13&\}\\14&Ssignal(S1, S2, $\cdots$, Sn)\{\\15&\quad while (TRUE) \{\\16&\qquad for (i=1; i<=n; i++) \{\\17&\qquad\quad Si++ ;\\18&\qquad\quad Remove all the process waiting in the queue associated with Si\\19&\qquad\quad into the ready queue.\\20&\qquad \}\\21&\quad \}\\22&\}\end{tabular}}}\par
+\MOOCLead{4}{信号量集}
+在前述记录型信号量机制中，wait(S)或signal(S)操作仅能对信号量施以加1或减1操作，这意味着每次只能对某类临界资源进行一个单位的申请或释放。当一次需要$N$个单位时，便要进行$N$次wait(S)操作，这显然是低效的，甚至会增加死锁的概率。此外，在有些情况下，为确保系统的安全性，当所申请的资源数量低于某一下限值时，还必须进行管制，不予以分配。因此，当进程申请某类临界资源时，在每次分配之前，都必须测试资源的数量，判断其是否大于可分配的下限值，进而决定是否予以分配。
+
+基于上述两点，可以对AND信号量机制加以扩充，即针对进程所申请的所有资源以及每类资源不同的需求量，在一次wait(S)或signal(S)操作中完成它们的申请或释放。进程对信号量S$_i$的测试值不再是1，而是该资源的分配下限值t$_i$，即要求S$_i$>=t$_i$，否则不予分配。一旦允许分配，则基于进程对该资源的需求值d$_i$（表示资源占用量）进行S$_i$:=S$_i$-d$_i$操作，而不是简单的S$_i$=S$_i$$-$1。由此可以形成一般化的“信号量集”机制。对应的Swait()和Ssignal()格式为：
+\MOOCShaded{Swait(S$_1$，t$_1$，d$_1$；$\cdots$；S$_n$，t$_n$，d$_n$)；\\\hspace*{2em}Ssignal(S$_1$，d$_1$；$\cdots$；S$_n$，d$_n$)；}

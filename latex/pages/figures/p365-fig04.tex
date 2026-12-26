@@ -1,0 +1,8 @@
+\noindent\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=7mm,y=7mm,font=\fontsize{7.6bp}{9bp}\selectfont,>=Stealth]
+\foreach\y/\r/\t in{4/Ring 3/用户应用,3/Ring 2/,2/Ring 1/,1/Ring 0/OS}{\node[text=MOOCBlue]at(.6,\y){\r};\node[draw,rounded corners=1mm,minimum width=2.2*7mm,minimum height=.65*7mm](u\y)at(3,\y){\t};}
+\foreach\y in{1.5,2.5,3.5}\draw(-.1,\y)--(4.15,\y);
+\node[draw,rounded corners=4mm,minimum width=4.16*7mm,minimum height=7mm](h)at(2.05,-.05){计算机硬件};
+\draw[->](u1.east) to[out=-45,in=35] (h.east);
+\draw[->](u4.east)--(5.45,4) .. controls (7.25,4) and (7.25,-.05) .. (h.east);
+\node[draw,align=center,fill=white]at(6.55,1.6){直接执行\\用户态和OS\\的指令};
+\end{tikzpicture}}\par

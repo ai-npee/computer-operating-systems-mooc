@@ -1,0 +1,19 @@
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,x=1cm,y=.52cm,>=latex]
+\foreach \top/\i/\addr in {5.1/1/240,2.35/2/380}{
+\node at(.75,\top+.34){进程\i};
+\draw[fill=MOOCTint](0,\top-.85)rectangle(1.5,\top);\draw(0,\top-1.7)rectangle(1.5,\top-.85);
+\node at(.75,\top-.425){editor};\node at(.75,\top-1.275){data\i};
+\draw(3.15,\top-1.7)rectangle(5.15,\top);\draw(4.15,\top)--(4.15,\top-1.7);\draw(3.15,\top-.85)--(5.15,\top-.85);
+\node at(3.65,\top-.425){160};\node at(4.65,\top-.425){80};\node at(3.65,\top-1.275){40};\node at(4.65,\top-1.275){\addr};}
+\node at(4.15,6.3){段表};\node at(3.65,5.55){段长};\node at(4.65,5.55){起始地址};
+\draw(7.2,0)rectangle(9.6,6.2);
+\foreach \y in {1,2,3,4,5}{\draw(7.2,\y)--(9.6,\y);}
+\draw[fill=MOOCTint](7.2,4)rectangle(9.6,5);
+\node at(8.4,4.5){editor};\node at(8.4,3.5){data1};\node at(8.4,2.5){\(\vdots\)};\node at(8.4,1.5){data2};\node at(8.4,.5){\(\vdots\)};
+\foreach \y/\v in {5/80,4/240,3/280,2/380,1/420}{\node[anchor=west]at(9.6,\y){\v};}
+\draw[->](5.15,4.675)--(7.2,4);
+\draw[->](5.15,1.925)--(7.2,5);
+\draw[->](5.15,1.075)--(7.2,2);
+\end{tikzpicture}
+\end{center}

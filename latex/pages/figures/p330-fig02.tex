@@ -1,0 +1,11 @@
+\begin{center}\begin{tikzpicture}[font=\scriptsize,x=.65cm,y=.43cm,line width=.4pt]
+\foreach \r/\a/\b in {0/{S.free}/99,1/{free[0]}/34,2/{free[1]}/35,3/{\dots}/{\dots},4/{free[96]}/70,5/{free[97]}/75,6/{free[98]}/98,7/{free[99]}/{}}{
+\ifnum\r=1 \fill[MOOCTint] (0,-\r) rectangle (1.2,-\r-1);\fi
+\draw (0,-\r) rectangle (1.2,-\r-1);
+\node[left] at (-.15,-\r-.5){\a};\node at (.6,-\r-.5){\b};}
+\draw[->] (1.2,-1.5)--(3.25,-1.5)--(3.25,0)--(5.2,0);
+\draw (2.2,-2.15) rectangle (3.4,-2.85); \draw[->] (1.2,-2.5)--(2.2,-2.5); \node[right] at (3.42,-2.5){35\#};
+\foreach \r/\v in {4/70,5/75,6/98}{\draw (2.2,-\r) rectangle (3.4,-\r-1); \draw[->] (1.2,-\r-.5)--(2.2,-\r-.5); \node[right] at (3.42,-\r-.5){\v\#};}
+\node[text=MOOCBlue,above] at (5.8,.0){34\#};
+\foreach \r/\v in {0/55,1/62,2/143,3/{\dots},4/85,5/87}{\draw (5.2,-\r) rectangle (6.4,-\r-1);\node at (5.8,-\r-.5){\v};}
+\end{tikzpicture}\end{center}

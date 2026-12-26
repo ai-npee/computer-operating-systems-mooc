@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=.81cm,y=.82cm,>=Stealth,font=\fontsize{8}{9.5}\selectfont]
+\foreach \x/\n/\id in{1.2/0/0,5.2/1/29,10.3/29/29}{
+\draw(\x-1.18,2.7)--(\x-.25,2.7)--(\x-.25,3.32)--(\x,3.32)--(\x,2.7)--(\x+4,2.7);
+\node[above]at(\x+2,2.7){Physical Sector \n};
+\foreach\i/\txt in{0/{Gap\\1},1/{ID\\Field\\\id},2/{Gap\\2},3/{Data\\Field\\\id},4/{Gap\\3}}{
+\filldraw[fill=MOOCTint](\x+.8*\i,1.11)rectangle(\x+.8*\i+.8,2.22);
+\node[align=center]at(\x+.8*\i+.4,1.67){\txt};}
+
+\draw[dashed](\x,2.7)--(\x,2.22);
+}
+\node[above]at(.4,2.7){Sector};\node[left]at(1.2,1.06){Byte};
+\draw[fill=white] (9.2,1.11)..controls(9.02,1.6)and(9.13,1.9)..(9.1,2.22)--(9.37,2.22)..controls(9.5,1.8)and(9.29,1.65)..(9.42,1.11)--cycle;
+\node at(9.68,2.7){$\sim$};
+\foreach\i/\txt/\byte in{0/{Synch\\Byte}/1,1/{Track\\\#}/2,2/{Head\\\#}/1,3/{Sector\\\#}/1,4/CRC/3}{
+\filldraw[fill=MOOCTint](.2+.95*\i,-1.04)rectangle(.2+.95*\i+.95,-.13);
+\node[align=center]at(.675+.95*\i,-.59){\txt};\node[below]at(.675+.95*\i,-1.08){\byte};}
+\draw(2.0,1.11)--(.2,-.13);\draw(2.8,1.11)--(4.95,-.13);
+\node[left]at(.1,-1.12){Byte};
+\foreach\i/\txt/\byte in{0/{Synch\\Byte}/1,1/Data/512,2/CRC/2}{
+\filldraw[fill=MOOCTint](6.72+.95*\i,-1.04)rectangle(6.72+.95*\i+.95,-.13);
+\node[align=center]at(7.195+.95*\i,-.59){\txt};\node[below]at(7.195+.95*\i,-1.08){\byte};}
+\draw(7.6,1.11)--(6.72,-.13);\draw(8.4,1.11)--(9.57,-.13);
+\draw(10.3,1.1)--(10.3,-.25);\draw(14.3,1.1)--(14.3,-.25);
+\draw[<->](10.3,-.02)--node[fill=white]{600Byte/Sector}(14.3,-.02);
+\foreach\x/\n in{1.2/0,5.2/1,10.3/29}{
+\foreach\i/\byte in{0/17,1/7,2/41,3/515,4/20}{\ifnum\n=1\ifnum\i=2\def\byte{40}\fi\fi\node[fill=white,inner sep=.65pt]at(\x+.8*\i+.4,.77){\byte};}}
+\end{tikzpicture}

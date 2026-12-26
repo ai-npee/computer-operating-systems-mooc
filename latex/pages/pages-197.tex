@@ -1,0 +1,28 @@
+\MOOCPage{197}
+\MOOCDense
+\def\AGTableCaption#1#2{\par\vspace{2pt}\noindent{\color{MOOCBlue}\bfseries\MOOCBold\fontsize{9.5bp}{12bp}\selectfont 表#1\quad #2\par}\nobreak\vspace{2pt}}
+\MOOCExerciseType{二、计算题}
+\MOOCQuestion{13}{\MOOCTerm{（考研真题）}某虚拟存储器的用户空间共有32个页面，每页1KB，内存16KB。假定某时刻系统为用户的第0、1、2、3页分配的物理块号为5、10、4、7，而该用户作业的长度为6页，试将十六进制的逻辑地址0A5C、103C、1A5C变换成物理地址。}
+\MOOCQuestion{14}{某请求调页系统，页表保存在寄存器中。若一个被替换的页未被修改过，则处理一个缺页中断需要8ms；若被替换的页已被修改过，则处理一个缺页中断需要20ms。内存存取时间为1$\mu$s，访问页表的时间可忽略不计。假定70\%被替换的页被修改过，为保证有效存取时间不超过2$\mu$s，可接受的最大缺页率是多少？}
+\MOOCQuestion{15}{\MOOCTerm{（考研真题）}某分页式虚拟存储系统，用于页面交换的磁盘的平均访问及传输时间是20ms，页表保存在内存中，访问时间为1$\mu$s，即每引用一次指令或数据，就需要访问内存2次。为改善性能，可以增设一个联想寄存器，若页表项在联想寄存器中，则只要访问1次内存。假设80\%的访问对应的页表项在联想寄存器中，剩下的20\%中，10\%的访问（即总数的2\%）会产生缺页。请计算有效访问时间。}
+\MOOCQuestion{16}{假定某OS存储器采用分页存储管理方式，一个进程在快表中的页表项如表6-1所示，在内存中的页表项如表6-2所示。}
+\par{\small\setlength{\tabcolsep}{0pt}\arrayrulecolor{MOOCRule}\renewcommand{\arraystretch}{1.01}
+\AGTableCaption{6-1}{快表中的页表项}
+\noindent\begin{tabular}{>{\centering\arraybackslash}p{.497\linewidth}|>{\centering\arraybackslash}p{.497\linewidth}}
+\rowcolor{MOOCBlue}\color{white}\bfseries 页号&\color{white}\bfseries 页帧号\\
+0&f1\\\hline 1&f2\\\hline 2&f3\\\hline 3&f4\\\arrayrulecolor{MOOCBlue}\hline
+\end{tabular}\par
+\AGTableCaption{6-2}{内存中的页表项}
+\noindent\arrayrulecolor{MOOCRule}\begin{tabular}{>{\centering\arraybackslash}p{.497\linewidth}|>{\centering\arraybackslash}p{.497\linewidth}}
+\rowcolor{MOOCBlue}\color{white}\bfseries 页号&\color{white}\bfseries 页帧号\\
+4&f5\\\hline 5&f6\\\hline 6&f7\\\hline 7&f8\\\hline 8&f9\\\hline 9&f10\\\arrayrulecolor{MOOCBlue}\hline
+\end{tabular}\par}
+{\kaishu 注：只列出不在快表中的页表项。\par}
+假定该进程长度为320B，每页32B。现有逻辑地址101 204 576（八进制），若上述逻辑地址能变换成物理地址，则说明变换的过程，并指出具体的物理地址；若不能变换，则说明其原因。
+\MOOCQuestion{17}{有一个矩阵int A[100, 100]以行优先方式进行存储。计算机采用虚拟存储系统，物理内存共有3页，其中1页用来存放程序，其余2页用来存放数据。假设程序已在内存中占了1页，其余2页空闲。若每页可存放200个整数，则程序1、程序2执行的过程中各会发生多少次缺页？每页只能存放100个整数时，会发生多少次缺页？以上结果说明了什么问题？}
+\MOOCShaded{\begin{tabular}{p{.36\linewidth}p{.36\linewidth}}
+程序1：&程序2：\\
+for(i=0; i$<$100; i++) &for(j=0; j$<$100; j++)\\
+\quad for(j=0; j$<$100; j++)&\quad for(i=0; i$<$100; i++)\\
+\qquad A[i, j]=0;&\qquad A[i, j]=0;
+\end{tabular}}

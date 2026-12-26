@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\fontsize{8}{10}\selectfont,box/.style={draw,align=center,minimum width=3.1cm,inner sep=3pt},dec/.style={diamond,aspect=3,draw,align=center,fill=MOOCTint,inner sep=.7pt},arr/.style={->}]
+\node[box,rounded corners] (a) at(0,5.4){虚段S不在内存中};
+\node[box] (b) at(0,4.5){阻塞请求进程};
+\node[dec] (c) at(0,3.4){内存中是否\\有合适的空区?};
+\node[box] (d) at(0,2.25){从外存读入虚段S};
+\node[box] (e) at(0,1.35){修改段表及内存空区链};
+\node[box] (f) at(0,.45){唤醒请求进程};
+\node[box,rounded corners] (g) at(0,-.45){返回};
+\draw[arr](a)--(b);\draw[arr](b)--(c);\draw[arr](c)--node[left]{是}(d);
+\draw[arr](d)--(e);\draw[arr](e)--(f);\draw[arr](f)--(g);
+\node[dec] (h) at(5,2.55){内存中所有空区\\之和$\geq$S?};
+\node[box,minimum width=2.6cm] (i) at(5,1.25){拼接空区，以形成\\一个合适的空区};
+\node[box,minimum width=2.8cm] (j) at(8.9,1.25){淘汰一个或几个实段，\\以形成一个合适的空区};
+\draw[arr](c.east)--node[above]{否}(5,3.4)--(h.north);
+\draw[arr](h)--node[left]{是}(i);
+\draw[arr](h.east)--node[above]{否}(8.9,2.55)--(j);
+\draw(i.south)--(5,.25)coordinate(k);
+\draw(j.south)|-(k);
+\draw[arr](k)--(2.3,.25)--(2.3,2.8)--(0,2.8);
+\end{tikzpicture}

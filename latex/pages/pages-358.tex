@@ -1,0 +1,25 @@
+\MOOCPage{358}
+\noindent 月，在完成基本功能、动态迁移以及主要的性能优化后，KVM正式诞生。同年，KVM模块的源代码正式进入Linux内核，成为其内核源代码的一部分。
+
+KVM的运行需要主机具有Intel 80x86体系结构且硬件支持虚拟化技术（如Intel VT或AMD-V），还需要将一个经过修改的QEMU软件作为虚拟机的上层控制软件，并使用其界面。KVM本身并不模拟任何硬件，而是使相应的硬件单元能提供虚拟化能力。由于KVM在Linux内核中，其可以直接在主机上执行虚拟机中的部分指令，这为虚拟机提供了良好的CPU虚拟化和内存虚拟化功能。而QEMU软件主要进行I/O设备虚拟化，用于辅助KVM进行整个虚拟化过程。
+
+KVM能在不改变Linux或Windows镜像的情况下同时运行多个虚拟机，并为每个虚拟机配置个性化硬件环境。支持KVM虚拟化技术的OS有很多，包括各种版本的Linux、FreeBSD、Solaris、Windows、Mac OS、Haiku、ReactOS、Plan 9、AROS Research OS等。
+\MOOCThink{请在你自己的计算机上安装一个虚拟机软件，如VMware Workstation，并安装一个客户机OS，如Linux系统。请思考这种安装方式与直接安装OS有何异同。}
+\MOOCSection{11.5}{本章小结}
+虚拟化技术是指在一台物理机上引入一个虚拟软件层，以模拟出一个或多个虚拟机。云计算技术使大量的硬件资源通过虚拟化技术结合成了一个有机整体。虚拟化技术是云计算技术得以实现的重要基石。
+
+本章重点介绍了虚拟化和云计算。在介绍虚拟化的引入、发展、必要条件和实现方法的基础上，详细介绍了虚拟化的各项技术，包括VMM、CPU虚拟化、内存虚拟化、I/O虚拟化和多核虚拟化。在此基础上，引出了云计算，介绍了云计算的定义和基本特征，以及云环境下的虚拟机迁移、授权和检查。最后，给出了虚拟机软件的两个实例，以帮助读者更好地理解虚拟机的相关概念与技术实现。
+
+\par\medskip\hypertarget{mooc.ex.11}{}\bookmark[level=1,dest={mooc.ex.11}]{习题11}\centerline{\color{MOOCBlue}\bfseries\MOOCBold\fontsize{14bp}{18bp}\selectfont\MOOCBack{item.358}{习题11}}\nobreak\smallskip\noindent{\color{MOOCBlue}\rule{\linewidth}{.5bp}}\par\nobreak
+\MOOCQuestion{1}{何谓虚拟化？为什么要引入虚拟化？}
+\MOOCQuestion{2}{请简述虚拟化的发展过程。}
+\MOOCQuestion{3}{实现虚拟化的主要技术有哪些？请简要说明。}
+\MOOCQuestion{4}{举例说明硬件辅助虚拟化与全虚拟化的结合。}
+\MOOCQuestion{5}{何谓VMM？它主要有哪些类型？}
+\MOOCQuestion{6}{何谓CPU虚拟化？如何实现CPU虚拟化？}
+\MOOCQuestion{7}{试比较解释执行技术、扫描与修补技术以及二进制翻译技术的优缺点。}
+\MOOCQuestion{8}{VMM控制虚拟机进行上下文切换的主要实现方式有哪些？}
+\MOOCQuestion{9}{试说明内存虚拟化中两级内存映射的过程。}
+\MOOCQuestion{10}{请简述全设备模拟、半虚拟化和直接I/O这3种设备虚拟化技术。}
+\MOOCQuestion{11}{实现多核虚拟化的主要困难有哪些？}
+\MOOCQuestion{12}{何谓云计算？为什么要引入云计算？}

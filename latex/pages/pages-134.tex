@@ -1,0 +1,23 @@
+\MOOCPage{134}
+\MOOCExerciseTitle{4}
+\MOOCExerciseType{一、简答题}
+\MOOCQuestion{1}{什么是临界资源？什么是临界区？}
+\MOOCQuestion{2}{同步机制应遵循的准则有哪些？}
+\MOOCQuestion{3}{为什么各进程对临界资源的访问必须互斥？}
+\MOOCQuestion{4}{如何保证各进程互斥地访问临界资源？}
+\MOOCQuestion{5}{何谓“忙等”？它有什么缺点？}
+\MOOCQuestion{6}{试述采用Peterson算法实现临界区互斥的原理。}
+\MOOCQuestion{7}{哪些硬件方法可以解决进程互斥问题？简述它们的用法。}
+\MOOCQuestion{8}{\MOOCTerm{（考研真题）}如果用于进程同步的信号量的P、V操作不用原语实现，则会产生什么后果？举例说明。}
+\MOOCQuestion{9}{AND信号量机制的基本思想是什么？它能解决什么问题？}
+\MOOCQuestion{10}{利用信号量机制实现进程互斥时，针对互斥信号量的wait()和signal()操作为什么要成对出现？}
+\MOOCQuestion{11}{什么是管程？它有哪些特性？}
+\MOOCQuestion{12}{试简述管程中条件变量的含义与作用。}
+\MOOCExerciseType{二、计算题}
+\MOOCQuestion{13}{若信号量的初值为2，当前值为$-1$，则表示有多少个等待进程？请分析。}
+\MOOCQuestion{14}{有$m$个进程共享同一临界资源，若使用信号量机制实现对某个临界资源的互斥访问，请求出信号量的变化范围。}
+\MOOCQuestion{15}{若有4个进程共享同一程序段，而且每次最多允许3个进程进入该程序段，则信号量值的变化范围是什么？}
+\MOOCExerciseType{三、综合应用题}
+\MOOCQuestion{16}{\MOOCTerm{（考研真题）}3个进程P$_1$、P$_2$、P$_3$互斥地使用一个包含$N$（$N>0$）个单元的缓冲区。P$_1$每次用produce( )生成一个正整数，并用put( )将其送入缓冲区的某一空单元中；P$_2$每次用getodd( )从该缓冲区中取出一个奇数，并用countodd( )统计奇数的个数；P$_3$每次用geteven( )从该缓冲区中取出一个偶数，并用counteven( )统计偶数的个数。请用信号量机制实现这3个进程的同步与互斥活动，并说明所定义的信号量的含义。要求用伪代码描述。}
+\MOOCQuestion{17}{\MOOCTerm{（考研真题）}某银行提供了1个服务窗口和10个供顾客等待时使用的座位。顾客到达银行时，若有空座位，则到取号机上领取一个号，等待叫号。取号机每次仅允许一位顾客使用。当营业员空闲时，通过叫号选取一位顾客，并为其服务。顾客和营业员的活动过程描述如下。}
+\par\noindent\colorbox{MOOCTint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\fontsize{9.4bp}{13bp}\selectfont\begin{tabular}{@{}r@{\quad}l}1&cobegin\{\\2&\quad process 顾客 i\{\\3&\qquad 从取号机上获得一个号码；\\4&\qquad 等待叫号；\end{tabular}}}\par

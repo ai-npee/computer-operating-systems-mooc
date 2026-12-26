@@ -1,0 +1,6 @@
+\begin{tikzpicture}[font=\small,x=.75cm,y=.75cm,>=Stealth]
+\tikzset{box/.style={draw,minimum width=1.2cm,minimum height=.47cm}}
+\foreach \x/\y/\n in{3/6/A,3/4.75/B,6/3.15/C,0/1.65/D,3/0/E}\node[box,fill=MOOCTint](\n)at(\x,\y){\n};
+\node[box](w)at(0,3.15){Wang};\node[box](z)at(3,3.15){Zhang};
+\foreach\a/\b in{A/B,B/w,B/z,B/C,w/D,D/E,z/E,C/E}\draw[->](\a.south)--(\b.north);
+\end{tikzpicture}

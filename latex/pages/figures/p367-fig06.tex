@@ -1,0 +1,12 @@
+\begin{center}\resizebox{.69\linewidth}{!}{\begin{tikzpicture}[x=7mm,y=7mm,font=\small,>=Stealth]
+\foreach\y/\r/\t in{4/Ring 3/用户应用,3/Ring 2/,2/Ring 1/}{\node[text=MOOCBlue]at(0,\y){\r};\node[draw,rounded corners=1mm,minimum width=5.2*7mm,minimum height=.65*7mm](u\y)at(4.25,\y){\t};}
+\node[text=MOOCBlue]at(0,1){Ring 0};
+\node[draw,fill=MOOCTint,rounded corners=1mm,minimum width=5.2*7mm,minimum height=.65*7mm](u1)at(4.25,1){半虚拟化的客户机OS};
+\foreach\y in{.5,1.5,2.5,3.5,-.8}\draw(-.85,\y)--(7.0,\y);
+\node[draw,rounded corners=4mm,minimum width=7.0*7mm,minimum height=.95*7mm](v)at(3.5,-.12){虚拟化软件层};
+\node[draw,rounded corners=4mm,minimum width=7.0*7mm,minimum height=.95*7mm](h)at(3.5,-1.46){计算机硬件};
+\draw[->](u2.east) to[out=-30,in=30] (u1.east);\draw[->](u1.east) to[out=-30,in=30] (v.east);
+\draw[->](u4.east)--(10.45,4) .. controls (13.7,4) and (13.7,-.12) .. (10.45,-.12)--(v.east);
+\node[draw,align=center,fill=white,anchor=west]at(7.6,1.04){使用超级调用来\\替换不可虚拟化\\的OS指令};
+\node[draw,align=center,fill=white,anchor=west]at(13.25,3.1){直接执行\\用户态请求};
+\end{tikzpicture}}\end{center}

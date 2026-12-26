@@ -1,0 +1,7 @@
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+\foreach \i in{1,...,4}{\begin{scope}[shift={({3*(\i-1)},0)}]
+\fill[MOOCTint](0,0)--(90:1.2)arc(90:45:1.2)--cycle;\draw(0,0)circle(1.2cm);
+\foreach\a in{0,45,...,315}\draw(0,0)--(\a:1.2);
+\node at(67.5:.72){\i};
+\end{scope}}
+\end{tikzpicture}

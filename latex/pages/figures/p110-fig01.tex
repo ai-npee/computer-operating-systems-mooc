@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=.105cm,y=.8cm,font=\scriptsize,>=stealth]
+\draw[->](0,0)--(92,0) node[below left]{$t$ (ms)};\foreach\x in {0,10,...,80}{\fill(\x,0)circle(1pt);\node[below right,inner sep=.8pt] at(\x,0){\x};}
+\draw(0,0)--(0,.65)--(10,.65)--(10,-.65)--(30,-.65)--(30,.65)--(40,.65)--(40,-.65)--(45,-.65)--(45,.65)--(55,.65)--(55,-.65)--(70,-.65)--(70,.65)--(80,.65)--(80,-.65)--(90,-.65);
+\foreach \x/\n in {0/1,10/2,30/3,40/4,45/5,55/6,70/7,80/8}\node[above right,inner sep=.7pt] at(\x,0){$t_{\n}$};
+\foreach \x/\n in {5/1,35/2,50/3,75/4}\node[above] at(\x,.65){\textcolor{blue!55!gray}{A$_{\n}$} (10)};
+\foreach \x/\n/\t in {20/1/20,42.5/1/5,62.5/2/15,85/2/10}\node[below] at(\x,-.65){\textcolor{blue!55!gray}{B$_{\n}$} (\t)};
+\end{tikzpicture}

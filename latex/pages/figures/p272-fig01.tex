@@ -1,0 +1,7 @@
+\begin{tikzpicture}[font=\small,x=1cm,y=.55cm,>=Stealth]
+\node at(0,3.65){用户（程序）};
+\draw(-2.6,0)rectangle(2.6,3);
+\draw(-2.6,1)--(2.6,1)(-2.6,2)--(2.6,2);
+\foreach \i/\s in {.5/对象及其属性,1.5/对对象进行操纵和管理的软件集合,2.5/文件系统接口}\node at(0,\i){\ifdim\i pt=1.5pt\scriptsize\fi\s};
+\foreach \x in {-1.5,-.5,.5,1.5}\draw[->](\x,3.96)--(\x,3);
+\end{tikzpicture}

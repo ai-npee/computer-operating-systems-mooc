@@ -1,0 +1,15 @@
+\MOOCPage{111}
+\noindent 斥方式，这样的资源被称为临界资源（critical resource）。临界资源既可以是硬件资源，也可以是软件资源，如共享变量、文件等。下面将通过一个简单的例子来对其进行说明。
+
+生产者-消费者（producer-consumer）问题是一个著名的进程同步问题。它描述的是：有一组生产者进程在生产产品，并将这些产品提供给一组消费者进程去消费。为使生产者进程与消费者进程能够并发执行，在两者之间设置了一个具有$n$个缓冲区的缓冲池，生产者进程将它所生产的产品放入一个缓冲区中；消费者进程可从一个缓冲区中取走产品并进行消费。尽管所有的生产者进程和消费者进程都是以异步方式运行的，但它们之间必须保持同步，即不允许消费者进程到一个空缓冲区中去取产品；也不允许生产者进程向一个已装满产品且产品尚未被取走的缓冲区投放产品。
+
+我们可以利用一个数组buffer来表示上述具有$n$个缓冲区的缓冲池。每投入（或取出）一个产品时，缓冲池buffer中暂存产品（或已取走产品的空闲单元）的数组单元指针in（或out）加1。由于这里由buffer组成的缓冲池是被组织成循环缓冲的，故应把输入指针in（或输出指针out）加1，表示为in = (in+1) \% $n$（或out = (out+1) \% $n$）。当(in+1) \% $n$=out时表示缓冲池满，而in=out则表示缓冲池空。此外，还引入了一个整型变量counter，其初值为0。每当生产者进程向缓冲池中投放（或取走）一个产品后，使counter加1（或减1）。生产者进程和消费者进程共享下列变量：
+\MOOCShaded{int in=0，out=0，counter=0;\\item buffer[n];}
+指针in和out初始化为0。在生产者进程中使用一个局部变量nextp，用于暂时存放每次刚生产出来的产品；而在消费者进程中，则使用一个局部变量nextc，用于存放每次要消费的产品。
+
+生产者程序如下：
+\par\noindent\colorbox{MOOCTint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\fontsize{9.25bp}{12.75bp}\selectfont
+\begin{tabular}{@{}r@{\quad}l@{}}1&void producer( )\{\\2&\quad while(1) \{\\3&\qquad produce an item in nextp ;\\4&\qquad $\cdots$\\5&\qquad while (counter==n) ;\\6&\qquad buffer[ in ]= nextp ;\\7&\qquad in = (in+1) \% n ;\\8&\qquad counter++ ;\\9&\quad \}\\10&\} ;\end{tabular}}}\par
+消费者程序如下：
+\par\noindent\colorbox{MOOCTint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\fontsize{9.25bp}{12.75bp}\selectfont
+\begin{tabular}{@{}r@{\quad}l@{}}1&void consumer( )\{\\2&\quad while(1) \{\\3&\qquad while (counter==0) ;\\4&\qquad nextc=buffer[ out ] ;\\5&\qquad out = (out+1) \% n ;\\6&\qquad counter$--$ ;\\7&\qquad consumer the item in nextc ;\\8&\qquad $\cdots$\\9&\quad \}\\10&\} ;\end{tabular}}}\par

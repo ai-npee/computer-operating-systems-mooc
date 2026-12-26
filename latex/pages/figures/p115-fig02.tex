@@ -1,0 +1,2 @@
+\begin{tikzpicture}[x=.83cm,y=.83cm,font=\scriptsize,>=stealth,proc/.style={draw,circle,inner sep=2pt},res/.style={draw,fill=blue!15,minimum width=.69cm,minimum height=.45cm}]
+\node[proc](a)at(0,1.42){P$_1$};\node[res](b)at(-1.45,.7){m$_3$};\node[proc](c)at(-1.45,-.67){P$_3$};\node[res](d)at(0,-1.42){m$_2$};\node[proc](e)at(1.45,-.67){P$_2$};\node[res](f)at(1.45,.7){m$_1$};\foreach\i/\j in {a/b,b/c,c/d,d/e,e/f,f/a}\draw[->](\i)to[bend left=17](\j);\end{tikzpicture}

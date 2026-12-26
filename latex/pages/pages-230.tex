@@ -1,0 +1,14 @@
+\MOOCPage{230}
+模拟脱机输出时外围控制机的功能，把数据从磁盘传送到低速输出设备上。这样，便可在主机的直接控制下实现以前的脱机输入/脱机输出功能。此时的外围操作与CPU对数据的处理同时进行，我们把这种在联机情况下实现的同时外围操作技术，称为SPOOLing（全称：simultaneous peripheral operating online）技术，或称为假脱机技术。
+\MOOCLead{2}{假脱机系统的组成}
+如前所述，假脱机技术是对脱机输入/脱机输出系统的模拟，相应地，如图7-22（a）所示，假脱机系统建立在通道技术和多道程序技术的基础上，以高速随机外存（通常为磁盘）为后援存储器，其主要由4部分组成。图7-22（b）所示为假脱机系统的工作原理。
+\par\noindent{\centering
+\resizebox{.63\linewidth}{!}{\input{pages/figures/p251-fig01}}\par
+{\small（a）假脱机系统的组成\par}
+\smallskip
+\resizebox{.93\linewidth}{!}{\input{pages/figures/p251-fig02}}\par
+{\small（b）假脱机系统的工作原理\par}
+\smallskip
+\resizebox{.64\linewidth}{!}{\input{pages/figures/p251-fig03}}\par
+{\small（c）假脱机打印机系统的组成\par}
+\MOOCFigCaption{7-22}{假脱机系统}}

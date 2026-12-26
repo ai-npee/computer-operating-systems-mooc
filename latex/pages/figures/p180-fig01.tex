@@ -1,0 +1,11 @@
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1cm,y=.5cm,>=latex]
+\draw(0,2)--(0,0)--(8.5,0)--(8.5,2);
+\draw(2.9,0)--(2.9,2)(5.8,0)--(5.8,2);
+\foreach \a/\b/\t/\v in {0/2.9/外层页号/P_1,2.9/5.8/外层页内地址/P_2,5.8/8.5/页内地址/d}{
+\draw[<->](\a,.92)--(\b,.92);
+\pgfmathsetmacro{\c}{(\a+\b)/2}\node[text=MOOCBlue]at(\c,1.42){\t};\node at(\c,.48){\(\v\)};
+}
+\foreach \x/\t in {0/31,2.62/22,3.1/21,5.5/12,6.08/11,8.5/0}{\node at(\x,-.48){\t};}
+\end{tikzpicture}
+\end{center}

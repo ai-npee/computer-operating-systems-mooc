@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=.077cm,y=.68cm,>=stealth,font=\fontsize{6.6bp}{7.3bp}\selectfont,align=center,every node/.style={inner sep=.7pt}]
+\foreach \y in {0,-1.65,-3.45,-5.45}\draw[->](0,\y)--(114,\y)node[below left]{$t$ (ms)};
+\foreach \t in {0,10,...,100}\node[below] at (\t,0){\t};
+\foreach \a/\n in {0/1,20/2,40/3,60/4,80/5}{\draw[fill=blue!15](\a,.34)rectangle++(10,.34);\node at (\a+5,.5){A$_{\n}$};\ifnum\n=5\draw[<-](100,.7)--(103,1.38)node[above]{A$_5$\\截止时间};\else\draw[<-](\a+20,.7)--++(0,.68) node[above]{A$_{\n}$\\截止时间};\fi}
+\foreach \a/\n in {0/1,50/2}{\draw(\a,0)rectangle++(25,.34);\node at (\a+12.5,.16){B$_{\n}$};\ifnum\n=2\draw[<-](100,.7)--(94,1.5)--(94,2.28)node[above]{B$_2$\\截止时间};\else\draw[<-](\a+50,.7)--++(0,1.58)node[above]{B$_{\n}$\\截止时间};\fi}
+\foreach \a/\b/\n/\job/\y in {0/10/1/A/-1.65,10/20/1/B/-1.65,20/30/2/A/-1.65,30/40/1/B/-1.65,40/50/3/A/-1.65,50/60/2/B/-1.65,60/70/4/A/-1.65,70/80/2/B/-1.65,80/90/5/A/-1.65,90/95/2/B/-1.65,0/25/1/B/-3.45,25/35/2/A/-3.45,40/50/3/A/-3.45,50/75/2/B/-3.45,80/90/5/A/-3.45,0/10/1/A/-5.45,10/20/1/B/-5.45,20/30/2/A/-5.45,30/45/1/B/-5.45,45/55/3/A/-5.45,55/60/2/B/-5.45,60/70/4/A/-5.45,70/90/2/B/-5.45,90/100/5/A/-5.45}{\def\A{A}\ifx\job\A\def\blk{blue!15}\else\def\blk{white}\fi\draw[fill=\blk](\a,\y)rectangle(\b,\y+.34);\node at ({(\a+\b)/2},\y+.16){\job$_{\n}$};}
+\foreach \y in {-1.65,-3.45,-5.45}{\foreach \t/\lab in {20/A$_1$,40/A$_2$,50/B$_1$,60/A$_3$,80/A$_4$,100/{A$_5$，B$_2$}}{\draw[<-](\t,\y-.02)--++(0,-.34)node[below]{\lab};}}
+\node at (50,-2.59){（错过）};\node at (20,-4.4){（错过）};\node at (80,-4.4){（错过）};
+\foreach \y/\s in {.3/{到达时间、执行时间和\\最晚截止时间},-1.48/固定优先级调度,-3.28/固定优先级调度,-5.28/{使用完成截止时间最早和\\最晚截止时间调度}}\node[anchor=east] at (-3,\y){\s};\end{tikzpicture}

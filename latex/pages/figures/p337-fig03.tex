@@ -1,0 +1,18 @@
+\begin{center}\resizebox{.72\linewidth}{!}{\begin{tikzpicture}[x=6mm,y=6mm,font=\small,>=Stealth]
+\def\nums{0/000,1/001,2/010,3/011,4/100,5/101,6/110,7/111}
+\foreach \i/\v in \nums{\node[draw,rotate=90,inner sep=1.2pt](c\i)at(\i,1.85){\v};\draw(\i,1.37)--(\i,-7);\node[draw,inner sep=1.2pt](m\i)at(-1.5,-\i){\v};\draw(-.9,-\i)--(7,-\i);}
+\node[text=MOOCBlue]at(3.5,2.55){CPU};\node[text=MOOCBlue,align=center]at(-2.8,-3.5){存\\储\\器\\模\\块};
+\foreach \i in{0,...,7}\foreach \j in{0,...,7}{\draw(\i,-\j)circle(.22);}
+\foreach \i/\j in{2/6,5/5,6/2}{\filldraw[fill=MOOCTint](\i,-\j)circle(.22);}
+\draw[<-](2,-6.22)--(1,-8.25)node[below]{关闭的交叉开关};
+\draw[<-](6,-7.22)--(6,-8.2)node[below]{打开的交叉开关};
+\foreach \y/\st in{-.5/open,-7.9/close}{
+\begin{scope}[yshift=\y*6mm,xshift=77mm]
+\ifx\st\empty\fi
+\ifdim\y pt<-1pt \fill[MOOCTint](0,0)circle(2.1);\fi
+\draw(0,0)circle(2.1);\draw(-3,0)--(-.10,0) arc(90:-90:.10)--(3,0);\draw(0,-2.9)--(0,2.9);
+\draw(.0,1.1)--(.35,1.1);\draw(.55,1.1)circle(.18);\draw(1.0,.55)circle(.18);\draw(1.0,.37)--(1.0,0);
+\ifdim\y pt<-1pt\draw(.67,1.00)--(.87,.66);\draw[<-](.92,1.04)--(2.63,1.9)node[right]{交叉开关关闭};\else\draw[<-](1.15,1.05)--(2.63,1.9)node[right]{交叉开关打开};\fi
+\end{scope}}
+\draw[->](7,-1)--(10.7,-.5);\draw[->](5,-5)--(10.7,-7.9);
+\end{tikzpicture}}\end{center}

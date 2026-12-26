@@ -1,0 +1,14 @@
+\usetikzlibrary{decorations.pathreplacing}
+\begin{tikzpicture}[font=\small,x=.74cm,y=.68cm,>=Stealth]
+\tikzset{blk/.style={draw,minimum height=.5cm,align=center},wide/.style={blk,minimum width=6.8cm}}
+\node[blk,minimum width=3.3cm](app)at(0,9.2){应用程序};
+\node[wide](sys)at(0,7.65){系统调用};
+\node[wide,fill=MOOCTint](vfs)at(0,6.35){VFS};
+\node[wide](dev)at(0,3.35){通用块设备层};
+\node[wide](driver)at(0,2.05){设备驱动程序};
+\foreach \x/\s/\i in{-4/ext2/a,-2/ext3/b,0/FAT/c,2/{\(\cdots\)}/d,4/NFS/e}{\node[blk](\i)at(\x,4.95){\s};\draw[->](vfs.south)--(\i.north);\draw[->](\i.south)--(dev.north);}
+\node[blk,minimum width=2.4cm](local)at(-2.8,.26){本地硬盘};
+\node[blk,minimum width=2.4cm](remote)at(2.8,.26){网络存储};
+\foreach \a/\b in{app/sys,sys/vfs,dev/driver,driver/local,driver/remote}\draw[->](\a.south)--(\b.north);
+\foreach \y/\z/\s in{8.55/9.9/用户空间,1.4/8.25/内核空间,-.45/.95/硬件}{\draw[dashed](-4.85,\y)rectangle(4.85,\z);\draw[decorate,decoration={brace,amplitude=4pt}](4.95,\z)--(4.95,\y);\node[MOOCBlue,right]at(5.2,{(\y+\z)/2}){\s};}
+\end{tikzpicture}

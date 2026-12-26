@@ -1,0 +1,10 @@
+\begin{tikzpicture}[font=\small,x=.6cm,y=.6cm,>=Stealth]
+\def\dir#1#2#3#4{\draw[fill=#3](#1,5)rectangle++(2.0,1.8);\foreach\y in{5.45,5.9,6.35}\draw(#1,\y)--++(2,0);\node[above]at(#1+1,6.8){#2的目录};\coordinate(dir#4)at(#1+1,5.18);\fill(dir#4)circle(1.2pt);}
+\def\state#1#2#3{\draw(#1,1.6)rectangle++(2.1,1.25);\node[font=\scriptsize,align=center]at(#1+1.05,2.22){owner=C\\#3};\draw[->](#1+.95,1.6)--(#1+.95,.6);\draw(#1+.95,.3)circle(.3);\node[below,font=\scriptsize,inner sep=1pt]at(#1+.95,-.12){#2};}
+\dir{0}{C}{white}{A}\state{.1}{（a）建立链接前}{count=1}
+\draw[->](dirA)--(1.05,2.85);
+\dir{3.2}{\textcolor{MOOCBlue}{B}}{MOOCTint}{B}\dir{5.8}{C}{white}{C}\state{4.6}{（b）建立链接后}{\textcolor{MOOCBlue}{count=2}}
+\draw[->](dirB)--(4.95,2.85);\draw[->](dirC)--(6.05,2.85);
+\dir{9.0}{\textcolor{MOOCBlue}{B}}{MOOCTint}{D}\state{9.1}{（c）拥有者删除文件后}{count=1}
+\draw[->](dirD)--(10.05,2.85);
+\end{tikzpicture}

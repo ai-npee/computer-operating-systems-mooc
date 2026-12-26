@@ -1,0 +1,12 @@
+\par{\centering\begin{tikzpicture}[x=1mm,y=-1mm,font=\songti\fontsize{7.7bp}{8.9bp}\selectfont,decision/.style={diamond,draw,fill=MOOCTint,align=center,minimum width=20mm,minimum height=10mm,inner sep=.5mm,aspect=2.05},block/.style={draw,align=center,minimum width=24mm,inner sep=1.1mm},>={Latex[length=1.55mm]},every path/.style={line width=.42bp}]
+\node[anchor=east]at(-32,0){开始};\draw[->](-32,0)--(-27,0);
+\node[decision] (more) at(-3,0){是否还有\\下一个作业？};
+\node[block] (trans) at(37,0){把下一个作业的\\源程序转换为\\目标程序};
+\node[decision](err)at(37,21){源程序\\是否有错？};
+\node[block](load)at(37,40){装配\\目标程序};
+\node[block](run)at(-4,40){运行\\目标程序};
+\draw(-27,0)--(more.west);\draw[->](more.east)--node[above]{是}(trans.west);
+\draw[->](more.south)--node[left]{否}++(0,5.7);\node at(-3,15.3){停止};
+\draw[->](trans.south)--(err.north);\draw[->](err.south)--node[left]{否}(load.north);\draw[->](load.west)--(run.east);\draw[->](err.west)--node[above,pos=.08]{是}(-27,21);\draw[->](run.west)--(-27,40);\draw(-27,40)--(-27,0);
+\foreach \y in {0,21,40}{\fill(-27,\y)circle(.48mm);}
+\end{tikzpicture}\par}

@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\fontsize{8}{10}\selectfont]
+\foreach \x in {0,5.7}{
+\begin{scope}[xshift=\x cm]
+\draw(0,0)circle(1.57);
+\foreach \n/\angle/\label in{1/90/R,2/30/R,3/-30/G,4/-90/G,5/-150/G,6/150/G}{
+\ifdim\x pt>0pt\ifnum\n=3\def\label{C}\fi\fi
+\node[draw,fill=MOOCTint,minimum width=.66cm,minimum height=.45cm,inner sep=1pt]at(\angle:1.57){\label};
+\node at(\angle:1.03){\n};
+}
+\draw[fill=white,line width=.5pt](0,1.80)--(-.14,2.00)--(-.066,2.00)--(-.066,2.24)--(.066,2.24)--(.066,2.00)--(.14,2.00)--cycle;\node[above right]at(.06,2.19){Nexti};
+\draw[fill=white,line width=.5pt](1.70,-.785)--(1.91,-.93)--(1.91,-.86)--(2.21,-.86)--(2.21,-.71)--(1.91,-.71)--(1.91,-.64)--cycle;
+\ifdim\x pt>0pt
+\node[right]at(2.06,-1.10){Current};
+\draw[fill=white,line width=.5pt](0,-1.80)--(-.14,-2.00)--(-.066,-2.00)--(-.066,-2.24)--(.066,-2.24)--(.066,-2.00)--(.14,-2.00)--cycle;\node[below right]at(.3,-2.1){Nextg};
+\else
+\node[right]at(2.06,-1.10){Nextg};
+\fi
+\end{scope}
+}
+\end{tikzpicture}

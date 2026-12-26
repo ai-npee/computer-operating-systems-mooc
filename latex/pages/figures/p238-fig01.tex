@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\fontsize{8}{10}\selectfont,box/.style={draw,align=center,inner sep=3pt,minimum width=1.67cm}]
+\node[box,minimum width=3.1cm](a)at(0,6.6){唤醒被阻塞的\\驱动程序进程};
+\node[box,minimum width=3.1cm](b)at(0,5.28){对被中断进程的CPU\\现场环境进行保护};
+\draw[fill=MOOCTint](-2.375,3.98)--(-1.41,4.44)--(1.41,4.44)--(2.375,3.98)--(1.41,3.52)--(-1.41,3.52)--cycle;\node[align=center,minimum width=4.75cm,minimum height=.92cm](c)at(0,3.98){分析中断原因，转入\\相应的中断处理程序};
+\draw[->](0,7.55)--(a);\draw[<-](0,7.43)--(1.45,7.43)node[right,text=MOOCBlue]{中断请求信号};
+\draw[->](a)--(b);\draw[->](b)--(c);
+\foreach \id/\x in {L/-3.15,C/0,R/3.15}{\node[box](d\id)at(\x,2.72){中断\\处理程序};}
+\draw[->](c.west)--(-3.15,3.98)--(dL.north);\draw[->](c)--(dC);\draw[->](c.east)--(3.15,3.98)--(dR.north);
+\node at(1.55,2.72){$\cdots$};
+\node[box,minimum width=2.32cm](e)at(0,1.55){恢复被中断\\进程的CPU现场};
+\node[box,rounded corners,minimum width=2.32cm](f)at(0,.38){返回被中断的进\\程，继续执行};
+\draw[->](dL.south)--(-3.15,1.55)--(e.west);
+\draw[->](dC)--(e);\draw[->](dR.south)--(3.15,1.55)--(e.east);\draw[->](e)--(f);
+\end{tikzpicture}

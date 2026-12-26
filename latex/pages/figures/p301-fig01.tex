@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=1cm,y=.67cm,font=\fontsize{8bp}{9bp}\selectfont,inner sep=2pt]
+\tikzset{box/.style={draw,minimum height=.49cm,minimum width=1.8cm,align=center},branch/.style={box,minimum width=2.8cm,font=\fontsize{7.5bp}{9bp}\selectfont}}
+\node[box,fill=MOOCBlue,text=white,font=\heiti\small,minimum width=2.2cm](root)at(0,0){磁盘存储器管理};
+\foreach \id/\y/\s in{a/6.3/外存的组织方式,b/2.7/文件存储空间的管理,c/-.5/{提高磁盘I/O速度的途径},d/-2.7/提高磁盘可靠性的技术,e/-4.8/存储新技术,f/-6.5/数据一致性控制}{\node[branch](\id)at(3.35,\y){\s};\draw(root.east)--++(.45,0)|-(\id.west);}
+\foreach \i/\y/\s/\pa in{1/7.3/连续组织方式/a,2/6.3/链接组织方式/a,3/5.3/索引组织方式/a,4/4.2/空闲区表法/b,5/3.2/空闲链表法/b,6/2.2/位示图法/b,7/1.2/成组链接法/b,8/.15/磁盘高速缓存/c,9/-.85/其他方法/c,10/-1.85/廉价磁盘冗余阵列/c,11/-2.9/第一级容错技术/d,12/-3.9/第二级容错技术/d,13/-5/{基于集群系统的\\容错技术}/d,14/-6.1/后备系统/d}{\node[box](n\i)at(6.4,\y){\s};\draw(\pa.east)--++(.25,0)|-(n\i.west);}
+\foreach\i/\y/\s in{1/7.25/隐式链接组织方式,2/6.25/显式链接组织方式,3/5.25/FAT文件系统}{\node[box,minimum width=2.15cm](m\i)at(8.8,\y){\s};\draw(n2.east)--++(.25,0)|-(m\i.west);}
+\end{tikzpicture}

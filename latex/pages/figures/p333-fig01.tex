@@ -1,0 +1,20 @@
+\begin{center}\resizebox{.76\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=-1mm,font=\songti\fontsize{6.5bp}{7.5bp}\selectfont,b/.style={draw=black!80,line width=.3bp,align=center,inner sep=.7mm,minimum height=5.3mm},e/.style={black!80,line width=.3bp}]
+\node[b,fill=MOOCBlue,text=white,minimum width=22mm,minimum height=7mm](r)at(10,36){多处理机操作系统};
+\node[b,minimum width=28mm](a)at(40,7){多处理机系统的基本概念};
+\node[b,minimum width=28mm](b)at(40,24){多处理机系统的结构};
+\node[b,minimum width=28mm](c)at(40,58){多处理机操作系统};
+\foreach\n in{a,b,c}{\draw[e](r.east)--++(2,0)|-(\n.west);}
+\node[b,minimum width=23mm](a1)at(71,3){多处理机系统的引入};
+\node[b,minimum width=23mm](a2)at(71,11){多处理机系统的类型};
+\foreach\n in{a1,a2}{\draw[e](a.east)--++(2,0)|-(\n.west);}
+\node[b,minimum width=33mm](a21)at(105,6){紧密耦合和松散耦合\\多处理机系统};
+\node[b,minimum width=33mm](a22)at(105,14){对称和非对称\\多处理机系统};
+\foreach\n in{a21,a22}{\draw[e](a2.east)--++(2,0)|-(\n.west);}
+\node[b,anchor=west,minimum width=36mm](b1)at(59,22){统一内存访问多处理机系统结构};
+\node[b,anchor=west,minimum width=36mm](b2)at(59,29){非统一内存访问多处理机系统结构};
+\foreach\n in{b1,b2}{\draw[e](b.east)--++(2,0)|-(\n.west);}
+\foreach\y/\n/\t in{37/c1/多处理机操作系统的特征,49/c2/多处理机操作系统的类型,59/c3/多处理机操作系统的进程同步,81/c4/多处理机操作系统的进程调度}{\node[b,anchor=west,minimum width=32mm](\n)at(59,\y){\t};\draw[e](c.east)--++(2,0)|-(\n.west);}
+\foreach\y/\n/\t in{35/c21/主从式操作系统,42/c22/独立监督式操作系统,49/c23/浮动监督式操作系统}{\node[b,anchor=west,minimum width=24mm](\n)at(96,\y){\t};\draw[e](c2.east)--++(2,0)|-(\n.west);}
+\foreach\y/\n/\t in{56/c31/集中式同步方式,63/c32/分布式同步方式}{\node[b,anchor=west,minimum width=24mm](\n)at(96,\y){\t};\draw[e](c3.east)--++(2,0)|-(\n.west);}
+\foreach\y/\n/\t in{71/c41/自调度方式,78/c42/成组调度方式,86/c43/{专用处理器分配调度\\方式},94/c44/动态调度方式}{\node[b,anchor=west,minimum width=24mm](\n)at(96,\y){\t};\draw[e](c4.east)--++(2,0)|-(\n.west);}
+\end{tikzpicture}}\end{center}

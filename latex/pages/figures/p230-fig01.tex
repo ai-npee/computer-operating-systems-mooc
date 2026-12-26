@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\fontsize{8}{10}\selectfont]
+\draw(0,0)rectangle(3.1,4.3);
+\draw(-3.2,2.13)--(.77,2.13);\node[draw,circle,fill=MOOCTint,inner sep=0pt,minimum size=.2cm](c)at(.77,2.13){};
+\node[above,font=\fontsize{7.2}{8.4}\selectfont]at(-1.67,2.13){A$_1$B$_1$C$_1\cdots$A$_2$B$_2$C$_2\cdots$};
+\foreach \id/\x/\y in {A/1.8/3.75,B/2.45/2.96,C/2.74/2.13,D/2.46/1.35,N/1.9/.55}{
+\node[draw,circle,fill=MOOCTint,inner sep=0pt,minimum size=.2cm](p\id)at(\x,\y){};
+\node[draw,fill=MOOCTint,minimum width=1.72cm,inner sep=2pt](b\id)at(6.55,\y){设备控制器\id};
+\node[draw,circle,fill=MOOCTint,inner sep=0pt,minimum size=.53cm](d\id)at(8.6,\y){};
+\draw(p\id)--(b\id);\draw(b\id)--(d\id);
+\node[above,font=\fontsize{7.1}{8.2}\selectfont]at(4.40,\y+.10){\id$_1$\id$_2\cdots$子通道\id};
+}
+\draw[->](c)--(pA);\node at(2.2,.95){$\cdot$\,\raisebox{.3ex}{\(\cdot\)}\,\raisebox{.6ex}{\(\cdot\)}};\node at(7.95,.94){\vdots};
+\node[above]at(8.6,4.08){设备};
+\end{tikzpicture}

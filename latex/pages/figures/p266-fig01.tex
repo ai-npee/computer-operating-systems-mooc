@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{8}{10}\selectfont,box/.style={draw,minimum height=.53cm,minimum width=1.34cm,inner sep=2pt}]
+\node[box](m)at(0,0){存储器};
+\node[box,fill=MOOCTint](a)at(2.0,.85){通道1};
+\node[box,fill=MOOCTint](b)at(2.0,-.85){通道2};
+\node[box,minimum width=1.64cm](c)at(4.43,.85){设备控制器1};
+\node[box,minimum width=1.64cm](d)at(4.43,-.85){设备控制器2};
+\draw(m.east)--++(.38,0)|-(a.west);\draw(m.east)--++(.38,0)|-(b.west);
+\draw(a.east)--(c.west);\draw(b.east)--(d.west);
+\draw(3.03,.85)--(3.03,-1.03)--(d.west |- 0,-1.03);
+\draw(3.39,-.85)--(3.39,.69)--(c.west |- 0,.69);
+\fill(3.03,.85)circle(.043);\fill(3.39,-.85)circle(.043);
+\foreach \n/\y in {1/1.28,2/.43,3/-.43,4/-1.28}{\node[box](e\n)at(6.9,\y){I/O设备};}
+\draw(c.east)--(5.49,.85);\draw(d.east)--(5.86,-.85);
+\draw(5.49,1.44)--(5.49,-1.1);\draw(5.86,1.11)--(5.86,-1.44);
+\foreach \n/\y in {1/1.28,2/.43,3/-.43,4/-1.28}{\draw(5.49,\y+.16)--(e\n.west |- 0,\y+.16);\draw(5.86,\y-.16)--(e\n.west |- 0,\y-.16);}
+\foreach\y in{.85,.59,-.27}{\fill(5.49,\y)circle(.043);}
+\foreach\y in{.27,-.59,-.85}{\fill(5.86,\y)circle(.043);}
+\end{tikzpicture}

@@ -1,0 +1,20 @@
+\begin{center}
+\begin{tikzpicture}[font=\fontsize{6.7bp}{7.6bp}\selectfont,x=1cm,y=.48cm]
+\foreach \x/\top/\n/\last in {0/4/主程序段/15K,3.1/2/子程序段/8K,6.35/3/数据段/10K}{
+\draw(\x,4)rectangle(\x+2.15,4-\top);
+\node[text=MOOCBlue]at(\x+1.075,4.6){\n};
+\foreach \i in {0,...,\top}{\pgfmathsetmacro{\y}{4-\i}
+\draw(\x,\y)--(\x+2.15,\y);
+\pgfmathtruncatemacro{\v}{4*\i}
+\node[anchor=east]at(\x,\y){\ifnum\i=0 0\else\v K\fi};}
+}
+\draw[dashed](0,.25)--(2.15,.25);\node[anchor=east]at(-.34,.32){15K};
+\draw[dashed](6.35,1.5)--(8.5,1.5);\node[anchor=east]at(6.0,1.5){10K};
+\node at(4.2,-.65){（a）作业地址空间结构};
+\draw(1.3,-2.95)rectangle(7.4,-1.5);\draw(3.2,-2.95)--(3.2,-1.5)(5.4,-2.95)--(5.4,-1.5);
+\node[text=MOOCBlue]at(2.25,-2.225){段号（\(S\)）};
+\node[text=MOOCBlue]at(4.3,-2.225){段内页号（\(P\)）};
+\node[text=MOOCBlue]at(6.4,-2.225){页内地址（\(W\)）};
+\node at(4.35,-3.55){（b）地址结构};
+\end{tikzpicture}
+\end{center}

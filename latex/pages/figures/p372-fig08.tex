@@ -1,0 +1,10 @@
+\begin{center}\resizebox{.7\linewidth}{!}{\begin{tikzpicture}[font=\small,>=Stealth,b/.style={draw,rounded corners=1mm,align=center,minimum width=24mm,minimum height=9mm},s/.style={draw,rounded corners=1mm,minimum width=15mm,minimum height=7mm}]
+\node[b](g)at(0,0){客户机\\虚拟地址空间};
+\node[b](p)at(37mm,0){客户机\\物理地址空间};
+\node[b](h)at(73mm,0){主机\\物理地址空间};
+\node[s](o)at(18mm,15mm){客户机OS};
+\node[s](v)at(55mm,15mm){VMM};
+\draw[->](g)--(p);\draw[->](p)--(h);
+\draw[->](o.south)--(18mm,0);\draw[->](v.south)--(55mm,0);
+\node[below,text=MOOCBlue]at(18mm,0){\MOOCCirc{1}};\node[below,text=MOOCBlue]at(55mm,0){\MOOCCirc{2}};
+\end{tikzpicture}}\end{center}

@@ -1,0 +1,10 @@
+\MOOCPage{123}
+\noindent 了两者的折中，他规定管程中的过程所执行的signal操作是过程体的最后一个操作，于是，进程P执行signal操作后会立即退出管程，因而，进程Q就可以马上被恢复执行。
+\MOOCSection{4.6}{经典的进程同步问题}
+在多道程序环境下，进程同步问题十分重要，也相当有趣，因而吸引了不少学者对它进行研究，由此而产生了一系列经典的进程同步问题，其中较有代表性的是“生产者-消费者问题”“读者-写者问题”“哲学家进餐问题”等。通过对这些问题的研究和学习，我们可以更好地理解进程同步的概念与实现方法。
+\MOOCSubsection{4.6.1}{生产者－消费者问题}
+{\color{MOOCBlue}\hfill{\footnotesize 生产者-消费者问题}\par}\vspace{-1.1ex}
+前面已经对生产者-消费者问题（the producer-consumer problem）做了一些描述，但未考虑进程的互斥与同步问题，因而造成了数据counter的不定性。生产者-消费者问题是相互合作进程关系的一种抽象，例如，在输入时，输入进程是生产者，计算进程是消费者；而在输出时，计算进程是生产者，而打印进程是消费者。因此，该问题有很大的代表性及实用价值。本小节将利用信号量机制来解决生产者-消费者问题。
+\MOOCLead{1}{利用记录型信号量解决生产者－消费者问题}
+假定在生产者和消费者之间的公用缓冲池中，具有$n$个缓冲区，这时可利用互斥信号量mutex实现各进程对缓冲池的互斥使用；利用信号量empty和full分别表示缓冲池中空缓冲区和满缓冲区的数量。又假定这些生产者和消费者相互等效，只要缓冲池未满，生产者便可将消息送入缓冲池；只要缓冲池未空，消费者便可从缓冲池中取走一个消息。生产者-消费者问题可描述如下：
+\par\noindent\colorbox{MOOCTint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\fontsize{9.4bp}{13bp}\selectfont\begin{tabular}{@{}r@{\quad}l}1&int in=0, out=0;\\2&item buffer[n];\\3&semaphore mutex=1, empty=n, full=0;\\4&void producer( ) \{\\5&\quad do \{\\6&\qquad\qquad produce an item nextp ;\\7&\qquad\qquad $\cdots$\\8&\qquad\qquad wait(empty) ;\\9&\qquad\qquad wait(mutex) ;\\10&\qquad\qquad buffer[in] =nextp ;\\11&\qquad\qquad in=(in+1) \% n ;\\12&\qquad\qquad signal(mutex) ;\\13&\qquad\qquad signal(full) ;\\14&\quad \} while(TRUE) ;\\15&\}\\16&void consumer( ) \{\\17&\quad do \{\\18&\qquad\qquad wait(full) ;\end{tabular}}}\par

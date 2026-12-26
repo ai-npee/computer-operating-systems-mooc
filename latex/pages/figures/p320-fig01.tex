@@ -1,0 +1,7 @@
+\begin{center}\begin{tikzpicture}[font=\small,line width=.4pt]
+\node[draw,fill=MOOCTint,minimum width=2.3cm,minimum height=.9cm](a) at (0,0){主服务器\hspace{.45cm}};
+\node[draw,fill=MOOCTint,minimum width=2.3cm,minimum height=.9cm](b) at (3.9,0){\hspace{.45cm}备份服务器};
+\draw[fill=white] (.78,-.25) rectangle (.98,.31); \draw[fill=white] (2.92,-.25) rectangle (3.12,.31);
+\draw (.98,.05)--node[above]{MSL}(2.92,.05);
+\draw (a.south)--(0,-1.06) (b.south)--(3.9,-1.06) (-1.45,-1.06)--node[above,pos=.51]{传输介质}(5.35,-1.06);
+\end{tikzpicture}\end{center}

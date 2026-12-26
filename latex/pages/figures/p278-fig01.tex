@@ -1,0 +1,21 @@
+\begin{tikzpicture}[font=\small,x=.8cm,y=.56cm,>=Stealth]
+\draw(0,0)rectangle(3.3,5.9);
+\foreach \x in{1.1,2.2}\draw(\x,0)--(\x,5.9);
+\foreach \y in{1,2,3,4,5}\draw(0,\y)--(3.3,\y);
+\foreach \x/\s in{.55/索引号,1.65/{长度\(m\)},2.75/指针ptr}\node[font=\tiny,inner sep=0pt] at(\x,5.45){\s};
+\foreach \y/\s in {4.5/0,3.5/1,2.5/\vdots,1.5/i,.5/\vdots}\node at(.55,\y){$\s$};
+\foreach \y/\s in{4.5/m_0,3.5/m_1,1.5/m_i}\node at(1.65,\y){$\s$};
+\draw(4.45,1)rectangle(6.6,5.9);
+\foreach \y in{2,3,4,5}\draw(4.45,\y)--(6.6,\y);
+\foreach \y/\s in{5.45/R_0,4.5/R_1,3.5/\vdots,2.5/R_i,1.5/\vdots}\node at(5.55,\y){$\s$};
+\foreach \a/\b in{4.5/5.45,3.5/4.5,1.5/2.5}{\fill(3.3,\a)circle(1.1pt);\draw[->](3.3,\a)--(4.45,\b);}
+\node[MOOCBlue] at(1.65,-.45){索引表};\node at(5.55,.5){逻辑文件};\node at(3.3,-1.5){（a）具有单个索引表的索引文件};
+\begin{scope}[shift={(7.7,-1.0)}]
+\draw(0,0)rectangle(5,7.2);
+\foreach \y in {2,3,4,5,6,6.9}\draw(0,\y)--(5,\y);
+\foreach \x/\y in{2/6.9,.6/6,1.7/6,3.55/6,1/5,3.15/5,1.9/4,3.8/4,1.65/3,4.3/3,2/2}\draw(\x,\y)--(\x,\y+.9);
+\foreach \x/\s in{.35/完全,1.4/完全,2.4/部分}{\draw[fill=MOOCTint](\x-.25,7.95)--(\x+.25,7.95)--(\x,9.05)--cycle;\node[font=\scriptsize,align=center,inner sep=0pt]at(\x,9.55){\s\\索引};}
+\foreach \a/\b/\y in{.35/.06/7.2,.35/.62/6.9,.35/2.1/7.2,1.4/.06/7.2,1.4/.62/6.9,1.4/2.1/7.2,2.4/.62/6.9}\draw[->](\a,7.95)--(\b,\y);
+\node[align=center] at(2.5,1){原始文件\\（长度可变的记录）};\node at(2.5,-.5){（b）具有多个索引表的索引文件};
+\end{scope}
+\end{tikzpicture}

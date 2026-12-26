@@ -1,0 +1,11 @@
+\begin{center}\resizebox{.8\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=-1mm,font=\songti\fontsize{7bp}{8bp}\selectfont,b/.style={draw=black!85,line width=.35bp,align=center,minimum height=6mm,inner sep=.7mm},e/.style={black!80,line width=.35bp}]
+\node[b,fill=MOOCBlue,text=white,minimum width=23mm,minimum height=7mm](r)at(10,44){保护和安全};
+\foreach\y/\n/\t in{15/a/安全环境,31/b/数据加密技术,47/c/用户验证,67/d/攻击,82/e/可信系统}{\node[b,minimum width=23mm](\n)at(42,\y){\t};\draw[e](r.east)--++(4,0)|-(\n.west);}
+\foreach\y/\n/\t in{7/a1/目标,15/a2/系统安全的特征,23/a3/计算机安全的分类}{\node[b,minimum width=27mm](\n)at(72,\y){\t};\draw[e](a.east)--++(2.5,0)|-(\n.west);}
+\foreach\y/\n/\t in{22/b1/数据加密原理,31/b2/{对称加密算法和\\非对称加密算法},39/b3/数字签名和数字证明书}{\node[b,minimum width=31mm](\n)at(108,\y){\t};\draw[e](b.east)--(88,31)|-(\n.west);}
+\foreach\y/\n/\t in{40/c1/口令验证技术,48/c2/{基于物理标志的\\验证技术},57/c3/生物识别验证技术}{\node[b,minimum width=27mm](\n)at(72,\y){\t};\draw[e](c.east)--++(2.5,0)|-(\n.west);}
+\node[b,minimum width=27mm](d1)at(72,66){来自系统内部的攻击};\node[b,minimum width=27mm](d2)at(72,87){来自系统外部的攻击};
+\foreach\n in{d1,d2}\draw[e](d.east)--++(2,0)|-(\n.west);
+\foreach\y/\n/\t in{47/d11/早期常用的内部攻击方式,55/d12/逻辑炸弹和陷阱门,63/d13/特洛伊木马和登录欺骗,71/d14/缓冲区溢出}{\node[b,minimum width=31mm](\n)at(108,\y){\t};\draw[e](d1.east)--++(3,0)|-(\n.west);}
+\foreach\y/\n/\t in{79/d21/病毒,87/d22/蠕虫,95/d23/移动代码}{\node[b,minimum width=31mm](\n)at(108,\y){\t};\draw[e](d2.east)--++(3,0)|-(\n.west);}
+\end{tikzpicture}}\end{center}

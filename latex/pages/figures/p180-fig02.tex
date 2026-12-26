@@ -1,0 +1,27 @@
+\begin{center}
+\begin{tikzpicture}[font=\fontsize{7bp}{7.7bp}\selectfont,x=1cm,y=.30cm,>=latex]
+\draw(0,9.7)rectangle(1.3,18);
+\foreach \y in {17,16,15,10.7}{\draw(0,\y)--(1.3,\y);}
+\node at(.65,17.5){1\,011};\node at(.65,16.5){1\,078};\node at(.65,10.2){1\,742};
+\foreach \y/\t in {17.5/0,16.5/1,15.5/2,10.2/n}{\node[anchor=east]at(0,\y){\(\t^{\#}\)};}
+\node[text=MOOCBlue]at(.65,9){外部页表};
+\foreach \top/\t in {18/0,10/1,3.3/n}{
+\draw(3.55,\top-5.3)rectangle(5.3,\top);
+\foreach \r in {1,2,3,4.35}{\draw(3.55,\top-\r)--(5.3,\top-\r);}
+\node[text=MOOCBlue]at(4.425,\top+.65){第\(\t\)页页表};
+\foreach \r/\label in {.5/0,1.5/1,4.8/1\,023}{\node[anchor=east]at(3.55,\top-\r){\label};}
+\node at(4.425,\top-3.65){\(\vdots\)};
+}
+\node[anchor=east]at(3.55,15.5){2};
+\node at(4.425,17.5){1};\node at(4.425,16.5){4};\node at(4.425,15.5){6};
+\node at(4.425,9.5){114};\node at(4.425,8.5){115};\node at(4.425,2.8){1\,468};
+\draw[->](1.3,17.5)--(3.55,18);\draw[->](1.3,16.5)--(3.55,10);\draw[->](1.3,9.7)--(2.15,4.25)--(3.55,3.3);
+\draw(7.25,-1.25)rectangle(9.25,18);
+\foreach \i in {0,...,7}{\draw(7.25,17-\i)--(9.25,17-\i);\node[anchor=west]at(9.25,17.5-\i){\i};}
+\foreach \y in {6.7,5.7,4.7,1.55,.55,-.25}{\draw(7.25,\y)--(9.25,\y);}
+\node at(8.25,8.4){\(\vdots\)};\node at(8.25,3.1){\(\vdots\)};
+\node[anchor=west]at(9.25,6.2){114};\node[anchor=west]at(9.25,5.2){115};\node[anchor=west]at(9.25,1.05){1\,468};
+\foreach \ay/\by in {17.5/16.5,16.5/13.5,15.5/11.5,9.5/6.2,8.5/5.2,2.8/1.05}{\draw[->](5.3,\ay)--(7.25,\by);}
+\node at(8.25,-2.05){内存空间};
+\end{tikzpicture}
+\end{center}

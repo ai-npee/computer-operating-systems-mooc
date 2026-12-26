@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=.93cm,y=.94cm,font=\scriptsize,nd/.style={draw,circle,minimum size=.65cm,inner sep=.5pt}]
+\node[nd](s) at(0,0){S};
+\foreach \x/\i/\vone/\vtwo/\vthree/\wone/\wtwo/\wthree/\pfirst/\psecond/\pthird/\wfirst/\wsecond/\wthird in {-4.5/1/12/13/{1k}/132/134/{13k}/2/3/k/2/4/k,0/2/21/23/{2k}/231/234/{23k}/1/3/k/1/4/k,4.5/k/{k1}/{k2}/{k(k-1)}/{k21}/{k23}/{k2(k-1)}/1/2/{k-1}/1/3/{k-1}}{
+\node[nd](u\i) at(\x,-1.9){U$_{\i}$};\ifdim\x pt=0pt\draw(s)--(u\i)node[midway,right,inner sep=2pt]{P$_{\i}$ ($C_{\mathrm U_{\i}}$)};\else\draw(s)--(u\i)node[midway,above,sloped,inner sep=2pt]{P$_{\i}$ ($C_{\mathrm U_{\i}}$)};\fi
+\node[nd](vl\i) at(\x-1.25,-3.48){V$_{\vone}$};
+\node[nd](vm\i) at(\x,-3.48){V$_{\vtwo}$};
+\node[nd](vr\i) at(\x+1.25,-3.48){\fontsize{5.4bp}{6bp}\selectfont V$_{\vthree}$};
+\draw(u\i)--(vl\i)node[midway,left]{P$_{\pfirst}$};\draw(u\i)--(vm\i)node[midway,left]{P$_{\psecond}$};\draw(u\i)--(vr\i)node[midway,right]{P$_{\pthird}$};\node at(\x+.35,-2.66){…};\node at(\x+.63,-3.48){…};
+\node[nd](wl\i) at(\x-1.25,-5.52){W$_{\wone}$};\node[nd](wm\i) at(\x,-5.52){W$_{\wtwo}$};\node[nd](wr\i) at(\x+1.25,-5.52){\fontsize{5.4bp}{6bp}\selectfont W$_{\wthree}$};
+\draw(vm\i)--(wl\i)node[midway,left]{P$_{\wfirst}$};\draw(vm\i)--(wm\i)node[midway,left]{P$_{\wsecond}$};\draw(vm\i)--(wr\i)node[midway,right]{P$_{\wthird}$};\node at(\x+.35,-4.5){…};\node at(\x+.63,-5.52){…};}
+\node at(-2.42,-1.49){…};\node at(2.42,-1.49){…};
+\end{tikzpicture}

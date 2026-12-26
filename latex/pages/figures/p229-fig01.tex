@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{8}{10}\selectfont]
+\foreach \x/\cap in {0/{（a）采用特定I/O指令形式},5.85/{（b）采用内存映像I/O形式}}{
+\begin{scope}[xshift=\x cm]
+\draw(0,1.02)rectangle(3.45,3.75); \node at(1.725,2.36){内存};
+\draw(0,-1.45)rectangle(3.45,.56);
+\draw(0,-3.72)rectangle(3.45,-1.71);
+\foreach \yy/\n in {.56/0,-1.71/1}{
+\draw(1.72,\yy)--(1.72,\yy-1.6)--(0,\yy-1.6);
+\foreach\i/\label in {1/opcode,2/Operand 0,3/Operand 1,4/$\cdots$}{\draw(0,\yy-.4*\i)--(1.72,\yy-.4*\i);\node at(.86,\yy-.4*\i+.2){\label};}
+\node[align=center]at(2.59,\yy-.82){设备\\控制器\n};
+}
+\node at(1.725,-4.1){\vdots};\node at(1.725,-4.63){\cap};
+\node[above]at(-.4,3.9){地址};
+\draw(-.52,3.75)--(-.21,3.75);\node[left]at(-.52,3.75){0};
+\draw(-.52,1.02)--(-.21,1.02);\node[left]at(-.52,1.02){$n-1$};
+
+\end{scope}
+}
+\draw(-.37,1.02)--(-.37,3.75);\node[left]at(-.07,.56){dev\_0};\node[left]at(-.07,-1.71){dev\_1};
+\draw(5.48,3.75)--(5.48,-3.66);\draw(5.32,-3.66)--(5.64,-3.66);
+\node[left]at(5.33,.56){$n$};\node[left]at(5.33,.16){$n+1$};\node[left]at(5.33,-.24){$n+2$};\node[left]at(5.33,-.62){\vdots};
+\end{tikzpicture}

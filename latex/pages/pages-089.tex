@@ -1,0 +1,16 @@
+\MOOCPage{89}
+\fontsize{9.85bp}{14.45bp}\selectfont
+类似地，可算出$\mathrm B_1$的松弛度为15ms（小于$\mathrm A_2$的松弛度），故调度程序应选择$\mathrm B_1$运行。在$t_3=30$ms时，$\mathrm A_2$的松弛度已减为0ms（即$40-10-30$），而$\mathrm B_1$的松弛度为15ms（即$50-5-30$），于是调度程序应抢占$\mathrm B_1$的处理机而调度$\mathrm A_2$运行。在$t_4=40$ms时，$\mathrm A_3$的松弛度为10ms（即$60-10-40$），而$\mathrm B_1$的松弛度仅为5ms（即$50-5-40$），故又应重新调度$\mathrm B_1$执行。在$t_5=45$ms时，$\mathrm B_1$执行完毕，而此时$\mathrm A_3$的松弛度已减为5ms（即$60-10-45$），而$\mathrm B_2$的松弛度为30ms（即$100-25-45$），于是又应调度$\mathrm A_3$执行。在$t_6=55$ms时，任务A尚未进入第4周期，而任务B已进入第2周期，故再调度$\mathrm B_2$执行。在$t_7=70$ms时，$\mathrm A_4$的松弛度已减至0ms（即$80-10-70$），而$\mathrm B_2$的松弛度为20ms（即$100-10-70$），故此时调度程序又应抢占$\mathrm B_2$的处理机而调度$\mathrm A_4$执行。图3-10所示为利用LLF算法进行调度（具有两个周期性实时任务）的情况，图中括注内容表示运行时长。
+\begin{center}\input{pages/figures/p110-fig01.tex}
+\MOOCFigCaption{3-10}{利用LLF算法进行调度的情况}\end{center}
+\MOOCSubsection{3.3.5}{优先级倒置}
+\MOOCLead{1}{优先级倒置的形成}
+当前OS广泛采用优先级调度算法和抢占方式，然而在系统中存在着影响进程运行的资源，因此可能产生“优先级倒置”（priority inversion problem）现象，即高优先级进程（或线程）被低优先级进程（或线程）延迟或阻塞。下面通过一个例子来说明该问题。
+
+假如有3个完全独立的进程$\mathrm P_1$、$\mathrm P_2$、$\mathrm P_3$，$\mathrm P_1$的优先级最高，$\mathrm P_2$次之，$\mathrm P_3$最低。$\mathrm P_1$和$\mathrm P_2$通过共享的一个临界资源进行交互。相关代码如下（说明：临界资源、P操作、V操作等的具体介绍参见本书第4章的内容）。
+\MOOCShaded{$\mathrm P_1$：… P（mutex）；CS\_1；V(mutex)；…\\\hspace*{2em}
+$\mathrm P_2$：… program2…；\\\hspace*{2em}
+$\mathrm P_3$：… P（mutex）；CS\_3；V(mutex)；…}
+假如$\mathrm P_3$最先执行，在执行了P（mutex）操作后，进入临界区CS\_3。在时刻a，$\mathrm P_2$就绪，因为它比$\mathrm P_3$的优先级高，所以$\mathrm P_2$抢占了$\mathrm P_3$的处理机而运行，如图3-11所示。在时刻b，$\mathrm P_1$就绪，因为它又比$\mathrm P_2$的优先级高，所以$\mathrm P_1$抢占了$\mathrm P_2$的处理机而运行。在时刻c，$\mathrm P_1$执行P（mutex）操作，试图进入临界区CS\_1，但因为相应的临界资源已被$\mathrm P_3$占用，所以$\mathrm P_1$被阻塞。此时$\mathrm P_2$继续运行，直到时刻d运行结束。然后由$\mathrm P_3$接着运行，到时刻e时$\mathrm P_3$退出临界区，并唤醒$\mathrm P_1$。因为$\mathrm P_1$比$\mathrm P_3$的优先级高，所以$\mathrm P_1$抢占了$\mathrm P_3$的处理机而运行。
+
+根据优先级原则，高优先级进程应当优先执行，但在此例中，$\mathrm P_1$和$\mathrm P_3$共享着“临界资源”而出现了不合常理的现象，高优先级进程$\mathrm P_1$因进程$\mathrm P_3$而被阻塞，又因进程$\mathrm P_2$的存在而延长了被阻塞的时间，而且被延长的时间是不可预知和无法限定的。由此所产生的“优先级倒置”现象是非常有害的，它不应出现在实时系统中。

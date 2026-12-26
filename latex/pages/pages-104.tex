@@ -1,0 +1,28 @@
+\MOOCPage{104}
+\fontsize{9.7bp}{14bp}\selectfont
+（3）从进程集合中找到一个$\mathrm{Request}_i\le\mathrm{Work}$的进程，做如下处理：\MOOCCirc{1}将其资源分配图简化，释放出资源，增加工作向量，即令$\mathrm{Work}=\mathrm{Work}+\mathrm{Allocation}_i$；\MOOCCirc{2}将它记入L表。
+
+（4）若不能把所有进程都记入L表，则表明系统状态S的资源分配图是不可完全简化的。因此，该系统将发生死锁。
+\MOOCShaded{\noindent\begin{tabular}{@{}r@{\hspace{1.5em}}l}
+1&Work=Available；\\
+2&$\mathrm{L=\{L_i|Allocation_i=0\cap Request_i=0\}}$；\\
+3&for( all $\mathrm L_i\notin\mathrm L$ )\{\\
+4&\quad for( all $\mathrm{Request}_i\le\mathrm{Work}$ )\{\\
+5&\qquad\quad $\mathrm{Work}=\mathrm{Work}+\mathrm{Allocation}_i$；\\
+6&\qquad\quad $\mathrm L_i\cup\mathrm L$；\\
+7&\quad \}\\
+8&\}\\
+9&deadlock=( $\mathrm L=\{\mathrm P_1,\mathrm P_2,\cdots,\mathrm P_n\}$ )；
+\end{tabular}}
+\MOOCSubsection{3.8.2}{死锁的解除}
+如果利用死锁检测算法检测出在系统中已发生了死锁，则应立即采取相应的处理措施来解除死锁。最简单的处理措施就是立即通知操作员，请他通过人工方法解除死锁。另一种处理措施则是利用死锁解除算法，把系统从死锁状态中解脱出来。通常采用的解除死锁的两种方法是：\MOOCCirc{1}抢占资源，从一个或多个进程中抢占足够数量的资源，然后将它们分配给死锁进程，以解除死锁状态；\MOOCCirc{2}终止死锁进程，即终止系统中的一个或多个死锁进程，直至打破循环等待，使系统从死锁状态中解脱出来。
+\MOOCLead{1}{终止死锁进程的方法}
+\MOOCTerm{（1）终止所有死锁进程。}
+
+终止所有死锁进程是一种最简单的方法，如此一来死锁自然就会解除，但由此付出的代价可能会很大，因为其中有些进程可能已经运行了很长时间并已接近结束，此时其一旦被终止真可谓“功亏一篑”，以后还得从头再来。采用该方法还可能会付出其他方面的代价，此处不再一一列举。
+
+\MOOCTerm{（2）逐个终止死锁进程。}
+
+相比于终止所有死锁进程，稍微温和一点儿的方法是：按照某种顺序逐个地终止死锁进程，直至有足够的资源来打破循环等待，把系统从死锁状态中解脱出来。但该方法所付出的代价也可能会很大，因为每终止一个进程，都需要用死锁检测算法来确定系统死锁是否已被解除，若未被解除，则须再终止另一个进程。另外，在采取逐个终止死锁进程策略时，还涉及应采用什么策略来选择一个要终止的进程。选择策略最主要的依据是“为解除死锁而付出的代价最小”。但怎么样才算是代价最小，这很难有一个精确的度量。这里仅提供在选择被终止死锁进程时应考虑的若干因素：\MOOCCirc{1}进程的优先级；\MOOCCirc{2}进程已执行了多少时间，还需要多少时间方能完成；\MOOCCirc{3}进程在运行中已经使用了多少资源，以后还需要多少资源；\MOOCCirc{4}进程的性质是交互式的还是批处理式的。
+\MOOCLead{2}{付出代价最小的死锁解除算法}
+一种付出代价最小的死锁解除算法如图3-22所示。假定在死锁状态时，已有死锁进程$\mathrm P_1,\mathrm P_2,\cdots,\mathrm P_k$。首先终止进程$\mathrm P_1$，使系统状态由$\mathrm S\to\mathrm U_1$，付出的代价为$C_{\mathrm U_1}$；然后，仍从S状态中终止进程

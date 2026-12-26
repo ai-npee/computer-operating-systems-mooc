@@ -1,0 +1,25 @@
+\begin{center}
+\begin{tikzpicture}[font=\fontsize{6.3bp}{7.2bp}\selectfont,x=.81cm,y=.44cm,>=latex]
+\draw(0,5.5)rectangle(3.55,6.4);\draw(1.8,5.5)--(1.8,6.4);
+\node at(.9,5.95){页表起始地址};\node at(2.675,5.95){页表长度};\node at(1.8,6.8){页表寄存器};
+\draw(6.3,5.5)rectangle(9.5,6.4);\draw(7.9,5.5)--(7.9,6.4);
+\node at(7.1,5.95){页号（3）};\node at(8.7,5.95){页内地址};\node at(7.9,6.8){逻辑地址};
+\node[draw,fill=MOOCTint,circle,inner sep=2pt](cmp)at(5.1,5.95){\(>\)};
+\node[draw,fill=MOOCTint,circle,inner sep=2pt](sum)at(.9,4.1){+};
+\draw[->](3.55,5.95)--(cmp);
+\draw[->](cmp.north)--++(0,1.2)node[above]{越界中断};
+\draw[->](7.1,5.5)--(7.1,4.1)--(sum);
+\draw[->](5.1,4.1)--(cmp.south);
+\draw[->](.9,5.5)--(sum.north);
+\draw(3.5,-.9)rectangle(6,3);
+\foreach \i in {0,...,5}{\pgfmathsetmacro{\y}{3-.65*\i}\ifnum\i>0\draw(3.5,\y)--(6,\y);\fi}
+\foreach \i in {0,...,3}{\node[anchor=east]at(3.12,2.68-.65*\i){\i};}
+\node at(4.75,2.68){1};\node at(4.75,.73){\(b\)};
+\node at(2.95,3.45){页号};\node at(4.75,3.45){块号};
+\node at(4.75,-1.35){页表};
+\draw[->](sum.south)--(.9,.38)--(3.2,.38)--(3.2,.73)--(3.5,.73);
+\draw(7.2,.25)rectangle(9.4,1.2);\draw(7.8,.25)--(7.8,1.2);
+\draw[->](6,.73)--(7.2,.73);\draw[->](8.7,5.5)--(8.7,1.2);
+\node at(8.3,-.2){物理地址};
+\end{tikzpicture}
+\end{center}

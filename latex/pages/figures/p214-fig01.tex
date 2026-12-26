@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\fontsize{8}{10}\selectfont]
+\fill[MOOCTint](0,1.55)rectangle(1.62,1.99);
+\draw(0,0)rectangle(1.62,2.85);
+\foreach \y in {1.55,1.99,2.42}{\draw(0,\y)--(1.62,\y);}
+\node at(.81,.72){\vdots};\node[below]at(.81,0){共享段表};
+\draw[->,dashed](1.62,1.99)--(2.9,2.42);
+\draw[->,dashed](1.62,1.55)--(2.9,.74);
+\node[anchor=west,inner sep=0pt]at(2.9,1.58){\setlength{\tabcolsep}{3bp}\renewcommand{\arraystretch}{1.07}\begin{tabular}{|c|c|c|c|c|}\hline
+\rowcolor{MOOCTint}段名&段长&内存起始地址&状态位&外存起始地址\\\hline
+\rowcolor{MOOCTint}\multicolumn{5}{|c|}{共享进程记数count}\\\hline
+\rowcolor{MOOCTint}状态&进程名&进程号&段号&存取控制\\\hline
+\rowcolor{MOOCTint}\vdots&\vdots&\vdots&\vdots&\vdots\\\hline
+\end{tabular}};
+\end{tikzpicture}

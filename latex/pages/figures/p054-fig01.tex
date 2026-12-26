@@ -1,0 +1,11 @@
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,font=\songti\fontsize{6.5bp}{7.5bp}\selectfont,block/.style={draw,minimum width=22mm,minimum height=8.5mm,inner sep=0pt}]
+\node[block]at(16,55){客户机应用};\node[block]at(75,55){OS内核};
+\draw[->,dashed](23,57.5)--(66,57.5);\draw[->,dashed](67,52.5)--(23,52.5);\draw[->](65,57.5)..controls(71,58)and(71,52)..(66,52.5);
+\node at(47,50){返回};\node at(47,43){（a）在传统OS中的上下文切换};
+\node[block]at(16,33){客户机应用};\node[block,minimum width=28mm]at(45,33){文件服务器};\node[block]at(75,33){磁盘设备驱动器};
+\draw(10,9)rectangle(81,20);\node[text=MOOCBlue]at(46,11.5){微内核};
+\draw[dashed,->](21,30)--(21,18)--(37,18)--(37,31);\draw[dashed,->](42,31)--(42,14)--(16,14)--(16,31);
+\draw[dashed,->](54,31)--(54,18)--(70,18)--(70,31);\draw[dashed,->](75,31)--(75,14)--(48,14)--(48,31);
+\draw[->](37,35)--(37,37)--(54,37)--(54,34.5);\draw[->](48,31)--(42,31);\draw[->](71,31)--(75,31);
+\node at(46,4){（b）在微内核OS中的上下文切换};
+\end{tikzpicture}\MOOCFigCaption{1-11}{在传统OS和微内核OS中的上下文切换}\end{center}

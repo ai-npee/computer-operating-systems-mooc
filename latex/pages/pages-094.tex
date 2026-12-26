@@ -1,0 +1,21 @@
+\MOOCPage{94}
+\fontsize{9.85bp}{14.45bp}\selectfont
+\MOOCLead{2}{竞争可消耗资源引起死锁}
+现介绍竞争可消耗资源引起死锁。图3-14所示为3个进程在利用消息通信机制进行通信时，所形成的死锁情况。图中$\mathrm m_1$、$\mathrm m_2$和$\mathrm m_3$是可消耗资源。进程$\mathrm P_1$，一方面产生消息$\mathrm m_1$，利用send（$\mathrm P_2$，$\mathrm m_1$）原语将它发送给$\mathrm P_2$；另一方面，它又要求从$\mathrm P_3$接收消息$\mathrm m_3$。而进程$\mathrm P_2$，一方面产生消息$\mathrm m_2$，并利用send（$\mathrm P_3$，$\mathrm m_2$）原语将它发送给$\mathrm P_3$；另一方面，它又需要接收进程$\mathrm P_1$所产生的消息$\mathrm m_1$。类似，进程$\mathrm P_3$也产生消息$\mathrm m_3$，利用send（$\mathrm P_1$，$\mathrm m_3$）原语将它发送给$\mathrm P_1$，而它又要求从进程$\mathrm P_2$接收$\mathrm P_2$所产生的消息$\mathrm m_2$。如果这3个进程间的消息通信按下列步骤进行：
+\MOOCShaded{$\mathrm P_1$：…send($\mathrm P_2$, $\mathrm m_1$)；　receive($\mathrm P_3$, $\mathrm m_3$)；…\\\hspace*{2em}
+$\mathrm P_2$：…send($\mathrm P_3$, $\mathrm m_2$)；　receive($\mathrm P_1$, $\mathrm m_1$)；…\\\hspace*{2em}
+$\mathrm P_3$：…send($\mathrm P_1$, $\mathrm m_3$)；　receive($\mathrm P_2$, $\mathrm m_2$)；…}
+那么，这3个进程都可以先将消息发送给下一个进程，也都能够接收到从上一个进程发来的消息。因此，这3个进程可以顺利地运行下去，而不会发生死锁。但若改成3个进程都先执行receive操作，后执行send操作，即按下列步骤进行：
+\MOOCShaded{$\mathrm P_1$：…receive($\mathrm P_3$, $\mathrm m_3$)；　send($\mathrm P_2$, $\mathrm m_1$)；…\\\hspace*{2em}
+$\mathrm P_2$：…receive($\mathrm P_1$, $\mathrm m_1$)；　send($\mathrm P_3$, $\mathrm m_2$)；…\\\hspace*{2em}
+$\mathrm P_3$：…receive($\mathrm P_2$, $\mathrm m_2$)；　send($\mathrm P_1$, $\mathrm m_3$)；…}
+那么，这3个进程就会永远阻塞在它们的receive操作上，等待一条永远不会发出的消息，于是发生死锁。
+\begin{center}\begin{minipage}[t]{.49\linewidth}\centering\input{pages/figures/p115-fig01.tex}
+\MOOCFigCaption{3-13}{共享文件时的死锁}\end{minipage}\hfill\begin{minipage}[t]{.49\linewidth}\centering\input{pages/figures/p115-fig02.tex}
+\MOOCFigCaption{3-14}{进程之间通信时的死锁}\end{minipage}\end{center}
+\MOOCLead{3}{进程推进顺序不当引起死锁}
+除了系统中多个进程对资源的争夺会引起死锁外，进程在运行过程中，对资源进行申请和释放的顺序是否合法，也是在系统中是否会产生死锁的一个重要因素。例如，系统中只有一台打印机$\mathrm R_1$和一台磁带机$\mathrm R_2$可供进程$\mathrm P_1$和$\mathrm P_2$共享，由于进程在运行时具有异步特征，这就可能使得进程$\mathrm P_1$和$\mathrm P_2$会按下述两种顺序向前推进。
+
+\MOOCTerm{（1）进程推进顺序合法。}
+
+在进程$\mathrm P_1$和$\mathrm P_2$并发执行时，如果按图3-15中折线\MOOCCirc{1}所示的顺序推进，即$\mathrm P_1$：Request（$\mathrm R_1$）$\to\mathrm P_1$：Request（$\mathrm R_2$）$\to\mathrm P_1$：Releast（$\mathrm R_1$）$\to\mathrm P_1$：Release（$\mathrm R_2$）$\to\mathrm P_2$：Request（$\mathrm R_2$）$\to\mathrm P_2$：Request（$\mathrm R_1$）$\to\mathrm P_2$：Release（$\mathrm R_2$）$\to\mathrm P_2$：Release（$\mathrm R_1$），则两个进程可顺利完成。类似地，若按图3-15中折线\MOOCCirc{2}和折线\MOOCCirc{3}所示的顺序推进，则两个进程也可以顺利完成。我们称这种不会引起进程死锁的推进顺序是合法的。

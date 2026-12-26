@@ -1,0 +1,6 @@
+\begin{tikzpicture}[x=.8cm,y=.57cm,font=\fontsize{8}{10}\selectfont]
+\foreach \x/\n/\txt/\label in {0/7/DSR/DSR引脚的状态,1/6/{SYN\\DET}/检出的SYNC特征,2/5/FE/组帧错,3/4/OE/溢出错,4/3/PE/奇偶校验错,5/2/{T$_x$\\EMP}/发送器空,6/1/{R$_x$\\RDY}/接收就绪,7/0/{T$_x$\\RDY}/发送就绪}{
+\filldraw[fill=MOOCTint](\x,0)rectangle(\x+1,1.3);
+\node[align=center]at(\x+.5,.65){\txt};\node[above]at(\x+.5,1.3){D$_{\n}$};\draw(\x+.5,0)--(\x+.5,-.53*\n-.55)--(8.9,-.53*\n-.55)node[right]{\label};
+}
+\end{tikzpicture}

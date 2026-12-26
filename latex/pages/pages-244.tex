@@ -1,0 +1,23 @@
+\MOOCPage{244}
+称为“磁臂粘着”（armstickiness），在高密度磁盘上容易出现此现象。$N$步SCAN调度算法（NStep SCAN调度算法）是将磁盘请求队列分成若干个长度为$N$的子队列，磁盘调度将按FCFS调度算法依次处理这些子队列。而每处理一个子队列时又采用SCAN调度算法，处理完一个子队列后，再处理其他子队列。当正在处理某个子队列时，如果又出现新的磁盘I/O请求，则将新请求进程放入其他子队列，这样就可避免出现磁臂粘着现象。当$N$值取得很大时，会使NStepSCAN调度算法的性能接近于SCAN调度算法的性能；当$N=1$时，NStepSCAN调度算法便蜕化成了FCFS调度算法。
+\par\noindent{\centering{\small\renewcommand{\arraystretch}{1.13}\begin{tabular}{|>{\centering\arraybackslash}p{2.3cm}|>{\centering\arraybackslash}p{2.3cm}|}\hline
+\multicolumn{2}{|c|}{\shortstack{（从100号磁道开始，向磁道号\\增加方向访问）}}\\\hline
+\rowcolor{MOOCTint}\shortstack{被访问的\\下一个磁道号}&\shortstack{移动距离\\（磁道数）}\\\hline
+150&50\\\hline
+160&10\\\hline
+184&24\\\hline
+18&166\\\hline
+38&20\\\hline
+39&1\\\hline
+55&16\\\hline
+58&3\\\hline
+90&32\\\hline
+\rowcolor{MOOCTint}\multicolumn{2}{|c|}{平均寻道长度：35.8}\\\hline
+\end{tabular}\par}
+\MOOCFigCaption{7-34}{按CSCAN调度算法进行调度}}
+\MOOCTerm{（2）FSCAN调度算法。}FSCAN调度算法实质上是NStepSCAN调度算法的简化，即FSCAN调度算法只将磁盘请求队列分成两个子队列。一个是由当前所有请求磁盘I/O的进程所形成的队列，由磁盘调度按SCAN调度算法进行处理。在扫描期间，将新出现的所有请求磁盘I/O的进程放入另一个等待处理的请求队列。这样，所有的新请求都将被推迟到下一次扫描时进行处理。
+\MOOCThink{如何根据计算机对磁盘进行 I/O 请求的方式和次数选择磁盘调度算法？}
+\MOOCSection{7.9}{本章小结}
+各种I/O设备是整个计算机系统的重要组成部分。由于I/O设备种类繁多，因此设备管理很复杂。任何OS都有很大一部分代码与I/O有关。
+
+本章首先介绍了I/O系统的功能、模型和接口。I/O系统的功能是：管理和控制I/O操作和I/O设备。其次，描述了I/O设备、设备控制器、中断机构等I/O硬件。再次，详细讨论了I/O软件，包括中断处理程序、设备驱动程序、与设备无关的I/O软件和用户层I/O软件等。设备驱动程序负责处理设备工作中的所有细节，并面向OS的其他部分提供统一接口，在该部分介绍了控制I/O的方式，最主要的是程序轮询I/O方式、中断驱动I/O方式、DMA方式和I/O通道方式。与设备无关的I/O软件负责完成如提供接口、缓冲管理、差错控制、独立设备的分配与回收等工作。用户层I/O软件中的假脱机系统是个典型的虚拟设备系统，能够把独占设备模拟成共享设备。最后，详细介绍了缓冲、缓存和磁盘调度等知识点。在缓冲区管理中，介绍了引入缓冲的原因和缓冲区

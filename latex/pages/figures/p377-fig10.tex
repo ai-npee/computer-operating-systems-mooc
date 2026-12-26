@@ -1,0 +1,17 @@
+\begin{center}\resizebox{.65\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=-1mm,font=\songti\fontsize{6.8bp}{8.2bp}\selectfont,>=Stealth,b/.style={draw=black!85,align=left,inner sep=1.2mm,anchor=north west,text width=51mm}]
+\draw[dashed](0,0)rectangle(102,111);
+\foreach\y in{35.5,53.2,74.2}\draw[dashed](0,\y)--(102,\y);
+\node[text=MOOCBlue,anchor=north west,inner sep=.2mm,text width=43mm]at(1.5,1.5){虚拟机在主机A上正常运行};
+\node[text=MOOCBlue,anchor=north west,inner sep=.2mm,text width=43mm]at(1.5,37){由于复制而引入的开销};
+\node[text=MOOCBlue,anchor=north west,inner sep=.2mm,text width=43mm]at(1.5,54.5){停机时间（虚拟机停止服务）};
+\node[text=MOOCBlue,anchor=north west,inner sep=.2mm,text width=43mm]at(1.5,75.5){虚拟机在主机B上正常运行};
+\node[b](a)at(45.5,2){步骤0：预迁移\\在主机A上激活虚拟机\\备选物理主机可能被预选为迁移目标\\块设备被镜像，空闲资源被保留};
+\node[b](c)at(45.5,22){步骤1：预定\\在目标主机上初始化一个容器};
+\node[b,text width=38mm](d)at(58.5,38.3){步骤2：迭代预复制\\使得影子页表模式可以在接下来\\的循环中迭代复制脏页};
+\node[b](e)at(45.5,55.6){步骤3：停止并复制\\在主机A上挂起虚拟机\\发起ARP以将网络重定向到主机B\\将虚拟机的所有其余状态同步至主机B};
+\node[b](f)at(45.5,76.3){步骤4：提交\\释放主机A上的虚拟机状态};
+\node[b](g)at(45.5,92.8){步骤5：重新激活\\在主机B上激活新虚拟机\\连接本地设备\\恢复正常操作};
+\draw[->](a.south)--(c.north);\draw[->](c.south)--(74.8,35.2)--(74.8,38.3);
+\draw[->](d.south)--(74.8,55.6);\draw[->] (52,28)--(52,55.6);
+\draw[->](e.south)--(f.north);\draw[->](f.south)--(g.north);
+\end{tikzpicture}}\end{center}

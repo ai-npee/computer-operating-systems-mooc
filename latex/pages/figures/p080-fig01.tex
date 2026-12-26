@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,font=\songti\fontsize{8bp}{9bp}\selectfont]
+\draw (0,0) rectangle (25,35) (0,25.5)--(25,25.5); \node at(12.5,30.2){信箱头};
+\foreach \i/\s in {0/1,1/2,2/3,3/{\dots}}{\pgfmathsetmacro{\xx}{3.125+6.25*\i}\node[align=center,inner sep=0] at(\xx,17){信\\箱\\格};\node at(\xx,7){$\s$};}
+\foreach \x in {6.25,12.5,18.75}{\draw(\x,0)--(\x,25.5);}
+\foreach \x/\t in {-21/A,46/B}{\draw(\x,19)circle(6.2);\node at(\x,19){进程\t};}
+\draw[->,MOOCBlue] (0,21.7)--(-15.1,21.7)node[midway,above]{接收};\draw[->,MOOCBlue](-15.1,16.3)--(0,16.3)node[midway,below]{发送};
+\draw[->,MOOCBlue](40.1,21.7)--(25,21.7)node[midway,above]{发送};\draw[->,MOOCBlue](25,16.3)--(40.1,16.3)node[midway,below]{接收};
+\end{tikzpicture}

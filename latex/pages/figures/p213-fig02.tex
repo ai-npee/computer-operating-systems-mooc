@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\fontsize{8}{10}\selectfont,box/.style={draw,align=center,inner sep=3pt},dec/.style={diamond,aspect=5,draw,fill=MOOCTint,inner sep=1pt,minimum width=4cm},arr/.style={->}]
+\node[box,rounded corners,minimum width=2.2cm](a)at(0,5.3){访问[s][w]};
+\node[dec](b)at(0,4.4){w$\leq$段长?};
+\node[dec](c)at(0,3.3){是否符合存取方式?};
+\node[dec](d)at(0,2.2){虚段S是否在内存中?};
+\node[box,minimum width=7.9cm](e)at(0,1.1){修改访问字段，如写访问，置修改位=1};
+\node[box,minimum width=7.9cm](f)at(0,0){形成访问内存地址（A）=（内存起始地址s）+（位移量w）};
+\node[box,rounded corners,minimum width=2.2cm](g)at(0,-1){访问[A]};
+\draw[arr](a)--(b);\draw[arr](b)--node[left]{是}(c);\draw[arr](c)--node[left]{是}(d);\draw[arr](d)--node[left]{是}(e);\draw[arr](e)--(f);\draw[arr](f)--(g);
+\node[box](h)at(4.55,4.4){分段越界\\中断处理};
+\node[box](i)at(4.55,3.3){分段保护\\中断处理};
+\node[box](j)at(4.55,2.2){缺段\\中断处理};
+\draw[arr](b)--node[above]{否}(h);\draw[arr](c)--node[above]{否}(i);\draw[arr](d)--node[above]{否}(j);
+\end{tikzpicture}

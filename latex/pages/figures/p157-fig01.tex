@@ -1,0 +1,12 @@
+\begin{center}
+\resizebox{.94\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=-.92mm,font=\songti\fontsize{8bp}{9.5bp}\selectfont,b/.style={draw,minimum height=6.2mm,inner sep=.9mm,align=center,line width=.35bp}]
+\node[b,fill=MOOCBlue,text=white,font=\songti\bfseries\fontsize{8bp}{9.5bp}\selectfont,minimum width=19mm](root)at(10,47){\scalebox{1}{存储器管理}};
+\foreach \y/\name/\lab in {4/a/存储器的层次结构,22/b/程序的装入与链接,45/c/对换与覆盖,67/d/连续分配存储管理方式,91/e/离散分配存储管理方式}{\node[b,minimum width=40mm](\name)at(44,\y){\scalebox{1}{\lab}};\draw(root.east)--(21,47)|-(\name.west);}
+\foreach \y/\name/\lab in {13/f/地址绑定和内存保护,22/g/程序的装入,31/h/程序的链接}{\node[b,minimum width=34mm](\name)at(86,\y){\scalebox{1}{\lab}};\draw(b.east)--(67,22)|-(\name.west);}
+\foreach \y/\name/\lab in {4/j/逻辑地址,13/k/物理地址,22/l/内存保护}{\node[b,minimum width=34mm](\name)at(125,\y){\scalebox{1}{\lab}};\draw(f.east)--(106,13)|-(\name.west);}
+\foreach \y/\name/\lab in {40/m/对换,49/n/覆盖}{\node[b,minimum width=34mm](\name)at(86,\y){\scalebox{1}{\lab}};\draw(c.east)--(67,45)|-(\name.west);}
+\foreach \y/\name/\lab in {58/p/单一连续分配,67/q/固定分区分配,76/r/可变分区分配}{\node[b,minimum width=34mm](\name)at(86,\y){\scalebox{1}{\lab}};\draw(d.east)--(67,67)|-(\name.west);}
+\node[b,minimum width=34mm](sa)at(125,71){\scalebox{1}{动态分区分配}};\node[b,minimum width=34mm](sb)at(125,81){\scalebox{1}{动态重定位分区分配}};\draw(r.east)--(106,76)|-(sa.west);\draw(r.east)--(106,76)|-(sb.west);
+\foreach \y/\name/\lab in {85/t/分页存储管理方式,94/u/分段存储管理方式,103/v/段页式存储管理方式}{\node[b,minimum width=34mm](\name)at(86,\y){\scalebox{1}{\lab}};\draw(e.east)--(67,91)|-(\name.west);}
+\end{tikzpicture}}
+\end{center}

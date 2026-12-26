@@ -1,0 +1,12 @@
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=-1mm,font=\songti\fontsize{6.8bp}{8bp}\selectfont,box/.style={draw=black!75,thin,fill=white,minimum height=6.4mm,align=center,inner sep=.55mm},path/.style={black!78,line width=.33bp}]
+\node[box,fill=MOOCBlue,text=white] (root) at(10,37.5){操作系统引论};
+\foreach \t [count=\i from 0] in {操作系统的目标和作用,操作系统的发展过程,操作系统的基本特性,操作系统的运行环境,操作系统的主要功能,操作系统的结构,系统调用}{
+\node[box,minimum width=28.1mm] (m\i) at(46,{5+10.8*\i}){\t};\draw[path](root.east)--++(5,0)|-(m\i.west);}
+\foreach \t [count=\i from 0] in {处理机管理功能,存储器管理功能,设备管理功能,文件管理功能,接口管理功能}{
+\node[box,minimum width=22mm] (f\i) at(79,{17+8.0*\i}){\t};\draw[path](m4.east)--++(4,0)|-(f\i.west);}
+\foreach \t [count=\i from 0] in {简单结构,模块化结构,分层式结构,微内核结构,外核结构}{
+\node[box,minimum width=22mm] (s\i) at(79,{56.2+7.8*\i}){\t};\draw[path](m5.east)--++(4,0)|-(s\i.west);}
+\foreach \t [count=\i from 0] in {单道批处理系统,多道批处理系统,分时系统,实时系统,微机操作系统,嵌入式操作系统,网络操作系统,分布式操作系统}{
+\node[box,minimum width=22mm] (h\i) at(106,{11.7+8.0*\i}){\t};\draw[path](m1.east)--++(1.5,0)|-(92.9,10.5) |- (h\i.west);}
+\end{tikzpicture}\end{center}

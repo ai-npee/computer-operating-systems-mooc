@@ -1,0 +1,6 @@
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,font=\songti\fontsize{6.6bp}{7.5bp}\selectfont]
+\draw[->](0,31)--(83,31);\fill(0,31)circle(.55mm);
+\foreach \x/\v/\y in {0/0/31,20/100/12,24/120/2,32/160/2,52/260/12,56/280/2,64/320/2}{\node[above,inner sep=.3mm]at(\x,31){\v};\ifnum\x>0\draw[dashed,thin](\x,30.6)--(\x,\y);\fi}
+\foreach \y/\t in {31/时间,20/输入机,10/处理机,0/打印机}{\node[anchor=east]at(-1,\y){\t};}
+\draw[MOOCBlue](0,20)--(20,20)(32,20)--(52,20)(64,20)--(82,20)(20,10)--(24,10)(52,10)--(56,10)(24,0)--(32,0)(56,0)--(64,0);
+\end{tikzpicture}\MOOCFigCaption{1-14}{计算问题执行情况}\end{center}

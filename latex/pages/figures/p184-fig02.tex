@@ -1,0 +1,22 @@
+\begin{center}
+\begin{tikzpicture}[font=\fontsize{7bp}{7.7bp}\selectfont,x=1cm,y=.48cm,>=latex]
+\node at(1.1,10.35){作业空间};
+\foreach \y/\n/\i/\len in {7.8/MAIN/1/30,5.5/X/1/20,3.2/D/2/15,.9/S/3/10}{
+\draw(0,\y)rectangle(2.2,\y+1.5);
+\node at(1.1,\y+1.85){（\n）=\i};
+\node[anchor=east]at(0,\y+1.5){0};\node[anchor=east]at(0,\y){\len K};}
+\node at(4.9,9.6){段表};\node at(3.7,8.12){段号};\node at(4.5,8.12){段长};
+\node[align=center]at(5.25,8.25){起始\\地址};
+\draw(4.1,3.5)rectangle(5.65,7.5);\draw(4.875,3.5)--(4.875,7.5);
+\foreach \i/\len/\addr in {0/30KB/40K,1/20KB/80K,2/15KB/120K,3/10KB/150K}{
+\draw(4.1,7.5-\i)--(5.65,7.5-\i);
+\node at(3.7,7-\i){\i};\node at(4.4875,7-\i){\len};\node at(5.2625,7-\i){\addr};}
+\draw(7.75,-.8)rectangle(10,9.3);
+\foreach \a/\b in {7.2/9.3,4.9/5.6,2.65/3.35,.55/1.25}{\draw[fill=MOOCTint](7.75,\a)rectangle(10,\b);}
+\foreach \y/\t/\v in {6.4/（MAIN）=0/30K,4.1/（X）=1/30K,1.95/（D）=2/15K,-.125/（S）=3/10K}{\node[align=center]at(8.875,\y){\t\\\v};}
+\foreach \y/\v in {9.3/0,7.2/40K,4.9/80K,2.65/120K,.55/150K}{\node[anchor=west]at(10,\y){\v};}
+\node at(8.875,9.9){内存空间};
+\foreach \y/\i/\b in {8.55/0/7.2,6.25/1/4.9,3.95/2/2.65,1.65/3/.55}{
+\draw[dashed,->](2.2,\y)--(3.55,7-\i);\draw[->](5.65,7-\i)--(7.75,\b);}
+\end{tikzpicture}
+\end{center}

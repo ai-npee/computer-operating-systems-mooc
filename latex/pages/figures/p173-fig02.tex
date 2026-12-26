@@ -1,0 +1,30 @@
+\begin{center}
+\begin{tikzpicture}[font=\fontsize{6.8bp}{7.4bp}\selectfont,x=1cm,y=.74cm,>=latex,
+bx/.style={draw,align=center,minimum width=2.65cm,minimum height=.49cm},
+dia/.style={draw,diamond,aspect=3,align=center,inner sep=1pt,fill=MOOCTint}]
+\node[draw,align=center](a) at(0,0){回收区\\m.free};
+\node[bx](b)at(0,-1.2){顺序检索可用资源表\\直至找到某表目的\\m.addr\(>\)aa或m.size=0};
+\node[dia](c)at(0,-2.9){不是第一个表目且\\与前一个可用分区相邻?};
+\node[dia](d)at(-2.75,-4.35){与后一个可用分区相邻\\且不为空表目?};
+\node[bx](e)at(4.2,-4.05){把所释放的可用分区\\与前一分区合并};
+\node[bx](f)at(-4.85,-6.3){所释放的可用分区与\\后一可用分区合并};
+\node[dia](g)at(0,-5.65){所释放的可用\\分区的size=0?};
+\node[dia](h)at(4.2,-5.75){与后一可用\\分区相邻?};
+\node[bx](i)at(0,-7.38){将该表目以上的所有表目\\上移一格，并插入\\新释放的可用分区表目};
+\node[bx](j)at(4.2,-7.3){与后一可用分区合并};
+\node[bx](k)at(4.2,-8.8){将该表目以上的\\所有表目下移一格};
+\node[draw,rounded corners=2pt,inner xsep=10pt](r)at(0,-8.8){返回};
+\draw[->](a)--(b);\draw[->](b)--(c);
+\draw[->](c.west)-|node[pos=.22,above]{否}(d.north);
+\draw[->](c.east)-|node[pos=.2,above]{是}(e.north);
+\draw[->](d.west)-|node[pos=.13,above]{是}(f.north);
+\draw[->](d.east)-|node[pos=.2,above]{否}(g.north);
+\draw[->](g)--node[right,inner sep=.6pt,yshift=.28ex]{是}(i);
+\draw[->](g.west)--node[above]{否}++(-.8,0)|-(r.west);
+\draw[->](i)--(r);
+\draw[->](f.south)|-(r.west);
+\draw[->](e)--(h);
+\draw[->](h.west)--node[above]{否}++(-.55,0)|-(r.east);
+\draw[->](h)--node[right]{是}(j);\draw[->](j)--(k);\draw[->](k)--(r);
+\end{tikzpicture}
+\end{center}

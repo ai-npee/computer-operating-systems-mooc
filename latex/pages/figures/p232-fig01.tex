@@ -1,0 +1,39 @@
+\begin{tikzpicture}[x=1cm,y=.82cm,>=Stealth,font=\fontsize{8}{10}\selectfont,box/.style={draw,align=center,minimum width=1.8cm,minimum height=.82cm,inner sep=2pt},dec/.style={draw,fill=MOOCTint,diamond,aspect=2.7,inner sep=2pt,align=center},arr/.style={->}]
+\foreach \x/\cap in {0/{（a）程序轮询I/O方式},5/{（b）中断驱动I/O方式}}{
+\begin{scope}[xshift=\x cm]
+\node[box](a)at(0,7.1){向I/O控制器\\发读命令};\node[box](b)at(0,5.87){读I/O控制器\\的状态};
+\node[dec](c)at(0,4.47){检查状态};
+\node[box](d)at(0,3.08){从I/O控制器\\中读入字};
+\node[box](e)at(0,1.83){向存储器\\中写字};
+\node[dec](f)at(0,.45){传送完成?};
+\draw[arr](0,8.2)--(a);\draw[arr](a)--(b);\draw[arr](b)--(c);
+\draw[arr](c)--node[right]{就绪}(d);\draw[arr](d)--(e);\draw[arr](e)--(f);
+\draw[arr](c.east)--++(.43,0)node[right]{出错};
+\draw[arr](f.south)--++(0,-.7)node[below]{下一条指令};\node[right]at(.1,-.17){完成};
+\draw[arr](f.west)--(-2.25,.45)--(-2.25,7.85)--(0,7.85);
+\node[above]at(-1.85,.45){未完成};
+\node[anchor=west]at(.98,3.08){I/O$\to$CPU};\node[anchor=west]at(.98,1.83){CPU$\to$内存};
+\node at(0,-1.70){\cap};
+\ifnum\x=0
+\node[anchor=west]at(.98,7.1){CPU$\to$I/O};
+\node[anchor=west]at(.98,5.87){I/O$\to$CPU};
+\draw[arr](c.west)--(-1.75,4.47)--(-1.75,6.51)--(0,6.51);
+\node[align=center]at(-1.55,5.2){未\\就\\绪};
+\else
+\draw[dashed,->](a.east)--++(1.64,0);\node[anchor=west,font=\fontsize{7}{8}\selectfont]at(.98,6.8){CPU做其他事};\node[anchor=west]at(.98,7.37){CPU$\to$I/O};
+\draw[dashed,<-](b.east |- 0,6.15)--++(.85,0)node[text=MOOCBlue,right]{中断};\node[anchor=west]at(.98,5.62){I/O$\to$CPU};
+\fi
+\end{scope}
+}
+\begin{scope}[xshift=9.1cm]
+\node[box,minimum width=1.95cm,minimum height=1.1cm](g)at(0,2.37){向I/O控制器\\发读块命令};
+\node[box,minimum width=1.95cm,minimum height=1.1cm](h)at(0,.67){读DMA控制器\\的状态};
+\draw[arr](0,3.42)--(g);
+\draw[dashed,->](g.east)--++(1.9,0)node[below left,font=\fontsize{7}{8}\selectfont]{CPU做其他事};
+\node[anchor=west]at(1.02,2.7){CPU$\to$\textcolor{MOOCBlue}{DMA}};
+\draw[dashed,<-](h.east |- 0,.92)--++(.85,0)node[right,text=MOOCBlue]{中断};
+\node[anchor=west]at(1.02,.4){\textcolor{MOOCBlue}{DMA}$\to$CPU};
+\draw[arr](h.south)--++(0,-.6)node[below]{下一条指令};
+\node at(0,-1.70){（c）DMA方式};
+\end{scope}
+\end{tikzpicture}

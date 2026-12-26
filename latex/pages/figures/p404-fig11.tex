@@ -1,0 +1,22 @@
+\begin{center}\resizebox{.72\linewidth}{!}{\begin{tikzpicture}[x=6.7mm,y=6mm,font=\small,>=Stealth,o/.style={draw,fill=MOOCTint,minimum width=6mm,minimum height=3.7mm},p/.style={draw,ellipse,minimum width=5.8mm,minimum height=4.5mm,inner sep=.6mm}]
+\foreach\y in{-.5,1.5,3.5,5.5,7.5}\draw(0,\y)--(10.2,\y);
+\node[above,anchor=west]at(0,7.73){安全等级};
+\foreach\y/\n in{.5/1,2.5/2,4.5/3,6.5/4}\node at(.38,\y){\n};
+\node[o](o1)at(2.0,.5){1};\node[p](A)at(4,.5){A};
+\node[p](B)at(2,2.5){B};\node[o](o2)at(4,2.5){2};
+\node[o](o3)at(2,4.5){3};\node[p](C)at(4,4.5){C};\node[o](o4)at(6,4.5){4};\node[p](D)at(8,4.5){D};
+\node[o](o5)at(4,6.5){5};\node[p](E)at(6,6.5){E};\node[o](o6)at(8,6.5){6};
+\draw[->]([yshift=1mm]o1.east)--([yshift=1mm]A.west);\draw[->,dashed]([yshift=-1mm]A.west)--([yshift=-1mm]o1.east);
+\draw[->](o1)--(B);\draw[->,dashed](B)--(o3);
+\draw[->]([yshift=-1mm]o2.west)--([yshift=-1mm]B.east);\draw[->,dashed]([yshift=1mm]B.east)--([yshift=1mm]o2.west);
+\draw[->,dashed](A)--(o2);\draw[->](o2)--(C);\draw[->,dashed](A.east)to[out=0,in=270](o4.south);
+\draw[->]([yshift=1mm]o3.east)--([yshift=1mm]C.west);\draw[->,dashed]([yshift=-1mm]C.west)--([yshift=-1mm]o3.east);
+\draw[->]([yshift=-1mm]o4.west)--([yshift=-1mm]C.east);\draw[->,dashed]([yshift=1mm]C.east)--([yshift=1mm]o4.west);
+\draw[->]([yshift=1mm]o4.east)--([yshift=1mm]D.west);\draw[->,dashed]([yshift=-1mm]D.west)--([yshift=-1mm]o4.east);
+\draw[->,dashed](C)--(o5);\draw[->,dashed](D)--(o6);
+\draw[->]([yshift=1mm]o5.east)--([yshift=1mm]E.west);\draw[->,dashed]([yshift=-1mm]E.west)--([yshift=-1mm]o5.east);
+\draw[->]([yshift=-1mm]o6.west)--([yshift=-1mm]E.east);\draw[->,dashed]([yshift=1mm]E.east)--([yshift=1mm]o6.west);
+\node at(-4.6,5.0){进程};\node at(-2.3,5.0){对象};
+\node[p](l1)at(-4.6,4){1};\node[o](l2)at(-2.3,4){5};\draw[->](l2)--(l1)node[midway,above]{读};
+\node[p](l3)at(-4.6,2.8){1};\node[o](l4)at(-2.3,2.8){5};\draw[->,dashed](l3)--(l4)node[midway,above]{写};
+\end{tikzpicture}}\end{center}

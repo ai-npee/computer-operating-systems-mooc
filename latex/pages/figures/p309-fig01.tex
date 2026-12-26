@@ -1,0 +1,13 @@
+\begin{tikzpicture}[font=\small,x=.65cm,y=.49cm,>=Stealth]
+\draw(0,0)rectangle(3.6,15);
+\foreach\y in{13.8,12.65,11.5,10.35,9.2,3.5,2.35,1.2}\draw(0,\y)--(3.6,\y);
+\foreach\y/\s in{14.4/mode,13.2/{owners（2）},12.05/{time stamps（3）},10.95/size,9.75/block count,8.6/{i.addr（0）},7.45/{i.addr（1）},6.2/direct blocks,5/{\(\vdots\)},2.95/single indirect,1.8/double indirect,.6/triple indirect}\node[font=\scriptsize,inner sep=.4pt] at(1.8,\y){\s};
+\foreach \i/\y in{1/12.4,2/11.2,3/10,4/5.6,5/3.8,6/2.6}\node[draw,minimum width=1.5cm,minimum height=.35cm](data\i)at(8,\y){data};
+\foreach \a/\b/\x in{8.65/1/4.45,7.5/2/5.3,6.3/3/6.05,4.1/4/4.7}\draw[->](3.6,\a)--(\x,\a)|-(data\b.west);
+\node[draw,minimum width=.52cm,minimum height=1.1cm](si)at(5.6,3.25){\(\vdots\)};\draw[->](3.6,2.95)--(si.west);
+\draw[->](si.east|-data5.center)--(data5.west);\draw[->](si.east|-data6.center)--(data6.west);
+\node[draw,minimum width=.53cm,minimum height=1.1cm](di)at(10.7,1.55){\(\vdots\)};
+\draw[->](3.6,1.8)--(di.west);
+\foreach \k/\y in{a/3.45,b/.8}{\node[draw,minimum width=.55cm,minimum height=1cm](\k)at(12.5,\y){\(\vdots\)};\draw[->](di.east)--++(.36,0)|-(\k.west);}
+\foreach \i/\y/\k in{1/4.25/a,2/3.1/a,3/1.45/b,4/.3/b}{\node[draw,minimum width=1.5cm,minimum height=.35cm](d\i)at(15,\y){data};\draw[->](\k.east|-d\i.center)--(d\i.west);}
+\end{tikzpicture}

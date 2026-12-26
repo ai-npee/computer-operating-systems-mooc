@@ -1,0 +1,28 @@
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,x=1cm,y=.8cm,>=latex,
+bx/.style={draw,align=center,minimum height=.64cm,minimum width=3.7cm},
+ret/.style={draw,rounded corners=2pt,align=center},
+dia/.style={draw,diamond,aspect=4.3,fill=MOOCTint,inner sep=1pt,align=center}]
+\node[bx](start)at(0,0){从头开始查表};
+\node[dia,minimum width=3.7cm](done)at(0,-1.5){是否检索完毕?};
+\node[ret](r1)at(3,-1.5){返回};
+\node[dia,minimum width=3.7cm](enough)at(0,-3){m.size \(>\) a.size ?};
+\node[bx,minimum width=2.7cm](next)at(4,-3){继续检索下一个表项};
+\node[dia,minimum width=3.7cm](cut)at(0,-4.5){m.size−u.size\(\leq\)size ?};
+\node[bx](split)at(0,-6.15){从该分区中划分出\\u.size大小的分区};
+\node[bx,minimum width=2.7cm](remove)at(4,-6.15){将该分区从链中移出};
+\node[bx](alloc)at(0,-7.9){将该分区分配给请求者，\\并修改有关的数据结构};
+\node[ret](r2)at(0,-9.4){返回};
+\draw[->](start)--(done);
+\draw[->](done)--node[above]{是}(r1);
+\draw[->](done)--node[right]{否}(enough);
+\draw[->](enough)--node[above]{否}(next);
+\draw[->](next.east)--++(.33,0)|-([yshift=.43cm]done.north)--(done.north);
+\draw[->](enough)--node[right]{是}(cut);
+\draw[->](cut.east)-|node[pos=.35,above]{是}(remove.north);
+\draw[->](cut)--node[right]{否}(split);
+\draw[->](split)--(alloc);
+\draw[->](remove.south)|-([yshift=.28cm]alloc.north)--(alloc.north);
+\draw[->](alloc)--(r2);
+\end{tikzpicture}
+\end{center}

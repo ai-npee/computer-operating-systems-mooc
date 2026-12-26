@@ -1,0 +1,21 @@
+\MOOCPage{133}
+\par\noindent\colorbox{MOOCTint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\fontsize{9.4bp}{13bp}\selectfont\begin{tabular}{@{}r@{\quad}l}1&/* 定义并声明一个信号量，名字为mr\_sem，用于信号量计数 */\\2&static DECLARE\_MUTEX(mr\_sem);\\3&/* 试图获取信号量 */\\4&if (down\_interruptible(\&mr\_sem))\{\\5&\quad /* 信号被接收，信号量还未被获取 */\\6&\}\\7&/* 临界区 */\\8&/* 释放给定的信号量 */\\9&up(\&mr\_sem);\end{tabular}}}\par
+与自旋锁类似，信号量除了有普通信号量这一类型外，还有读/写信号量（rwsem）。
+\MOOCLead{4}{互斥锁}
+新版Linux内核中，引入了互斥锁（mutex）这个数据类型，其又称为互斥体，是一种可以阻塞的强制互斥锁。
+
+互斥锁的行为与使用计数为1的信号量类似，但操作接口更简单，实现更高效，而且使用限制更强。
+
+静态定义互斥锁：DEFINE\_MUTEX(name);
+
+动态初始化互斥锁：mutex\_init(\&name);
+
+对互斥锁进行锁定和解锁的操作如下：
+\par\noindent\colorbox{MOOCTint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\fontsize{9.4bp}{13bp}\selectfont\begin{tabular}{@{}r@{\quad}l}1&mutex\_lock(\&name);\\2&/* 临界区 */\\3&mutex\_unlock(\&name);\end{tabular}}}\par
+基于上述介绍可知，互斥锁就是一个简化版的信号量，因为它不再需要使用任何计数。
+\MOOCLead{5}{禁用中断（单处理机不可抢占系统）}
+由本节所述内容可知，对于单处理机不可抢占系统来说，系统的异步并发源主要是中断处理。因此在进行临界资源访问时，禁用/使能中断即可达到消除异步并发源的目的。Linux系统中提供了两个宏（local\_irq\_enable和local\_irq\_disable）来使能和禁用中断。在Linux系统中，使用这两个宏来使能和禁用中断以保护临界区时，要确保处于两者之间的代码的执行时间不能太长，否则将会影响系统的性能，主要是会导致系统不能及时响应外部中断。
+\MOOCSection{4.8}{本章小结}
+进程同步是现代OS并发运行的重要基础。本章介绍了进程同步的基本概念、临界区问题、常用的进程同步机制和经典的进程同步问题。在进程同步机制中，分别介绍了软件同步、硬件同步、信号量和管程等4种机制。
+
+通过本章的学习，读者应该了解进程同步的概念、解决临界区问题的4个原则以及管程等，掌握记录型信号量的定义和使用方法，并且能够使用信号量来实现进程间的互斥与同步。由于进程同步是个抽象的概念，读者通常难以理解它，因此通过对经典进程同步问题的解答，可帮助读者理解实际编程中的同步问题，提高读者的逻辑思维能力和实践编程能力。

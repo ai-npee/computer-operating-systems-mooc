@@ -1,0 +1,7 @@
+\par\smallskip{\centering\begin{tikzpicture}[x=1mm,y=-1mm,font=\songti\fontsize{7bp}{9bp}\selectfont,every path/.style={line width=.4bp}]
+\foreach \y in {0,12.5,25}{\draw(-22,\y)--(22,\y);}
+\foreach \x/\y in {-25/12.5,-25/25,26/0,26/12.5}{\draw[fill=white](\x-6.4,\y-2.4)--(\x-6.4,\y+2.8)arc[start angle=180,end angle=360,x radius=6.4mm,y radius=1.2mm]--(\x+6.4,\y-2.4);\draw[fill=white](\x,\y-2.4)ellipse(6.4mm and 1.15mm);}
+\foreach \y/\t/\c in {0/外围机/MOOCTint,12.5/主机/white,25/外围机/MOOCTint}{\node[draw,fill=\c,minimum width=14.5mm,minimum height=5mm,inner sep=0]at(0,\y){\t};}
+\draw[fill=white](-31.7,-1.4)--(-28.6,-2.5)--(-17.3,-2.5)--(-17.3,2.5)--(-31.7,2.5)--cycle;\node at(-24.4,.1){输入设备};
+\node at(26,.3){磁带};\draw[fill=white](20,22.5)--(35,22.5)--(35,27)..controls(30,27)and(26,29.2)..(20,28)--cycle;\node at(27.5,25){输出设备};
+\end{tikzpicture}\par}

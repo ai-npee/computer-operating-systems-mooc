@@ -1,0 +1,21 @@
+\MOOCPage{168}\fontsize{9.9bp}{14bp}\selectfont
+\noindent 配的表项，则仍须再进行三次访问内存。由于它的基本原理与分页及分段的情况相似，故此处不再赘述。
+\MOOCSection{5.8}{实例：基于IA-32/x86-64架构的内存管理策略}
+多年来，Intel公司的芯片架构（intel architecture，IA）一直主宰着个人计算机。从20世纪70年代发布的16位Intel 8086开始，到32位的IA-32架构（Pentium家族），如今已发展到了最新的64位的x86-64架构。目前，最受欢迎的个人计算机OS（如Windows、Mac OS X和Linux等）都运行在上述架构中。
+
+本节将简要讨论运行在IA-32架构和x86-64架构上的Linux系统的地址变换问题。
+\MOOCLead{1}{IA-32 架构}
+IA-32架构中OS的内存管理可分为两部分：分段和分页。其工作方案为：CPU生成逻辑地址，并将其交给分段单元；分段单元为每个逻辑地址生成一个线性地址；然后，将线性地址交给分页单元，以生成内存的物理地址。因此，分段和分页单元组成了内存管理单元（memory management unit，MMU）。
+
+作为一个例子，考虑运行在IA-32架构上的Linux系统。由于Linux被设计为在一系列处理机上均能运行（其中许多处理机可能仅提供对段的有限支持），因此，Linux并不依赖段，并且能够最低限度地使用段。在IA-32架构中，Linux仅使用6个段：内核代码段、内核数据段、用户代码段、用户数据段、任务状态段（task state segment，TSS）和默认的本地描述符（local descriptor table，LDT）段。用户代码段和用户数据段被所有以用户模式运行的进程所共享。每个进程都有它自己的TSS，该段的段描述符被保存在全局描述符表（global descriptor table，GDT）中。TSS被用来保存在上下文切换中每个进程的硬件上下文。
+
+IA-32架构的页可分为4KB或4MB两种。对于4KB的页，IA-32架构采用二级分页方法，其中32位线性地址的划分如图5-32所示。
+
+IA-32架构的地址变换方案类似于图5-22，IA-32架构的分页如图5-33所示。最高的10位引用外部页表的条目，称为页目录（page directory）。需要说明的是，CR3寄存器指向当前进程的页目录。页目录内的条目指向由线性地址中间10位索引的内部页表（简称页表）。最低12位（0～11）为页表条目指向的4KB页内偏移。
+\par\noindent\begin{minipage}[b]{.34\linewidth}
+\input{pages/figures/p189-fig01}
+\MOOCFigCaption{5-32}{32位线性地址的划分}
+\end{minipage}\hfill\begin{minipage}[b]{.64\linewidth}
+\input{pages/figures/p189-fig02}
+\MOOCFigCaption{5-33}{IA-32架构的分页}
+\end{minipage}\par

@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=.67cm,y=.54cm,font=\small]
+\def\lst#1#2#3#4{\begin{scope}[shift={(#1,0)}]\draw(0,0)rectangle(2.15,-#3);\draw(1.05,0)--(1.05,-#3);\foreach\i/\a/\b in #4 {\draw(0,-\i)--(2.15,-\i);\node at(.53,.5-\i){\a};\node[font=\scriptsize,inner sep=0pt] at(1.6,.5-\i){\b};}\node[MOOCBlue,font=\scriptsize,inner sep=1pt,above,align=center]at(1.08,0){#2};\end{scope}}
+\lst{0}{根目录}{8}{{1/1/.,2/1/..,3/4/bin,4/7/dev,5/14/lib,6/9/etc,7/6/usr,8/8/tmp}}
+\node[MOOCBlue,align=center]at(1.08,-9){在结点6中查找\\usr字段};
+\def\inode#1#2#3{\begin{scope}[shift={(#1,0)}]\draw(0,0)rectangle(2.1,-4.5);\draw(0,-2.8)--(2.1,-2.8)(0,-3.6)--(2.1,-3.6);\node at(1.05,-3.2){#3};\node[MOOCBlue,font=\scriptsize,inner sep=1pt,above,align=center]at(1.05,0){#2};\end{scope}}
+\inode{3}{结点是\\{/usr}的目录}{132}
+\lst{6}{132号盘块是\\{/usr}的目录}{7}{{1/6/.,2/1/..,3/19/dick,4/30/erik,5/51/jim,6/26/ast,7/45/bal}}
+\inode{9}{结点26是\\{/usr/ast}的目录}{496}
+\lst{12}{496号盘块是\\{/usr/ast}的目录}{7}{{1/26/.,2/6/..,3/64/grants,4/92/books,5/60/mbox,6/81/minik,7/17/src}}
+\end{tikzpicture}

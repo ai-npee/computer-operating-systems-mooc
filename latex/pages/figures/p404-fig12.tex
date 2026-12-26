@@ -1,0 +1,9 @@
+\begin{center}\resizebox{.58\linewidth}{!}{\begin{tikzpicture}[font=\small,>=Stealth]
+\foreach\x in{3,2,1,0}{\node[draw,fill=white,minimum width=12mm,minimum height=6mm]at(-36mm+\x*1.5mm,\x*1.2mm){};\node[draw,fill=white,minimum width=12mm,minimum height=6mm]at(34mm+\x*1.5mm,\x*1.2mm){};}
+\node at(-36mm,0){主体};\node at(34mm,0){对象};
+\node[draw,fill=MOOCTint,rounded corners=1mm,align=center,minimum width=24mm,minimum height=10mm](m)at(0,2mm){访问监视器\\（策略）};
+\draw[->](-25mm,2mm)--(m.west);\draw[->](m.east)--(28mm,2mm);
+\node[draw,shape=cylinder,shape border rotate=90,aspect=.22,align=center,minimum width=20mm,minimum height=12mm,cylinder uses custom fill,cylinder end fill=MOOCTint,cylinder body fill=white](a)at(0,21mm){审核记录文件};
+\node[draw,shape=cylinder,shape border rotate=90,aspect=.22,align=center,minimum width=31mm,minimum height=13mm,cylinder uses custom fill,cylinder end fill=MOOCTint,cylinder body fill=white](s)at(0,-21mm){安全核心数据库\\主体：安全许可\\对象：安全分类};
+\draw[->](m.north)--(a.south);\draw[->]([xshift=-7mm]m.south)--([xshift=-7mm]s.north);\draw[->]([xshift=7mm]s.north)--([xshift=7mm]m.south);
+\end{tikzpicture}}\end{center}

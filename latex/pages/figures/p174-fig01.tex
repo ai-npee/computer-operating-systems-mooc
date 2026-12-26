@@ -1,0 +1,10 @@
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1cm,y=.4cm]
+\foreach \y/\t/\col in {8/OS/white,7/用户程序1/white,6/10KB/MOOCTint,5/用户程序3/white,4/30KB/MOOCTint,3/用户程序6/white,2/14KB/MOOCTint,1/用户程序9/white,0/26KB/MOOCTint}{
+\draw[fill=\col](0,\y)rectangle(3.1,\y+1);\node at(1.55,\y+.5){\t};}
+\foreach \y/\t in {8/OS,7/用户程序1,6/用户程序3,5/用户程序6,4/用户程序9}{
+\draw(4.8,\y)rectangle(7.9,\y+1);\node at(6.35,\y+.5){\t};}
+\draw[fill=MOOCTint](4.8,0)rectangle(7.9,4);\node at(6.35,2){80KB};
+\node at(1.55,-.85){（a）紧凑前};\node at(6.35,-.85){（b）紧凑后};
+\end{tikzpicture}
+\end{center}

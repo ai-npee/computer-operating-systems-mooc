@@ -1,0 +1,8 @@
+\begin{center}\begin{tikzpicture}[font=\small,line width=.4pt]
+\node[draw,minimum width=.8cm,minimum height=2.0cm,align=center](host) at (0,0){主\\机};
+\node[draw,minimum width=1.3cm,minimum height=1.0cm,align=center](ctl) at (2.1,0){磁盘\\控制器};
+\draw (host.east)--node[above]{通道}(ctl.west);
+\draw (ctl.east |- {0,.37})--(4.1,.37); \draw (ctl.east |- {0,-.37})--(4.1,-.37);
+\foreach \y in {.37,-.37}{\filldraw[fill=MOOCTint,draw=black] (4.75,\y) ellipse (.65cm and .21cm);}
+\node[text=MOOCBlue] at (4.75,0){磁盘驱动器};
+\end{tikzpicture}\end{center}

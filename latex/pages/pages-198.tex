@@ -1,0 +1,43 @@
+\MOOCPage{198}
+\def\AGTableCaption#1#2{\par\smallskip\noindent{\color{MOOCBlue}\bfseries\MOOCBold\fontsize{9.5bp}{12bp}\selectfont 表#1\quad #2\par}\nobreak\smallskip}
+\MOOCExerciseType{三、综合应用题}
+\MOOCQuestion{18}{\MOOCTerm{（考研真题）}有一个请求分页式虚拟存储器系统，分配给某进程3个物理块，开始时内存中预装入第1, 2, 3个页面，该进程的页面访问序列为1, 2, 4, 2, 6, 2, 1, 5, 6, 1。}
+
+（1）若采用最佳页面置换算法，则访问过程发生的缺页率为多少？
+
+（2）若采用LRU页面置换算法，则访问过程中的缺页率为多少？
+\MOOCQuestion{19}{进程已分配到4个块，如表6-3所示（编号为十进制，从0开始）。当进程访问第4页时，产生缺页中断，请分别用FIFO页面置换算法和LRU页面置换算法决定缺页中断处理程序选择换出的页面。}
+\par{\small\setlength{\tabcolsep}{0pt}\arrayrulecolor{MOOCRule}\renewcommand{\arraystretch}{1.12}
+\AGTableCaption{6-3}{页表}
+\noindent\begin{tabular}{*{5}{>{\centering\arraybackslash}p{.165\linewidth}|}>{\centering\arraybackslash}p{.165\linewidth}}
+\rowcolor{MOOCBlue}\color{white}\bfseries 块号&\color{white}\bfseries 页号&\color{white}\bfseries 装入时间&\color{white}\bfseries 最近访问时间&\color{white}\bfseries 访问位&\color{white}\bfseries 修改位\\
+2&0&60&161&0&1\\\hline
+1&1&130&160&0&0\\\hline
+0&2&26&162&1&0\\\hline
+3&3&20&163&1&1\\\arrayrulecolor{MOOCBlue}\hline
+\end{tabular}\par}
+\MOOCQuestion{20}{某系统有4个页，某个进程的页面使用情况如表6-4所示，问采用FIFO、LRU、简单Clock和改进型Clock页面置换算法，分别会置换哪一页？}
+\par{\small\setlength{\tabcolsep}{0pt}\arrayrulecolor{MOOCRule}\renewcommand{\arraystretch}{1.12}
+\AGTableCaption{6-4}{页面使用情况}
+\noindent\begin{tabular}{*{4}{>{\centering\arraybackslash}p{.198\linewidth}|}>{\centering\arraybackslash}p{.198\linewidth}}
+\rowcolor{MOOCBlue}\color{white}\bfseries 页号&\color{white}\bfseries 装入时间&\color{white}\bfseries 上次引用时间&\color{white}\bfseries R&\color{white}\bfseries M\\
+0&126&279&0&0\\\hline
+1&230&260&1&0\\\hline
+2&120&272&1&1\\\hline
+3&160&280&1&1\\\arrayrulecolor{MOOCBlue}\hline
+\end{tabular}\par}
+其中，R是读标志位，M是修改位。
+\MOOCQuestion{21}{\MOOCTerm{（考研真题）}在请求分页存储管理系统中，假设某进程的页表内容如表6-5所示。}
+\par{\small\setlength{\tabcolsep}{0pt}\arrayrulecolor{MOOCRule}\renewcommand{\arraystretch}{1.12}
+\AGTableCaption{6-5}{某进程的页表内容}
+\noindent\begin{tabular}{*{2}{>{\centering\arraybackslash}p{.331\linewidth}|}>{\centering\arraybackslash}p{.331\linewidth}}
+\rowcolor{MOOCBlue}\color{white}\bfseries 页号&\color{white}\bfseries 页框号&\color{white}\bfseries 有效位（存在位）\\
+0&101H&1\\\hline
+1&—&0\\\hline
+2&254H&1\\\arrayrulecolor{MOOCBlue}\hline
+\end{tabular}\par}
+页面大小为4KB，一次内存的访问时间是100ns，一次TLB的访问时间是10ns，处理一次缺页的平均时间是$10^8$ns（已含更新TLB和页表的时间），进程的驻留集大小固定为2，采用LRU页面置换算法和局部淘汰策略。假设：\MOOCCirc{1}TLB初始为空；\MOOCCirc{2}地址变换时先访问TLB，若TLB未命中，则再访问页表（忽略访问页表之后的TLB更新时间）；\MOOCCirc{3}有效位为0表示页面不在内存中，产生缺页中断，缺页中断处理后，返回到产生缺页中断的指令处重新执行。设有虚地址访问序列2362H、1565H、25A5H，请问：
+
+（1）依次访问上述3个虚地址，各需要多少时间？给出计算过程。
+
+（2）基于上述访问序列，虚地址1565H的物理地址是多少？请说明理由。

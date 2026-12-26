@@ -1,0 +1,9 @@
+\MOOCPage{121}
+\noindent 理程序，共同构成了一个OS的资源管理模块，我们称之为管程。管程被请求和释放资源的进程所调用。汉森（Hansan）为管程所下的定义是：一个管程定义了一个数据结构和能被并发进程（在该数据结构上）所执行的一组操作，这组操作能同步进程和改变管程中的数据。”
+
+由上述定义可知，管程由4个部分组成：\MOOCCirc{1}管程的名称；\MOOCCirc{2}局限于管程内的共享数据结构说明（尽管数据结构是共享的，但该共享变量局限于管程内）；\MOOCCirc{3}对该数据结构进行操作的一组过程；\MOOCCirc{4}设置局限于管程内的共享数据初值的语句。图4-2所示为一个管程的示意。
+\begin{center}\input{pages/figures/p142-fig01}\end{center}
+\MOOCFigCaption{4-2}{管程示意}
+管程的语法描述如下：
+\par\noindent\colorbox{MOOCTint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\fontsize{9.4bp}{13bp}\selectfont\begin{tabular}{@{}r@{\quad}ll}1&monitor monitor\_name \{&/* 管程名 */\\2&\qquad share variable declarations ;&/* 共享变量说明 */\\3&\qquad cond declarations ;&/* 条件变量说明 */\\4&\qquad public:&/* 能被进程调用的过程 */\\5&\qquad void P1($\cdots\cdots$)&/* 对数据结构操作的过程 */\\6&\qquad\qquad \{$\cdots\cdots$\}&\\7&\qquad void P2($\cdots\cdots$)&\\8&\qquad\qquad \{$\cdots\cdots$\}&\\9&\qquad $\cdots\cdots$&\\10&\qquad void ($\cdots\cdots$)&\\11&\qquad\quad \{$\cdots\cdots$\}&\\12&\qquad $\cdots\cdots$&\\13&\qquad \{&/* 管程主体 */\\14&\qquad initialization code;&/* 初始化代码 */\\15&\qquad $\cdots\cdots$&\\16&\qquad \}&\\17&\}&\end{tabular}}}\par
+实际上，管程中包含了面向对象的思想，将表征共享资源的数据结构及其对数据结构操作的一组过程（包括同步机制），都集中并封装在了一个对象内部，隐藏了实现细节。封装于管程内部的数据结构仅能被封装于管程内部的过程所访问，管程外的任何过程都不能访问它；同时，封装于管程内部的过程也仅能访问管程内的数据结构。所有进程当要访问临界资源时，都只能通过管程间接访问，而管程每次只准许一个进程进入管程，执行管程内的过程，从而实现

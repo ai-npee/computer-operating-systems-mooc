@@ -1,0 +1,7 @@
+\begin{center}\begin{tikzpicture}[x=1mm,y=-1mm,font=\songti\fontsize{6.65bp}{7.8bp}\selectfont,box/.style={draw=black!80,line width=.32bp,inner sep=.5mm,minimum height=6.3mm},ed/.style={black!80,line width=.32bp}]
+\node[box,fill=MOOCBlue,text=white,minimum width=24mm,minimum height=8mm](root)at(12,42){进程的描述与控制};
+\foreach \y/\n/\t in {10/a/前趋图和程序执行,42/b/进程,74/c/线程}{\node[box,minimum width=24mm](\n)at(43,\y){\t};\draw[ed](root.east)--++(3.1,0)|-(\n.west);}
+\foreach \y/\n/\parn/\t in {2/aa/a/前趋图,10/ab/a/程序顺序执行,18/ac/a/程序并发执行,34/ba/b/进程的描述,42/bb/b/进程控制,50/bc/b/进程通信,66/ca/c/线程的概念,82/cb/c/线程的实现}{\node[box,minimum width=18.6mm](\n)at(70,\y){\t};\draw[ed](\parn.east)--++(2.5,0)|-(\n.west);}
+\foreach \y/\n/\parn/\t in {21/bad/ba/进程的定义,29/bap/ba/进程的特征,37/bas/ba/进程的基本状态与转换,46/bcs/bc/共享存储器系统,54/bcp/bc/管道通信系统,62/bcm/bc/消息传递系统,70/bcc/bc/客户机-服务器系统,79/cbk/cb/内核支持线程,87/cbu/cb/用户级线程,95/cbc/cb/两种线程的组合方式}{\node[box,minimum width=28.5mm](\n)at(100,\y){\t};\draw[ed](\parn.east)--++(2.6,0)|-(\n.west);}
+\foreach \y/\t in {80/多对一模型,88/一对一模型,96/多对多模型}{\node[box,minimum width=17mm](t\y)at(130,\y){\t};\draw[ed](cbc.east)--++(3,0)|-(t\y.west);}
+\end{tikzpicture}\end{center}

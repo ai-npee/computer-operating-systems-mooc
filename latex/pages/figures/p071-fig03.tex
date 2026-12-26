@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,font=\songti\fontsize{6.1bp}{7bp}\selectfont]
+\foreach \y/\t/\cl in {45/执行指针/0,32/就绪索引表指针/22,18/阻塞索引表指针/0}{\fill[MOOCBlue!\cl](0,\y-2)rectangle(26,\y+2);\draw(0,\y-2)rectangle(26,\y+2);\node at(13,\y){\t};\fill(23.5,\y)circle(.4mm);}
+\foreach \y/\t/\cl in {23/就绪索引表/22,0/阻塞索引表/0}{\fill[MOOCBlue!\cl](39,\y)rectangle(56,\y+13);\draw(39,\y)rectangle(56,\y+13);\foreach \h in {3.25,6.5,9.75}{\draw(39,\y+\h)--(56,\y+\h);}\node[above]at(47.5,\y+13){\t};}
+\foreach \i/\cl in {1/0,2/22,3/22,4/22,5/0,6/0,7/0}{\pgfmathsetmacro{\yy}{45.4-(\i-1)*4.4}\fill[MOOCBlue!\cl](78,\yy-2.2)rectangle(92,\yy+2.2);\draw(78,\yy-2.2)rectangle(92,\yy+2.2);\node at(85,\yy){PCB\i};}\node at(85,14.6){$\cdots$};
+\draw[->](23.5,45)--(78,45.4);\draw[->](23.5,32)--(39,36);\draw[->](23.5,18)--(39,13);
+\foreach \a/\b in {34.3/36.6,31/32.2,27.8/41,11.4/19,8.1/23.4,4.9/27.8}{\fill(54,\a)circle(.4mm);\draw[->](54,\a)--(78,\b);}
+\end{tikzpicture}

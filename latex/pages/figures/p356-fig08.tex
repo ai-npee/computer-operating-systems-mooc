@@ -1,0 +1,12 @@
+\begin{center}\resizebox{.76\linewidth}{!}{\begin{tikzpicture}[x=8mm,y=5mm,font=\small]
+\foreach\shift/\a/\b/\c/\p in{0/{1/2}/{1/2}/a/{37.5},7.7/{4/5}/{1/5}/b/{15}}{
+\begin{scope}[xshift=\shift*8mm]
+\draw(0,0)rectangle(6.6,4);\draw(1.9,0)--(1.9,4)(4.14,0)--(4.14,4);
+\foreach\y in{1,2,3}\draw(0,\y)--(6.6,\y);
+\foreach\j in{1,...,4}{\node at(.95,4.5-\j){处理机\j};\node at(3.02,4.5-\j){线程\j};}
+\node at(5.37,3.5){线程1};\foreach\y in{.5,1.5,2.5}\node at(5.37,\y){空闲};
+\node[above,font=\scriptsize]at(3.02,4){应用程序A};\node[above,font=\scriptsize]at(5.37,4){应用程序B};
+\node[below,text=MOOCBlue]at(3.02,0){\a};\node[below,text=MOOCBlue]at(5.37,0){\b};
+\node[below]at(3.3,-.9){（\c）浪费\p\%的处理机时间};
+\end{scope}}
+\end{tikzpicture}}\end{center}

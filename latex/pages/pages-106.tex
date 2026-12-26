@@ -1,0 +1,32 @@
+\MOOCPage{106}
+\fontsize{9.65bp}{13.85bp}\selectfont
+\noindent 过破坏4个必要条件来实现的。死锁避免是通过在进程申请资源时运行相应的算法（如银行家算法）以避免系统进入不安全状态来实现的。而在允许死锁发生的系统中，则可以通过定期调用检测死锁的算法来判断系统是否出现了死锁。如果检测到死锁，那么系统应通过终止某些死锁进程或抢占某些死锁进程的资源来恢复其状态。
+\MOOCExerciseTitle{3}
+\MOOCExerciseType{一、简答题}
+\MOOCQuestion{1}{高级调度与低级调度的主要任务是什么？为什么要引入中级调度？}
+\MOOCQuestion{2}{何谓作业和JCB？}
+\MOOCQuestion{3}{在什么情况下需要使用JCB？其中包含了哪些内容？}
+\MOOCQuestion{4}{在作业调度中应如何确定接纳多少个作业和接纳哪些作业？}
+\MOOCQuestion{5}{试说明低级调度的主要功能。}
+\MOOCQuestion{6}{\MOOCTerm{（考研真题）}简述引起进程调度的原因。}
+\MOOCQuestion{7}{在抢占式调度算法中，抢占的原则是什么？}
+\MOOCQuestion{8}{在选择调度方式和调度算法时，应遵循哪些准则？}
+\MOOCQuestion{9}{何谓静态优先级和动态优先级？确定进程优先级的依据是什么？}
+\MOOCQuestion{10}{试比较FCFS和SJF这两种调度算法。}
+\MOOCQuestion{11}{在基于时间片的RR调度算法中，应如何确定时间片的大小？}
+\MOOCQuestion{12}{为什么说多级反馈队列调度算法能较好地满足各方面用户的需求？}
+\MOOCQuestion{13}{为什么在实时系统中要求系统（尤其是CPU）具有较强的处理能力？}
+\MOOCQuestion{14}{按照调度方式可将实时调度算法分为哪几种？}
+\MOOCQuestion{15}{实时系统常用的调度算法有哪些？请分别介绍它们。}
+\MOOCQuestion{16}{在批处理系统、分时系统和实时系统中，各采用哪几种进程（作业）调度算法？}
+\MOOCQuestion{17}{\MOOCTerm{（考研真题）}什么是死锁？产生死锁的原因和必要条件是什么？如何预防死锁？}
+\MOOCQuestion{18}{在解决死锁问题的几个方法中，哪个方法最易于实现？哪个方法可使资源利用率最高？}
+\MOOCExerciseType{二、计算题}
+\MOOCQuestion{19}{\MOOCTerm{（考研真题）}有5个进程（见表3-2）需要调度执行，若采用非抢占式优先级（短进程优先）调度算法，问这5个进程的平均周转时间是多少？}
+\MOOCTabCaption{3-2}{进程执行时间表}
+\begin{center}\begin{tikzpicture}[x=.324\linewidth,y=-.41cm,font=\small]
+\fill[blue!48!gray](0,0)rectangle(3,1);\foreach\x/\s in {.5/进程,1.5/到达时间,2.5/执行时间}\node[white,font=\small\bfseries]at(\x,.5){\s};
+\foreach\x in {1,2}\draw[blue!40!gray,thin](\x,0)--(\x,6);\foreach\y in {2,3,4,5,6}\draw[blue!40!gray,thin](0,\y)--(3,\y);
+\foreach\i/\a/\b in {1/0.0/9,2/0.4/4,3/1.0/1,4/5.5/4,5/7/2}{\node at(.5,\i+.5){P$_{\i}$};\node at(1.5,\i+.5){\a};\node at(2.5,\i+.5){\b};}
+\end{tikzpicture}\end{center}
+\MOOCQuestion{20}{\MOOCTerm{（考研真题）}假定要在一台处理机上执行表3-3所示的作业，且假定这些作业在时刻0以}

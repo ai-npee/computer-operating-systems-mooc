@@ -1,0 +1,16 @@
+\begin{center}
+\resizebox{.91\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=-1mm,font=\songti\fontsize{8bp}{9.5bp}\selectfont,b/.style={draw,inner sep=1mm,minimum height=6mm,align=center,line width=.35bp}]
+\node[b,fill=MOOCBlue,text=white,font=\bfseries\songti\fontsize{8bp}{9.5bp}\selectfont,minimum width=16mm](root)at(8,42){\scalebox{1}{进程同步}};
+\node[b,minimum width=35mm](basic)at(38,12){\scalebox{1}{进程同步的基本概念}};
+\node[b,minimum width=35mm](mechanism)at(38,42){\scalebox{1}{进程同步机制}};
+\node[b,minimum width=35mm](example)at(38,73){\scalebox{1}{经典的进程同步问题}};
+\foreach \id in {basic,mechanism,example}{\draw(root.east)--(18,42)|-(\id.west);}
+\foreach \y/\name/\lab in {8/a/互斥与同步,16/b/临界区问题}{\node[b,minimum width=24mm](\name)at(73,\y){\scalebox{1}{\lab}};\draw(basic.east)--++(2.3,0)|-(\name.west);}
+\foreach \y/\name/\lab in {30/c/软件同步机制,38/d/硬件同步机制,46/e/信号量机制,54/f/管程机制}{\node[b,minimum width=24mm](\name)at(73,\y){\scalebox{1}{\lab}};\draw(mechanism.east)--++(2.3,0)|-(\name.west);}
+\node[b,minimum width=28mm](es)at(104,42){\scalebox{1}{信号量机制介绍}};\node[b,minimum width=28mm](eu)at(104,50){\scalebox{1}{信号量的应用}};
+\draw(e.east)--++(2.3,0)|-(es.west);\draw(e.east)--++(2.3,0)|-(eu.west);
+\node[b,minimum width=27mm](mutex)at(136,46){\scalebox{1}{实现进程互斥}};\node[b,minimum width=27mm](sync)at(136,54){\scalebox{1}{实现进程同步}};
+\draw(eu.east)--++(2.3,0)|-(mutex.west);\draw(eu.east)--++(2.3,0)|-(sync.west);
+\foreach \y/\name/\lab in {65/g/生产者-消费者问题,73/h/哲学家进餐问题,81/i/读者-写者问题}{\node[b,minimum width=36mm](\name)at(79,\y){\scalebox{1}{\lab}};\draw(example.east)--++(2.3,0)|-(\name.west);}
+\end{tikzpicture}}
+\end{center}

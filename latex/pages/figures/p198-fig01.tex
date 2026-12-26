@@ -1,0 +1,8 @@
+\resizebox{.85\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=1mm,font=\songti\small]
+\draw(0,0)rectangle(30,36);
+\foreach \i in {1,...,6}{\node[anchor=east]at(-1,{6*\i-3}){\i};}
+\foreach \y in {3,15,27}{\draw[fill=MOOCTint](7,\y)rectangle(24,{\y+6.5});}
+\foreach \y in {6,12,18,24,30}{\draw(0,\y)--(30,\y);}
+\node[anchor=south west]at(0,36){页面};\node[anchor=west]at(1,34){B:};\node[anchor=west]at(1,22){A:};
+\node[font=\fontsize{6.6bp}{7bp}\selectfont,inner sep=0pt]at(15,10.8){指令};\node[align=center]at(15,6.25){copy A\\to B};
+\end{tikzpicture}}

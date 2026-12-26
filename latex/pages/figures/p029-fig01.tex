@@ -1,0 +1,7 @@
+\par{\centering\begin{tikzpicture}[x=1mm,y=-1mm,font=\songti\fontsize{7bp}{8.5bp}\selectfont,>={Latex[length=1.3mm]},every path/.style={line width=.42bp}]
+\foreach \y/\t in {0/用户程序,5.6/监督程序,11.9/I\slash O操作}{\node[anchor=east,text=MOOCBlue]at(-2,\y){\t};}
+\draw(0,0)--(7.1,0)--(7.1,5.6)--(11.6,5.6)--(11.6,11.9)--(35,11.9)--(35,5.6)--(39.8,5.6)--(39.8,0)--(46.9,0)--(46.9,5.6)--(51.5,5.6)--(51.5,11.9)--(75.3,11.9)--(75.3,5.6)--(80,5.6)--(80,0)--(94,0);
+\draw[MOOCBlue](11.6,11.9)--(35,11.9)(51.5,11.9)--(75.3,11.9);
+\foreach \x/\y/\t/\e in {7.1/0/I\slash O中断请求/4,11.6/5.6/启动I\slash O/3,35/5.6/I\slash O完成/-4,39.8/0/结束中断/-4,46.9/0/I\slash O中断请求/4,51.5/5.6/启动I\slash O/4,75.3/5.6/I\slash O完成/-4,80/0/结束中断/-4}{\draw[->](\x+\e*.45,\y-2.2)--(\x,\y);\node at(\x+\e,\y-3.7){\t};}
+\foreach \x [count=\j from 1] in {7.1,11.6,35,39.8,46.9,51.5,75.3,80}{\node[font=\tiny]at(\x,13.8){$t_{\j}$};}\draw[->](0,17)--(95,17);\node at(94,19){$t$};
+\end{tikzpicture}\par}

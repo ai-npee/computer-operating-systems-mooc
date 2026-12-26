@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\fontsize{8}{10}\selectfont,box/.style={draw,minimum width=1.8cm,minimum height=.43cm,inner sep=1pt}]
+\node[box](psw)at(0,4.8){PSW};\node[below]at(0,4.56){处理机状态字};
+\node[box](pc)at(0,3.68){PC（$N+1$）};\node[below]at(0,3.44){程序计数器};
+\draw[->](-1.8,3.68)node[left]{Y}--(pc);
+\node[box](r0)at(4.42,5.12){R$_0$};
+\node[box](rn)at(4.42,3.98){R$_n$};\node[below]at(4.42,3.7){寄存器};
+\node[box](t)at(8.55,4.5){T};\node[below]at(8.55,4.25){线指针};
+\draw[->](6.78,4.5)node[above right]{T+M}--(t);
+\draw(-.98,0)rectangle(.98,2.18);
+\foreach\y in{.36,.72,1.08,1.44,1.8}{\draw(-.98,\y)--(.98,\y);}
+\node at(0,1.61){\vdots};\node at(0,.19){\vdots};\node[left]at(-.98,.54){$N-1$};\node[left]at(-.98,.9){$N$};
+\node[below]at(0,0){用户程序};
+\draw(2.5,.36)rectangle(4.46,2.18);\draw(2.5,.72)--(4.46,.72);\draw(2.5,1.82)--(4.46,1.82);
+\node at(3.48,2){开始};\node at(3.48,.54){返回};\node[below]at(3.48,.36){中断处理子例程};
+\draw[dashed,->](.98,.72)--(2.5,2.18);\draw[dashed,->](.98,.72)--(2.5,.36);
+\filldraw[fill=MOOCTint](7.74,.48)rectangle(9.55,2.26);
+\draw(7.74,1.83)--(9.55,1.83);\draw(7.74,1.40)--(9.55,1.40);
+\node at(8.65,2.05){PSW};\node at(8.65,1.61){PC（$N+1$）};\node[inner sep=0pt,font=\fontsize{7bp}{8bp}\selectfont]at(8.65,1.23){R$_0$};\node[inner sep=0pt,font=\fontsize{6bp}{6bp}\selectfont]at(8.65,.94){\vdots};\node[inner sep=0pt,font=\fontsize{7bp}{8bp}\selectfont]at(8.65,.65){R$_n$};\node[below,text=MOOCBlue]at(8.65,.44){中断栈};
+\draw[->](psw.east)--(2.78,4.8)--(2.78,3.23)--(5.8,3.23)arc[start angle=180,end angle=0,radius=.10cm]--(6.08,3.23)arc[start angle=180,end angle=0,radius=.10cm]--(7.02,3.23)--(7.02,2.05)--(7.74,2.05);
+\draw[->](pc.east)--(2.19,3.68)--(2.19,2.99)--(5.8,2.99)arc[start angle=180,end angle=0,radius=.1cm]--(6.08,2.99)arc[start angle=180,end angle=0,radius=.1cm]--(6.69,2.99)--(6.69,1.61)--(7.74,1.61);
+\draw[->](r0.east)--(6.18,5.12)--(6.18,1.28)--(7.74,1.28);
+\draw[->](rn.east)--(5.9,3.98)--(5.9,.68)--(7.74,.68);
+\end{tikzpicture}

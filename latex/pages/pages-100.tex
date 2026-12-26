@@ -1,0 +1,38 @@
+\MOOCPage{100}
+\fontsize{9.5bp}{13.25bp}\selectfont
+\noindent 的请求进行计算，若将资源分配给进程后系统仍处于安全状态，则将资源分配给该进程。在上面的例子中，当$\mathrm P_3$请求1台磁带机时，尽管系统中有可用的磁带机，但不能分配给它，而是必须要等到$\mathrm P_1$和$\mathrm P_2$完成，释放出足够的资源后才能将资源分配给$\mathrm P_3$。
+\MOOCSubsection{3.7.2}{利用银行家算法避免死锁}
+最有代表性的避免死锁的算法是迪杰斯特拉（Dijkstra）提出的银行家算法。该名字的由来是，该算法原本为银行系统而设计，以确保银行在发放现金贷款时不会发生不能满足所有客户需要的情况。在OS中也可用它来避免死锁。
+
+为实现银行家算法，每个新进程在进入系统时，其都必须申明在运行过程中可能需要每种资源类型的最大单元数目，该数目不应超过系统所拥有的资源总量。当进程请求一组资源时，系统必须首先确定是否有足够的资源可分配给该进程。若有，则进一步计算在将这些资源分配给该进程后，系统是否会处于不安全状态。如果不会，则将资源分配给该进程，否则让该进程等待。
+\MOOCLead{1}{银行家算法中的数据结构}
+为了实现银行家算法，必须在系统中设置4个数据结构，它们分别描述：系统中可利用的资源、所有进程对资源的最大需求、系统中的资源分配情况以及所有进程还需要多少资源。
+
+（1）可利用资源向量Available。这是一个含有$m$个元素的数组，其中的每个元素代表一类可利用的资源数目，其初值是系统中所配置的该类全部可用资源的数目，该数目会随对应资源的分配和回收而动态改变。如果$\mathrm{Available}[j]=K$，则表示系统中现有$\mathrm R_j$类资源$K$个。
+
+（2）最大需求矩阵Max。这是一个$n\times m$的矩阵，它定义了系统中$n$个进程中的每个进程对$m$类资源的最大需求。如果$\mathrm{Max}[i,j]=K$，则表示进程$i$需要$\mathrm R_j$类资源的最大数目为$K$。
+
+（3）分配矩阵Allocation。这是一个$n\times m$的矩阵，它定义了系统中每类资源当前已分配给每一进程的资源数。如果$\mathrm{Allocation}[i,j]=K$，则表示进程$i$当前已分得$\mathrm R_j$类资源的数目为$K$。
+
+（4）需求矩阵Need。这是一个$n\times m$的矩阵，用于表示每个进程尚需的各类资源数。如果$\mathrm{Need}[i,j]=K$，则表示进程$i$还需要$\mathrm R_j$类资源$K$个方能完成其任务。
+
+上述3个矩阵间存在下列关系：
+\[
+\mathrm{Need}[i,j]=\mathrm{Max}[i,j]-\mathrm{Allocation}[i,j]\text{。}
+\]
+\MOOCLead{2}{银行家算法}
+设$\mathrm{Request}_i$是进程$\mathrm P_i$的请求向量，如果$\mathrm{Request}_i[j]=K$，则表示进程$\mathrm P_i$需要$K$个$\mathrm R_j$类型的资源。当$\mathrm P_i$发出资源请求后，系统会按下列步骤进行检查。
+
+（1）如果$\mathrm{Request}_i[j]\le\mathrm{Need}[i,j]$，则转向步骤（2）；否则认为出错，因为它所需要的资源数已超过它所宣布的最大值。
+
+（2）如果$\mathrm{Request}_i[j]\le\mathrm{Available}[j]$，则转向步骤（3）；否则表示尚无足够资源，$\mathrm P_i$须等待。
+
+（3）系统试探着把资源分配给进程$\mathrm P_i$，并修改下列数据结构中的数值：
+\[
+\begin{aligned}
+\mathrm{Available}[j]&=\mathrm{Available}[j]-\mathrm{Request}_i[j]\text{；}\\
+\mathrm{Allocation}[i,j]&=\mathrm{Allocation}[i,j]+\mathrm{Request}_i[j]\text{；}\\
+\mathrm{Need}[i,j]&=\mathrm{Need}[i,j]-\mathrm{Request}_i[j]\text{。}
+\end{aligned}
+\]
+（4）系统执行安全性算法，检查此次资源分配后系统是否处于安全状态。若是，则正式将资源分配给进程$\mathrm P_i$，以完成本次分配；否则，将本次的试探分配作废，恢复原来的资源分配状态，让进程$\mathrm P_i$等待。

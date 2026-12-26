@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1cm,y=.64cm,>=Stealth,font=\fontsize{8}{10}\selectfont]
+\draw[MOOCBlue,thick](0,0)rectangle(4.2,4);
+\foreach \y/\t in {.5/中断处理程序,1.5/设备驱动程序,2.5/{与设备无关的I/O软件},3.5/用户层软件}{\node at(2.1,\y){\t};}
+\foreach\y in{1,2,3}{\draw[MOOCBlue,thick](0,\y)--(4.2,\y);}
+\draw[dashed](0,0)--(0,-1)--(4.2,-1)--(4.2,0);\node at(2.1,-.5){硬件};
+\foreach\y in{-.5,.5,1.5,2.5,3.5}{\draw[->](.32,\y+.84)--(.32,\y); \draw[->](3.88,\y)--(3.88,\y+.84);}
+\node[above]at(3.88,4.36){I/O应答};
+\node[anchor=west]at(4.35,3.5){产生I/O请求；格式化I/O；SPOOLing};
+\node[anchor=west]at(4.35,2.5){映射；保护；分块；缓冲；分配};
+\node[anchor=west]at(4.35,1.5){设置设备寄存器；检查状态};
+\node[anchor=west]at(4.35,-.5){执行I/O操作};
+\end{tikzpicture}

@@ -1,0 +1,13 @@
+\MOOCPage{279}
+\MOOCQuestion{14}{在某个文件系统中，每个盘块占512B，FCB占64B，其中文件名占8B。如果索引节点编号占2B，则针对一个存放在磁盘上的、具有256个目录项的目录，请分别计算引入索引节点前后，为找到某个文件的FCB而平均启动磁盘的次数。}
+\MOOCQuestion{15}{\MOOCTerm{（考研真题）}设文件\(F_1\)的当前引用计数值为1，先建立\(F_1\)的符号链接（软链接）文件\(F_2\)，再建立\(F_1\)的硬链接文件\(F_3\)，然后删除\(F_1\)。此时，\(F_2\)和\(F_3\)的引用计数值分别是多少？}
+\MOOCQuestion{16}{\MOOCTerm{（考研真题）}索引顺序文件可能是最常见的一种逻辑文件组织形式，其不仅有效克服了变长记录文件不便于直接存取的缺点，且付出的额外存储开销也不算大。对于包含40 000条记录的主数据文件，为了能检索到指定关键字的记录，采用索引顺序文件组织方式，平均检索效率可提高到顺序文件组织方式的多少倍（假定主数据文件和索引表均采用顺序查找法）？}
+\MOOCQuestion{17}{\MOOCTerm{（考研真题）}某文件系统的目录由文件名和索引节点编号构成。若每个目录项的长度均为64B，其中4B存放索引节点编号，60B存放文件名。文件名由小写英文字母构成，则该文件系统能创建的文件数量上限为多少？}
+\MOOCExerciseType{三、综合应用题}
+\MOOCQuestion{18}{针对图8-27所示的文件系统目录结构，若C和D分别是两个用户的目录，则请问：\\
+（1）C用户在当前目录“/C”下欲共享文件f2，应具备什么条件？\\
+（2）若C用户需要经常访问文件，则其应如何操作才会更简单、更快捷？\\
+（3）若D用户不愿意别人访问其文件f3，则其应如何操作？}
+\MOOCQuestion{19}{有一共享文件，它具有下列文件名：\nolinkurl{/usr/Wang/test/report}、\nolinkurl{/usr/Zhang/report}、\nolinkurl{/usr/Lee/report}，试填写图8-28中的A、B、C、D、E。}
+\noindent\begin{minipage}[t]{.49\linewidth}\centering\resizebox{\linewidth}{!}{\input{pages/figures/p300-fig01}}\MOOCFigCaption{8-27}{文件系统目录结构}\end{minipage}\hfill\begin{minipage}[t]{.49\linewidth}\centering\resizebox{.9\linewidth}{!}{\input{pages/figures/p300-fig02}}\MOOCFigCaption{8-28}{文件共享示意}\end{minipage}\par
+\MOOCQuestion{20}{\MOOCTerm{（考研真题）}假设某系统的目录管理采用了索引节点方式。如果用户需要打开文件\nolinkurl{/usr/student/myproc.c}，则请简要阐述目录检索的大致过程（假设根目录内容已经读入内存且该文件存在）。}

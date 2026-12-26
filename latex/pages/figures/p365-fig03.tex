@@ -1,0 +1,14 @@
+\begin{center}\resizebox{.72\linewidth}{!}{\begin{tikzpicture}[x=8mm,y=6mm,font=\fontsize{7.2bp}{8.5bp}\selectfont]
+\fill[MOOCTint](0,1)rectangle(6,2.5);
+\draw(0,0)rectangle(6,4.5);\foreach\y in{1,2.5,3.5}\draw(0,\y)--(6,\y);
+\foreach\x in{2,4}\draw(\x,2.5)--(\x,4.5);
+\foreach\x in{1,3,5}{\node at(\x,4){应用程序};\node at(\x,3){客户机OS};}
+\node at(3,1.75){VMM};\node at(3,.5){硬件资源};\node[below]at(3,-.1){（a）Type 1 VMM};
+\begin{scope}[xshift=6.65*8mm]
+\draw(0,0)rectangle(6,2.5);\draw(0,1)--(6,1);
+\draw(0,2.5)rectangle(4,4.5);\draw(2,2.5)--(2,4.5);\draw(0,3.5)--(4,3.5);\draw(4,2.5)rectangle(6,3.8);
+\foreach\x in{1,3}{\node at(\x,4){应用程序};\node at(\x,3){客户机OS};}
+\node at(5,3.15){应用程序};\node[draw,rounded corners=3mm,fill=MOOCTint,minimum width=2.5*8mm,minimum height=3.8mm]at(1.4,2.13){VMM};\node at(3,1.6){主机OS};\node at(3,.5){硬件资源};
+\node[below]at(3,-.1){（b）Type 2 VMM};
+\end{scope}
+\end{tikzpicture}}\end{center}

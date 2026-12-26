@@ -1,0 +1,34 @@
+\MOOCPage{60}\fontsize{9.85bp}{14.4bp}\selectfont
+\MOOCTerm{（3）信箱的类型。}
+
+信箱可由OS创建，也可由用户进程创建，创建者是信箱的拥有者。据此，可把信箱分为以下3类。\MOOCTerm{\MOOCCirc{1}私用信箱}，用户进程可为自己建立一个新信箱，并将其作为该进程的一部分。信箱的拥有者有权从信箱中读取消息，其他用户则只能将自己构成的消息发送到该信箱。这种私用信箱可采用单向通信链路的信箱来实现。当拥有该信箱的进程结束时，信箱也会随之消失。\MOOCTerm{\MOOCCirc{2}公用信箱}，由OS创建，并提供给系统中的所有核准进程使用。核准进程既可把消息发送到该信箱，也可获得该信箱发送给自己的消息。显然，公用信箱应采用双向通信链路的信箱来实现。通常，公用信箱在系统运行期间始终存在。\MOOCTerm{\MOOCCirc{3}共享信箱}，由某进程创建，在创建时或创建后，须指明它是可共享的，同时须指出共享进程（用户）的名字。信箱的拥有者和共享者，都有权获得信箱发送给自己的消息。
+
+利用信箱通信时，在发送进程和接收进程之间，存在以下4种关系：\MOOCCirc{1}一对一关系，发送进程和接收进程可以建立一条两者专用的通信链路，使两者之间的交互不受其他进程的干扰。\MOOCCirc{2}多对一关系，允许提供服务的进程与多个用户进程进行交互，也称为客户/服务器交互（client/server interaction）。\MOOCCirc{3}一对多关系，允许一个发送进程与多个接收进程进行交互，使发送进程可用广播方式向接收者（多个）发送消息。\MOOCCirc{4}多对多关系，允许建立一个公用信箱，使得多个进程既能向信箱中投递消息，又能从信箱中取走属于自己的消息。
+\MOOCSubsection{2.4.3}{实例：Linux 进程通信}
+UNIX系统中进行进程间通信（interprocess communication，IPC）的方法有很多，但极少有方法能在所有的UNIX系统中进行移植。而Linux作为一种新兴的OS，几乎支持所有的UNIX系统下常用的进程通信方法，包括管道、信号、消息队列、共享内存、信号量、套接字等。
+\MOOCLead{1}{管道}
+管道是进程间通信中最古老的一种方式，它分为无名管道和有名管道两种，前者用于父进程和子进程间的通信，后者用于运行在同一台机器上的任意两个进程间的通信。
+
+（1）\MOOCTerm{无名管道}由pipe()函数创建：
+{\par\begingroup\setlength{\fboxsep}{0pt}
+\begin{SaveVerbatim}{moocbodyexcerpt}
+#include <unistd.h>
+int pipe(int filedis[2]);
+\end{SaveVerbatim}
+\noindent\colorbox{MOOCTint}{\parbox{\linewidth}{\fontsize{8.6bp}{12.1bp}\selectfont\UseVerbatim[fontfamily=rm,numbers=left,firstnumber=1,numbersep=6pt,xleftmargin=2em]{moocbodyexcerpt}}}\par\endgroup}
+其中，参数filedis返回两个文件描述符：filedes[0]为读而打开，filedes[1]为写而打开。filedes[1]的输出是filedes[0]的输入。下面的例子示范了如何在父进程和子进程之间实现通信。
+{\par\begingroup\setlength{\fboxsep}{0pt}
+\begin{SaveVerbatim}{moocbodyexcerpt}
+#define INPUT 0
+#define OUTPUT 1
+void main() {
+    int file_descriptors[2];
+    pid_t pid;             /* 定义子进程号 */
+    char buf [256];
+    int returned_count;
+    pipe(file_descriptors);    /* 创建无名管道 */
+    if((pid = fork()) == -1) {    /* 创建子进程 */
+        printf("Error in fork/n");
+        exit(1);
+\end{SaveVerbatim}
+\noindent\colorbox{MOOCTint}{\parbox{\linewidth}{\fontsize{8.6bp}{12.1bp}\selectfont\UseVerbatim[fontfamily=rm,numbers=left,firstnumber=1,numbersep=6pt,xleftmargin=2em]{moocbodyexcerpt}}}\par\endgroup}

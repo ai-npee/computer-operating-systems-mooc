@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\fontsize{8}{10}\selectfont]
+\draw(0,0)rectangle(1.5,2.95);\node[above]at(.75,2.95){CPU};
+\draw(2.65,0)rectangle(4.15,2.95);\node[above]at(3.4,2.95){内存};
+\draw(4.6,0)rectangle(12.1,2.95);
+\node[above,text=MOOCBlue]at(6.1,2.95){主机与DMA控制器的接口};
+\node[above,text=MOOCBlue]at(10.35,2.95){DMA控制器与块设备的接口};
+\draw(3.53,1.64)rectangle(3.99,2.47);\draw[<->](3.26,1.64)--(3.26,2.47);\node[fill=white,inner sep=0pt,font=\fontsize{7.3bp}{8bp}\selectfont]at(3.12,2.05){count};
+\foreach \y/\reg in {2.42/DR,1.8/MAR,1.17/DC,.54/CR}{\draw(5.74,\y-.22)rectangle(6.62,\y+.22);\node at(6.18,\y){\reg};}
+\draw[->](5.74,2)--(3.99,2.47);\draw[->](5.74,1.37)--(3.49,1.91);
+\filldraw[fill=MOOCTint](7.8,.3)rectangle(8.82,2.72);\node[align=center]at(8.31,1.53){I/O\\控制\\逻辑};
+\draw(9.82,1.97)rectangle(10.95,2.65);\draw(9.82,.3)rectangle(10.95,1); \node at(10.38,1.47){\vdots};
+\draw(.75,0)--(.75,-.75)--(8.43,-.75)--(8.43,0);\draw(3.42,0)--(3.42,-.75);
+\draw[->](1.69,-.6)--(2.36,-.6)node[above left]{命令};\node[above]at(4.84,-.75){系统总线};\node[below]at(9.9,-.1){DMA控制器};
+\end{tikzpicture}

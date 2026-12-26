@@ -1,0 +1,35 @@
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,x=1cm,y=.55cm,>=latex]
+\draw(0,6.1)rectangle(3.9,7); \draw(1.95,6.1)--(1.95,7);
+\node at(.975,6.55){段表起始地址};\node at(2.925,6.55){段表长度};\node at(1.95,7.45){控制寄存器};
+\node[draw,circle,inner sep=2pt](s1)at(1.05,4.7){+};
+\node[draw,circle,inner sep=2pt](cmp)at(5,6.55){\(>\)};
+\draw[->](3.9,6.55)--(cmp);\draw[->](cmp.east)--++(.7,0)node[above]{越界};
+\draw(6.55,6.1)rectangle(9.5,7);\draw(7.85,6.1)--(7.85,7);
+\node at(7.2,7.45){段号\(S\)};\node at(8.675,7.45){位移量\(W\)};
+\node at(7.2,6.55){2};\node at(8.675,6.55){100};\node[anchor=west]at(9.5,6.55){有效地址};
+\draw[decorate,decoration={brace,mirror,amplitude=3pt}](6.55,6.1)--(7.85,6.1);\draw[decorate,decoration={brace,mirror,amplitude=3pt}](7.85,6.1)--(9.5,6.1);\draw[->](7.2,5.84)--(7.2,4.7)--(s1);
+\draw[->](5,4.7)--(cmp.south);
+\draw[->](1.05,6.1)--(s1.north);
+\draw(3.65,-.3)rectangle(5.9,3.2);\draw(4.775,-.3)--(4.775,3.2);
+\foreach \i/\len/\base in {0/1KB/6K,1/600B/4K,2/500B/8K,3/200B/{9\,200}}{
+\draw(3.65,{3.2-.875*\i})--(5.9,{3.2-.875*\i});
+\node[anchor=east]at(3.45,{2.7625-.875*\i}){\i};
+\node at(4.22,{2.7625-.875*\i}){\len};
+\node at(5.33,{2.7625-.875*\i}){\base};}
+\node at(3,3.65){段号};\node at(4.22,3.65){段长};\node at(5.33,3.65){起始地址};
+\draw[->](s1.south)--(1.05,.56)--(3.5,.56)--(3.5,1.0125)--(3.65,1.0125);
+\node[draw,circle,inner sep=2pt](s2)at(8.675,3.2){+};
+\draw[->](8.675,5.84)--(s2.north);
+\draw[->](5.9,1.01)--(7.0,1.01)|-(s2.west);
+\node[draw,minimum width=1.7cm](phys)at(8.675,.9){8\,192};
+\draw[->](s2)--(phys);
+\node[anchor=west]at(9.55,.9){物理地址};
+\draw(8,-4.1)rectangle(9.7,-.4);
+\foreach \y in {-1.2,-3.35}{\draw(8,\y)--(9.7,\y);}
+\draw[dashed](8,-2)--(9.7,-2)(8,-2.8)--(9.7,-2.8);
+\node[anchor=east]at(8,-1.45){8K};\node[anchor=east]at(8,-2.8){8\,292};\node[anchor=east]at(8,-3.35){8\,692};
+\node at(8.85,-4.45){内存};
+\draw[->](phys.south)--(8.675,.1)--(6.9,.1)--(6.9,-2)--(8,-2);
+\end{tikzpicture}
+\end{center}

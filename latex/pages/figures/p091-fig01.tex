@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=1mm,y=1mm,line width=.32pt,font=\songti\fontsize{7bp}{8bp}\selectfont]
+\draw[dashed](0,6)rectangle(60,28);\foreach \x/\r/\i in {6/18/1,22/29/2,35/58/3}{\draw(\x,24) rectangle(\r,38);\node[above]at({(\r+\x)/2},38){任务\i};}
+\foreach \x in {9.4,15,25.5,38.2,43.6,49,54.4}{\draw(\x-.7,37)--(\x+1,36)--(\x-.7,34.3)--(\x+.6,33.6)--(\x,33.2)--(\x,29.9);\draw(\x,28)circle(1.9);\draw(\x,26.1)--(\x,21.2);\draw(\x-1,20.4)--(\x+1,19.4)--(\x-.6,17.8)--(\x+.7,17);}\node at(32.8,8.2){内核};
+\foreach \x in {9.4,15,25.5,38.2,43.6,49}{\draw(\x+.7,17)--(18,12);}\draw(54.4,16.3)--(44.7,3.8);
+\foreach \x in {11,18,25,44.7}{\draw(\x-2.2,.4)rectangle(\x+2.2,3.8);}\foreach \x in {11,18,25}{\draw(18,12)--(\x,3.8);}
+\draw(56,35)--(63,35)node[right,text=MOOCBlue]{ULT};\draw(56.4,28.6)--(63,28.6)node[right,text=MOOCBlue]{LWP};\draw(8.4,19.1)--(-7.8,19.1)node[left]{KST};\draw(46.9,2.1)--(63,2.1)node[right]{CPU};
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\tikzset{blk/.style={draw,fill=MOOCTint,minimum width=1.5cm,minimum height=.47cm}}
+\node[blk] (f) at(0,2.4){文件};
+\foreach \i/\x in {1/-2.25,2/0,n/3.2}{\node[blk] (r\i) at(\x,1.2){记录\(\i\)};\node[blk] (d\i) at(\x,0){数据项\(\i\)};}
+\foreach \i in {1,2,n}{\draw(f.south)--++(0,-.30)-|(r\i.north);\draw(r2.south)--++(0,-.30)-|(d\i.north);}
+\fill (0,1.865)circle(1.4pt);\fill (0,.665)circle(1.4pt);
+\node at(1.7,1.2){\(\cdots\)};\node at(1.7,0){\(\cdots\)};
+\end{tikzpicture}

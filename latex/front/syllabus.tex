@@ -1,0 +1,107 @@
+\MOOCFrontPage{syllabus}{20}{操作系统考研大纲与本书目录对照表}
+\MOOCOutlineBackdrop{1}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm,shift={(current page.north west)}]
+\node[text=MOOCBlue,font=\heiti\bfseries\fontsize{18.5bp}{22bp}\selectfont]at(90,29){操作系统考研大纲与本书目录对照表};
+\draw[MOOCBlue,fill=white,line width=.65bp](33.6,44.3)rectangle(159.8,91.6);
+\filldraw[MOOCBlue,fill=white,line width=.9bp](20,44.3)rectangle(42,63);\fill[MOOCBlue!33](20.2,44.6)rectangle(41.8,50.2);
+\fill[white](24.6,47.3)circle(1.05mm)(37.1,47.3)circle(1.05mm);
+\node[font=\heiti\bfseries\fontsize{11bp}{12bp}\selectfont]at(31,55){考查目标};
+\node[text=MOOCBlue,anchor=north west,text width=113.2mm,inner sep=0,font=\MOOCBold\fontsize{9.8bp}{16bp}\selectfont] at(44,48){1.　掌握操作系统的基本概念、基本原理和基本功能，理解操作系统的整体运行过程。\par
+2.　掌握操作系统进程、内存、文件和输入/输出管理的策略、算法、机制以及相互关系。\par
+3.　能够运用所学的操作系统原理、方法与技术分析问题和解决问题，并能利用C语言描述相关算法。};
+\end{tikzpicture}
+\MOOCBoard{20}{93.3}{109.9}{
+\MOOCMRow{\textbf{一、操作系统概述}}{1/7}
+\MOOCMRow{1.　操作系统的概念、特征、功能和提供的服务}{1.1\newline 1.3/1.5}
+\MOOCMRow{2.　操作系统的发展与分类}{1.2}
+\MOOCMRow{3.　操作系统的运行环境}{1.4/1.7/7.3}
+\MOOCMRow{（1）内核态与用户态}{1.4.3}
+\MOOCMRow{（2）中断与异常}{1.4.4/7.3}
+\MOOCMRow{（3）系统调用}{1.7}
+\MOOCMRow{4.　操作系统体系结构}{1.6}
+\MOOCMRow{\textbf{二、进程管理}}{2/3/4}
+\MOOCMRow{1.　进程与线程}{2}
+\MOOCMRow{（1）进程的概念}{2.2.1}
+\MOOCMRow{（2）进程的状态与转换}{2.2.2}
+\MOOCMRow{（3）进程控制}{2.3}
+\MOOCMRow{（4）进程组织}{2.2.4}
+\MOOCMRow{（5）进程通信}{2.4}
+\MOOCMRow{　　共享存储器系统，消息传递系统，管道通信系统}{2.4.1}
+\MOOCMRow{（6）线程的概念与多线程模型}{2.5/2.6}
+}{
+\MOOCMRow{2.　处理机调度}{3}
+\MOOCMRow{（1）调度的基本概念}{3.1}
+\MOOCMRow{（2）调度时机、切换与过程}{3.1.3}
+\MOOCMRow{（3）调度的基本准则}{3.1.4}
+\MOOCMRow{（4）调度方式}{3.1.3}
+\MOOCMRow{（5）典型调度算法}{3.2}
+\MOOCMRow{　　先来先服务调度算法，短作业（短进程、短线程）优先调度算法，轮转调度算法，优先级调度算法，高响应比优先调度算法，多级反馈队列调度算法}{3.2}
+\MOOCMRow{3.　同步与互斥}{4}
+\MOOCMRow{（1）进程同步的基本概念}{4.1}
+\MOOCMRow{（2）实现临界区互斥的基本方法}{4.2/4.3}
+\MOOCMRow{　　软件实现方法}{4.2}
+\MOOCMRow{　　硬件实现方法}{4.3}
+\MOOCMRow{（3）信号量}{4.4}
+\MOOCMRow{（4）管程}{4.5}
+}
+\MOOCFrontPage{syllabusEnd}{21}{}\MOOCOutlineBackdrop{2}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm,shift={(current page.north west)}]\node[anchor=east,font=\small]at(160,26.5){续表};\end{tikzpicture}
+\MOOCBoard{24.8}{98}{29.5}{
+\MOOCMRow{（5）经典同步问题}{4.6}
+\MOOCMRow{　　生产者-消费者问题}{4.6.1}
+\MOOCMRow{　　读者-写者问题}{4.6.3}
+\MOOCMRow{　　哲学家进餐问题}{4.6.2}
+\MOOCMRow{4.　死锁}{3}
+\MOOCMRow{（1）死锁的概念}{3.5.2}
+\MOOCMRow{（2）死锁处理策略}{3.5.3}
+\MOOCMRow{（3）死锁预防}{3.6}
+\MOOCMRow{（4）死锁避免}{3.7}
+\MOOCMRow{　　系统安全状态}{3.7.1}
+\MOOCMRow{　　银行家算法}{3.7.2}
+\MOOCMRow{（5）死锁的检测与解除}{3.8}
+\MOOCMRow{\textbf{三、内存管理}}{5/6}
+\MOOCMRow{1.　内存管理基础}{5}
+\MOOCMRow{（1）内存管理的概念}{5.2}
+\MOOCMRow{　　程序的装入与链接，逻辑地址空间与物理地址空间，内存保护}{5.2}
+\MOOCMRow{（2）对换与覆盖}{5.3}
+\MOOCMRow{（3）连续分配存储管理方式}{5.4}
+\MOOCMRow{（4）离散分配存储管理方式}{5.5/5.6/5.7}
+\MOOCMRow{　　分页存储管理方式，分段存储管理方式，段页式存储管理方式}{5.5\newline 5.6/5.7}
+\MOOCMRow{2.　虚拟存储器管理}{6}
+\MOOCMRow{（1）虚拟存储器的基本概念}{6.1}
+\MOOCMRow{（2）请求分页存储管理方式}{6.2}
+\MOOCMRow{（3）页面置换算法}{6.3}
+\MOOCMRow{　　最佳页面置换算法，先进先出页面置换算法，最近最久未使用页面置换算法，Clock页面置换算法}{6.3}
+\MOOCMRow{（4）页面分配策略}{6.2.2}
+\MOOCMRow{（5）工作集}{6.4.2}
+}{
+\MOOCMRow{（6）“抖动”}{6.4.1}
+\MOOCMRow{\textbf{四、文件管理}}{7/8/9}
+\MOOCMRow{1.　文件系统基础}{8}
+\MOOCMRow{（1）文件的概念}{8.1.1}
+\MOOCMRow{（2）文件的逻辑结构}{8.2}
+\MOOCMRow{　　顺序文件，索引文件}{8.2.2/8.2.4}
+\MOOCMRow{　　索引顺序文件}{8.2.5}
+\MOOCMRow{（3）文件目录结构}{8.3}
+\MOOCMRow{　　文件控制块和索引节点，单级目录和两级目录，树形目录和图形目录}{8.3.1\newline 8.3.2\newline 8.3.3/8.3.4}
+\MOOCMRow{（4）文件共享}{8.4}
+\MOOCMRow{（5）文件保护}{8.5}
+\MOOCMRow{　　访问类型，访问控制}{8.5.2/8.5.4}
+\MOOCMRow{2.　文件系统实现}{8/9}
+\MOOCMRow{（1）文件系统的层次结构}{8.1.3}
+\MOOCMRow{（2）目录实现}{8.3.5}
+\MOOCMRow{（3）文件实现}{9.1}
+\MOOCMRow{3.　磁盘组织与管理}{7/9}
+\MOOCMRow{（1）磁盘的结构}{7.8.1}
+\MOOCMRow{（2）磁盘调度算法}{7.8.2/7.8.3}
+\MOOCMRow{（3）磁盘的管理}{9.2}
+\MOOCMRow{\textbf{五、输入/输出（I/O）管理}}{7}
+\MOOCMRow{1.　I/O管理概述}{7.1.2/7.2.5}
+\MOOCMRow{（1）I/O控制方式}{7.2.5}
+\MOOCMRow{（2）I/O系统的层次结构}{7.1.2}
+\MOOCMRow{2.　I/O核心子系统}{7.5/7.6/7.7}
+\MOOCMRow{（1）I/O调度的概念}{7.5.5}
+\MOOCMRow{（2）高速缓存与缓冲区}{7.7}
+\MOOCMRow{（3）设备分配与回收}{7.5.3}
+\MOOCMRow{（4）假脱机（SPOOLing）技术}{7.6.2}
+}

@@ -1,0 +1,11 @@
+\begin{tikzpicture}[font=\small,x=.80cm,y=.40cm,>=Stealth]
+\draw(4,0)rectangle(7.6,12.5);\foreach\y in{1,...,12}\draw(4,\y)--(7.6,\y);
+\node[MOOCBlue,above]at(5.8,12.5){FAT};
+\foreach\i in{0,...,11}\node[right]at(7.7,11.5-\i){\i};
+\foreach\i/\s in{4/6,5/EOF,6/11,9/10,10/5,11/EOF}\node at(5.9,11.5-\i){\s};
+\foreach\y/\s in{9.5/4,2.5/9}{\draw(0,\y)rectangle(1.7,\y+2.3);\draw(0,\y+.77)--(1.7,\y+.77)(0,\y+1.54)--(1.7,\y+1.54);\node[MOOCBlue,above]at(.85,\y+2.3){FCB};\node at(.85,\y+1.15){\s};\draw[->](1.7,\y+1.15)--(4,11.5-\s);}
+\draw[MOOCBlue,->](6.4,7.5)--(7.2,7.5)|-(6.4,5.5);
+\draw[MOOCBlue,->](6.4,5.5)--(7.25,5.5)|-(6.4,.5);
+\draw[->](6.4,2.5)--(6.9,2.5)|-(6.4,1.5);
+\draw[->](5.65,1.5)--(4.65,1.5)|-(5.45,6.5);
+\end{tikzpicture}

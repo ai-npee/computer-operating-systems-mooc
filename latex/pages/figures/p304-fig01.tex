@@ -1,0 +1,16 @@
+\begin{tikzpicture}[font=\small,x=.60cm,y=.55cm,>=Stealth]
+\draw(0,0)--(0,10.8) arc[start angle=180,end angle=360,x radius=4,y radius=1.3]--(8,0)arc[start angle=0,end angle=-180,x radius=4,y radius=1.75];
+\foreach \i in{0,...,31}{\pgfmathtruncatemacro{\r}{int(\i/4)}\pgfmathtruncatemacro{\c}{mod(\i,4)}\pgfmathsetmacro{\xx}{1.35+1.96*\c}\pgfmathsetmacro{\yy}{8.55-1.10*\r}
+\def\fillc{white}\def\lab{}\foreach \o/\s in{9/16,16/1,1/10,10/25,25/-1}{\ifnum\i=\o \xdef\fillc{MOOCTint}\xdef\lab{\s}\fi}
+\node[draw,fill=\fillc,minimum width=.52cm,minimum height=.30cm,inner sep=.55pt,font=\scriptsize,rotate={10*(\c-1.5)}](n\i)at(\xx,\yy){\lab};\node[font=\scriptsize,anchor=east,inner sep=.5pt]at(\xx-.56,\yy){\i};}
+\foreach \a/\b in{9/16,16/1,1/10,10/25}\draw[->](n\a)--(n\b);
+\foreach \x/\y/\t in{1.3/9.06/count,4.0/7.66/f,4.0/5.44/tr,6.9/4.5/mail,1.4/.18/list}\node at(\x,\y){\t};
+\begin{scope}[shift={(10.0,7.15)}]
+\node[above]at(2.85,1.55){目录};
+\fill[MOOCTint](0,.7)rectangle(5.7,1.5);\draw(0,0)rectangle(5.7,1.5);
+\draw(0,.7)--(5.7,.7)(1.9,0)--(1.9,1.5)(3.8,0)--(3.8,1.5);
+\foreach\x/\s/\n in{.95/file/jeep,2.85/start/9,4.75/end/25}{\node at(\x,1.1){\s};\node(t\n)at(\x,.35){\n};}
+\end{scope}
+\draw[->](t9.south)--++(0,-.4)-|(n9.north);
+\draw[->](t25.south)--++(0,-4.65)-|(n25.north);
+\end{tikzpicture}

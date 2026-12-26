@@ -1,0 +1,6 @@
+\begin{tikzpicture}[x=1cm,y=.72cm,>=stealth,font=\scriptsize]\draw[->](-.45,0)--(8,0)node[below]{$t$};
+\foreach \a/\b/\n/\c in {0/2.45/1/white,2.45/4.2/3/white,4.2/5.8/4/white,5.8/6.8/2/blue!14}{\draw[fill=\c](\a,0)rectangle(\b,.44);\node at ({(\a+\b)/2},.22){\n};}
+\foreach \x/\n/\c in {1.16/1/black,3.3/3/black,5.05/4/black,6.3/2/blue!55!gray}\draw[->,\c](\x,.44)--++(0,.51)node[above]{\n};
+\foreach \x/\n/\c in {0/1/black,1.44/2/blue!55!gray,1.88/3/black,3.9/4/black}\draw[<-,\c](\x,0)--++(0,-.5)node[below]{\n};
+\foreach \y/\s in {1.07/开始截止时间,.22/任务执行,-.76/任务到达}\node[anchor=east,text=blue!55!gray] at (-.5,\y){\s};
+\end{tikzpicture}

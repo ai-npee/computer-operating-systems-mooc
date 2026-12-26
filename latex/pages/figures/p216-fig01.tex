@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\fontsize{8}{10}\selectfont,box/.style={draw,fill=white,align=center,inner sep=1.5pt}]
+\fill[MOOCTint](3.5,0)rectangle(8.7,6.1);
+\draw[dashed](3.5,0)rectangle(8.7,6.1);\draw[dashed](1.33,0)--(1.33,6.2);
+\node[box,minimum height=5.4cm,minimum width=1.22cm](a)at(.22,2.96){通用C库\\（glibc）};
+\node[box,minimum height=5.4cm,minimum width=1.22cm](b)at(2.35,2.96){内核\\子系统};
+\node[box,minimum height=1.2cm,minimum width=1.06cm](c)at(4.42,4.93){slab\\分配器};
+\node[box,minimum height=1.2cm,minimum width=1.06cm](d)at(4.42,3.44){kswapd};
+\node[box,minimum height=2.1cm,minimum width=1.06cm](e)at(4.42,1.33){bdflush};
+\node[box,minimum height=4.02cm,minimum width=1.2cm](f)at(6.08,3.76){zoned\\buddy\\分配器};
+\node[box,minimum height=2.1cm,minimum width=1.18cm](g)at(7.7,4.74){MMU};
+\node[box,minimum height=2.1cm,minimum width=1.18cm](h)at(9.75,4.74){物理\\内存};
+\node[box,minimum height=1.13cm,minimum width=1cm](i)at(9.48,.87){磁盘\\驱动};
+\node[cylinder,shape border rotate=90,aspect=.3,draw,minimum width=.82cm,minimum height=.79cm](j)at(10.9,.87){磁盘};
+\foreach \x/\y/\z in {.83/5.15/1.74,1.74/1.52/.83,2.96/5.05/3.89,3.89/4.6/2.96,4.95/5.05/5.48,5.48/4.6/4.95,4.95/3.66/5.48,5.48/3.21/4.95,2.96/2.68/5.48,5.48/2.47/2.96,4.95/2.15/5.48,5.48/1.89/4.95,6.68/5.05/7.11,7.11/4.6/6.68,8.29/5.25/9.16,9.16/4.8/8.29,4.95/1.1/8.98,8.98/.60/4.95,9.98/.91/10.49,10.49/.69/9.98}{}
+\draw[<-](.83,5.15)--(1.74,5.15);\draw[->](.83,1.55)--(1.74,1.55);
+\draw[<-](2.96,5.15)--(3.89,5.15);\draw[->](2.96,4.7)--(3.89,4.7);
+\draw[<-](4.95,5.15)--(5.48,5.15);\draw[->](4.95,4.7)--(5.48,4.7);
+\draw[<-](4.95,3.66)--(5.48,3.66);\draw[->](4.95,3.21)--(5.48,3.21);
+\draw[<-](2.96,2.68)--(5.48,2.68);\draw[->](2.96,2.47)--(5.48,2.47);
+\draw[<-](4.95,2.15)--(5.48,2.15);\draw[->](4.95,1.89)--(5.48,1.89);
+\draw[<-](6.68,5.15)--(7.11,5.15);\draw[->](6.68,4.7)--(7.11,4.7);
+\draw[<-](8.29,5.35)--(9.16,5.35);\draw[->](8.29,4.9)--(9.16,4.9);
+\draw[<-](4.95,1.1)--(8.98,1.1);\draw[->](4.95,.6)--(8.98,.6);
+\draw[<-](9.98,.91)--(10.49,.91);\draw[->](9.98,.69)--(10.49,.69);
+\node[text=MOOCBlue,below]at(6.1,-.05){虚拟存储器子系统};
+\end{tikzpicture}

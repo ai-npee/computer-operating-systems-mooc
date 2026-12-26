@@ -1,0 +1,11 @@
+\begin{center}\begin{tikzpicture}[x=7mm,y=5mm,font=\small,>=Stealth]
+\fill[MOOCTint](-1.3,0)rectangle(0,3);
+\draw(-1.3,0)rectangle(7,3);\draw(0,0)--(0,3);
+\foreach\y/\t in{.5/P3,1.5/P2,2.5/P1}{\node at(-.65,\y){\t};}
+\draw(-1.3,1)--(7,1)(-1.3,2)--(7,2);
+\draw(5,1)--(5,3)(6.5,2)--(6.5,3);
+\draw(2,0)--(2,1)(4,0)--(4,1)(6,0)--(6,1);
+\foreach\x/\y/\t in{2.5/2.5/T1,5.75/2.5/T2,2.5/1.5/T2,6/1.5/T1,1/.5/T3,3/.5/T4,5/.5/T5}\node at(\x,\y){\t};
+\draw[->](7,0)--(8,0)node[right]{时间};
+\foreach\x in{0,...,7}\node[below]at(\x,0){\x};
+\end{tikzpicture}\end{center}

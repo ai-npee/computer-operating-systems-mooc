@@ -1,0 +1,21 @@
+\MOOCPage{275}
+\noindent 权集。在系统中配置了这种表后，当某用户（进程）要访问某资源时，通常是首先由系统到默认的访问控制表中去查找该用户（进程）是否具有对指定资源进行访问的权力，如果找不到，则再到相应对象的访问控制表中去找。
+\MOOCLead{2}{访问权限表}
+对访问矩阵按行（即域）进行划分，并为每一行建立一张访问权限表，该表是由一个域对每个对象可以执行的一组操作所构成的表。表中的每一项即该域对某对象的访问权限。当域为用户（进程）、对象为文件时，访问权限表便可用于描述一个用户（进程）对每个文件所能执行的一组操作。
+
+表8-1所示为对应于图8-21中域\(D_2\)的访问权限表。在该表中共有3个字段，其中类型字段用于说明对象的类型；权力字段是指域\(D_2\)对该对象所拥有的访问权限；对象字段是一个指向相应对象的指针，对于UNIX系统而言，它就是索引节点的编号。由该表可以看出，域\(D_2\)可以访问的对象有4个，即文件3、文件4、文件5和打印机1，对文件3的访问权限是只读，对文件4的访问权限是读、写和执行等。
+\MOOCTabCaption{8-1}{访问权限表}
+{\centering\renewcommand{\arraystretch}{1.18}\arrayrulecolor{MOOCRule}\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{.15\linewidth}|>{\centering\arraybackslash}p{.12\linewidth}|>{\centering\arraybackslash}X}
+\rowcolor{MOOCBlue}\color{white}\bfseries 类型&\color{white}\bfseries 权力&\color{white}\bfseries 对象\\
+\textcolor{MOOCBlue}{文件}&\textcolor{MOOCBlue}{R--}&\textcolor{MOOCBlue}{指向文件3的指针}\\\hline
+\textcolor{MOOCBlue}{文件}&\textcolor{MOOCBlue}{RWE}&\textcolor{MOOCBlue}{指向文件4的指针}\\\hline
+\textcolor{MOOCBlue}{文件}&\textcolor{MOOCBlue}{RW-}&\textcolor{MOOCBlue}{指向文件5的指针}\\\hline
+\textcolor{MOOCBlue}{打印机}&\textcolor{MOOCBlue}{-W-}&\textcolor{MOOCBlue}{指向打印机1的指针}\\\hline
+\end{tabularx}\par}
+应当指出，仅当访问权限表安全时，由它所保护的对象才可能是安全的。因此，访问权限表不能允许直接被用户（进程）访问。通常会将访问权限表存储到系统区内的一个专用区中，只供通过访问合法性检查的程序对该表进行访问，以实现对访问控制表的保护。
+
+目前，大多数系统都同时采用访问控制表和访问权限表，在系统中为每个对象配置一张访问控制表。当一个进程第一次试图去访问一个对象时，必须先检查访问控制表，检查进程是否具有对该对象的访问权。若无权访问，则会由系统来拒绝进程的访问，并构成一个例外（异常）事件；否则（有权访问），允许进程对该对象进行访问，并为该进程建立一个访问权限，以将之连接到该进程。以后，该进程便可直接利用这一访问权限去访问该对象，这样，便可快速地验证其访问的合法性。当进程不再需要对该对象进行访问时，便可撤销该访问权限。
+\MOOCSection{8.6}{Linux文件系统实例}
+Linux系统保留了UNIX标准文件系统模型。在UNIX系统中，文件不必存储在本地磁盘上，UNIX系统可以通过网络从远程服务器上获取文件。实际上，UNIX文件可以是能够处理数据流I/O的任何实体。例如，设备驱动程序可以被当作文件，进程间的通信信道或网络连接对用户而言也是文件。
+
+Linux系统内核通过在虚拟文件系统的软件层之后隐藏任何单个文件类型的实现细节，来实现对所有类型文件的处理。下面，首先概述虚拟文件系统，然后讨论标准的Linux ext2文件系统。

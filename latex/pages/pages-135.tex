@@ -1,0 +1,9 @@
+\MOOCPage{135}
+\par\noindent\colorbox{MOOCTint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\fontsize{9.4bp}{13bp}\selectfont\begin{tabular}{@{}r@{\quad}l}5&\qquad 获得服务；\\6&\quad \}\\7&\quad process 营业员 \{\\8&\qquad while (TRUE) \{\\9&\qquad\quad 叫号；\\10&\qquad\quad 为顾客服务；\\11&\qquad \}\\12&\quad \}\\13&\} coend\end{tabular}}}\par
+请添加必要的信号量和P、V操作或wait()、signal()操作，实现上述过程中的互斥与同步。要求写出完整的过程，说明信号量的含义并赋初值。
+\MOOCQuestion{18}{如图4-3所示，有1个计算进程和1个打印进程，它们共享一个单缓冲区，计算进程不断计算出一个整型结果，并将它放入单缓冲区中；打印进程则负责从单缓冲区中取出每个结果并进行打印。请用信号量机制来实现它们的同步关系。}
+\begin{center}\input{pages/figures/p156-fig01}\end{center}
+\MOOCFigCaption{4-3}{共享单缓冲区的计算进程和打印进程}
+\MOOCQuestion{19}{有3个进程P$_1$、P$_2$、P$_3$协作解决文件打印问题。P$_1$将文件记录从磁盘读入内存的缓冲区1，每执行一次读一个记录；P$_2$将缓冲区1中的内容复制到缓冲区2中，每执行一次复制一个记录；P$_3$将缓冲区2中的内容打印出来，每执行一次打印一个记录。缓冲区的大小与记录大小一样。请用信号量来保证文件的正确打印。}
+\MOOCQuestion{20}{桌上有一个能盛得下5个水果的空盘子。爸爸不停地向盘中放苹果和橘子，儿子不停地从盘中取出橘子享用，女儿不停地从盘中取出苹果享用。规定3人不能同时向（从）盘子中放（取）水果。试用信号量机制来实现爸爸、儿子和女儿这3个“循环进程”之间的同步。}
+\MOOCQuestion{21}{试用记录型信号量写出一个不会死锁的哲学家进餐问题的算法。}

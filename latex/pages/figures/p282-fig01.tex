@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=.8cm,y=.44cm,font=\small]
+\fill[MOOCTint](0,4)rectangle(5.2,5);\draw(0,0)rectangle(5.2,5);\draw(2.5,0)--(2.5,5);
+\foreach \y in{1,...,4}\draw(0,\y)--(5.2,\y);
+\node at(1.25,4.5){文件名};\node at(3.85,4.5){索引节点编号};
+\foreach \y/\s in{3.5/文件名1,2.5/文件名2,1.5/\(\cdots\)}\node at(1.25,\y){\s};
+\node at(3.85,1.5){\(\cdots\)};\foreach \x/\s in{0/0,2.22/13,2.78/14,5.2/15}\node[below]at(\x,-.1){\s};
+\end{tikzpicture}

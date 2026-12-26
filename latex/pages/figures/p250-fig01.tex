@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\fontsize{8}{10}\selectfont]
+\draw[dashed](2.43,0)--(2.43,4.83);\node[above]at(1.1,4.55){用户态};\node[above]at(4.05,4.55){内核态};
+\draw(0,2.53)rectangle(1.42,3.78);\node[above]at(.71,3.78){用户程序};\node[align=center]at(.71,3.15){系统调用\\命令};
+\draw[dashed](0,1.31)--(0,2.53);\draw[dashed](1.42,1.31)--(1.42,2.53);
+\draw(0,.06)rectangle(1.42,1.31);
+\draw[MOOCBlue](0,2.53)--(1.42,2.53);\draw[MOOCBlue](0,1.31)--(1.42,1.31);
+\filldraw[fill=MOOCTint](3.38,.94)rectangle(4.87,2.84);\node[text=MOOCBlue,above]at(4.12,2.84){系统调用};
+\draw[MOOCBlue,->](1.42,2.53)--(3.38,2.84);\node[above]at(1.99,2.72){调用};
+\draw[MOOCBlue,->](3.38,.94)--(1.42,1.31);\node[below]at(1.99,1.12){返回};
+\end{tikzpicture}

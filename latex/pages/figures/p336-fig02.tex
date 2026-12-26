@@ -1,0 +1,15 @@
+\begin{center}\resizebox{.91\linewidth}{!}{\begin{tikzpicture}[x=8mm,y=8mm,font=\small,>=Stealth]
+\foreach \i/\cap in{0/{（a）无高速缓存},1/{（b）有高速缓存},2/{（c）有高速缓存和私有存储器}}{
+\begin{scope}[xshift=\i*42mm]
+\draw(0,0)--(4.4,0)(0,.09)--(4.4,.09);
+\foreach \x in{.15,1.50}{\draw(\x,.51)rectangle++(.94,.84);\node at(\x+.47,1.05){CPU};\draw(\x+.47,.51)--(\x+.47,.09);
+\ifnum\i>0 \filldraw[fill=gray!30](\x+.16,.58)rectangle++(.62,.23);\fi
+\ifnum\i=2 \draw(\x,2.05)rectangle++(.94,.70);\draw(\x+.47,1.35)--(\x+.47,2.05);\fi}
+\draw(2.94,.51)rectangle++(.94,.84);\node at(3.41,.93){M};\draw(3.41,.51)--(3.41,.09);
+\draw[->](3.41,1.72)node[above]{共享存储器}--(3.41,1.40);
+\node[below]at(.5,-.20){总线};
+\ifnum\i>0 \node at(2.78,-.70){高速缓存};\draw[->](2.42,-.46)--(.87,.64);\draw[->](2.91,-.46)--(2.08,.64);\fi
+\ifnum\i=2 \node at(1.48,3.26){私有存储器};\draw[->](1.07,3.06)--(.62,2.79);\draw[->](1.89,3.06)--(1.97,2.79);\fi
+\node[align=center]at(2.20,-1.36){\cap};
+\end{scope}}
+\end{tikzpicture}}\end{center}

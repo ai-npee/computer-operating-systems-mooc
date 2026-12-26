@@ -1,0 +1,14 @@
+\begin{center}\resizebox{.76\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=-1mm,font=\songti\fontsize{7bp}{8bp}\selectfont,b/.style={draw=black!85,line width=.35bp,align=center,minimum height=6mm,inner sep=.7mm},e/.style={black!80,line width=.35bp}]
+\node[b,fill=MOOCBlue,text=white,minimum width=22mm,minimum height=8mm](r)at(10,49){虚拟化和云计算};
+\node[b,minimum width=20mm](v)at(39,19){虚拟化};
+\node[b,minimum width=20mm](c)at(39,54){云计算};
+\node[b,minimum width=20mm](s)at(39,79){虚拟机软件实例};
+\foreach\n in{v,c,s}\draw[e](r.east)--++(2,0)|-(\n.west);
+\node[b,minimum width=24mm](v1)at(68,5){虚拟化的基本概念};
+\node[b,minimum width=24mm](v2)at(68,34){虚拟化技术};
+\foreach\n in{v1,v2}\draw[e](v.east)--++(2,0)|-(\n.west);
+\foreach\y/\n/\t in{1/v11/虚拟化的引入,9/v12/虚拟化的发展}{\node[b,minimum width=24mm](\n)at(99,\y){\t};\draw[e](v1.east)--++(2,0)|-(\n.west);}
+\foreach\y/\n/\t in{17/v21/虚拟机监视器,25/v22/CPU虚拟化,33/v23/内存虚拟化,41/v24/{I/O虚拟化},49/v25/多核虚拟化}{\node[b,minimum width=24mm](\n)at(99,\y){\t};\draw[e](v2.east)--++(2,0)|-(\n.west);}
+\foreach\y/\n/\t in{43/c1/云计算的引入,51/c2/云计算的定义,59/c3/虚拟机迁移,67/c4/授权和检查}{\node[b,minimum width=24mm](\n)at(68,\y){\t};\draw[e](c.east)--++(2,0)|-(\n.west);}
+\foreach\y/\n/\t in{75/s1/VMware Workstation,83/s2/KVM}{\node[b,minimum width=24mm](\n)at(68,\y){\t};\draw[e](s.east)--++(2,0)|-(\n.west);}
+\end{tikzpicture}}\end{center}

@@ -1,0 +1,7 @@
+\begin{center}\resizebox{.88\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=-1mm,font=\songti\fontsize{8bp}{10bp}\selectfont,box/.style={draw=black!85,line width=.35bp,minimum height=6.2mm,inner sep=1mm},edge/.style={black!80,line width=.35bp}]
+\node[box,fill=MOOCBlue,text=white,minimum width=20mm,minimum height=8mm] (root) at (11,38){虚拟存储器};
+\foreach \n/\y/\t in {a/12/虚拟存储器概述,b/38/请求分页存储管理方式,c/51/页面置换算法,d/61/“抖动”与工作集,e/72/请求分段存储管理方式}{
+\node[box,minimum width=32mm](\n) at(46,\y){\t};\draw[edge](root.east)--++(3.6,0)|-(\n.west);}
+\foreach \y/\t in {4/局部性原理,12/定义与特征,20/实现方法}{\node[box,minimum width=20mm](u\y)at(83,\y){\t};\draw[edge](a.east)--++(3,0)|-(u\y.west);}
+\foreach \y/\t in {29/最佳页面置换算法,37/先进先出页面置换算法,45/最近最久未使用页面置换算法,53/最少使用页面置换算法,61/Clock页面置换算法,69/页面缓冲算法}{\node[box,minimum width=42mm](v\y)at(94,\y){\t};\draw[edge](c.east)--++(3,0)|-(v\y.west);}
+\end{tikzpicture}}\end{center}

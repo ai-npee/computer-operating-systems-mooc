@@ -1,0 +1,25 @@
+\MOOCPage{214}
+\par{\small\setlength{\tabcolsep}{0pt}\arrayrulecolor{MOOCRule}\renewcommand{\arraystretch}{1.22}\color{MOOCBlue}
+\noindent\begin{tabular}{*{5}{>{\centering\arraybackslash}p{.165\linewidth}|}>{\centering\arraybackslash}p{.165\linewidth}}
+\rowcolor{MOOCBlue}\color{white}\bfseries 指令编号&\color{white}\bfseries 操作符&\color{white}\bfseries P&\color{white}\bfseries R&\color{white}\bfseries 计数&\color{white}\bfseries 内存地址\\
+1&WRITE&0&0&80&813\\\hline
+2&WRITE&0&0&140&1\,034\\\hline
+3&WRITE&0&1&60&5\,830\\\hline
+4&WRITE&0&1&300&2\,000\\\hline
+5&WRITE&0&0&50&1\,650\\\hline
+6&WRITE&1&1&250&2\,720\\\arrayrulecolor{MOOCBlue}\hline
+\end{tabular}\par}
+\MOOCSection{7.3}{中断和中断处理程序}
+对于OS中的I/O系统，本章采取从低层向高层这一介绍方法，从本节开始首先介绍中断处理程序。中断在OS中有着特殊且重要的地位，它是多道程序得以实现的基础，没有中断就不可能实现多道程序，因为进程之间的切换是通过中断来完成的。另外，中断也是设备管理的基础，为了提高CPU的利用率并实现CPU与I/O设备并行执行，也必须有中断的支持。中断处理程序是I/O系统中最低的一层，它是整个I/O系统的基础。
+\par\noindent\hfill{\small 中断及其处理}\par
+\MOOCSubsection{7.3.1}{中断简介}
+\MOOCLead{1}{中断和陷入}
+\MOOCTerm{（1）中断（interrupt）。}中断是指CPU对I/O设备发来的中断信号的一种响应。CPU暂停正在执行的程序，保存CPU现场环境后，自动转去执行该I/O设备的中断处理程序。执行完后再回到断点，继续执行原来的程序。I/O设备可以是字符设备，也可以是块设备以及通信设备等。由于中断是由外部设备引起的，故其又被称为外中断或硬中断。
+
+\MOOCTerm{（2）陷入或陷阱（trap）。}另外还有一种由CPU内部事件所引起的中断，例如进程在运算过程中发生了上溢或下溢，再如程序出错（如指令非法、地址越界、电源故障等）以及执行到程序中预设的软中断指令。通常把这类中断称为内中断，或软中断，或陷入。与中断一样，若系统发现了陷入事件，CPU也将暂停正在执行的程序，转去执行该陷入事件的处理程序。中断和陷入的主要区别是信号的来源不同，即来自CPU外部还是CPU内部。
+\MOOCLead{2}{中断向量表和中断优先级}
+\MOOCTerm{（1）中断向量表。}为了实现处理上的方便，通常会为每种设备配以相应的中断处理程序，并把该程序的入口地址放在中断向量表的一个表项中，为每个设备的中断请求规定一个中断号，它直接对应中断向量表的一个表项。当I/O设备发来中断请求信号时，由中断控制器确定该请求的中断号，并根据该中断号查找中断向量表，从中取得该设备相应的中断处理程序的入口地址，这样便可转入中断处理程序并执行。
+
+\MOOCTerm{（2）中断优先级。}实际情况是经常会有多个中断信号源，每个中断信号源对服务要求的紧急程度并不相同，例如，键盘的中断请求的紧急程度不如打印机，而打印机的中断请求的紧急程度又不如磁盘等。为此，系统就需要为它们分别规定不同的优先级。
+\MOOCLead{3}{处理多中断信号源的方式}
+针对多中断信号源情况，当处理机正在处理一个中断时，又来了一个新的中断请求，这时

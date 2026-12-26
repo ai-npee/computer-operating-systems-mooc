@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=.86cm,y=.7cm,>=stealth,font=\scriptsize]
+\draw[->](-.9,0)--(-.9,-3.35);\node[right]at(-.9,-.1){高};\node[right]at(-.9,-3.25){低};\draw(0,0)rectangle(2.8,-3.35);
+\foreach\y/\s in {-.43/{优先级4（最高）},-1.27/优先级3,-2.1/优先级2,-2.94/{优先级1（最低）}}\node[anchor=west]at(.07,\y){\s};
+\foreach\x/\y/\i in {4/-.43/1,5.7/-.43/2,7.4/-.43/3,4/-1.27/4,5.7/-1.27/5,4/-2.1/6,5.7/-2.1/7,7.4/-2.1/8}\node[draw,minimum width=.7cm,minimum height=.48cm](p\i) at(\x,\y){P$_{\i}$};
+\foreach\y/\i in {-.43/1,-1.27/4,-2.1/6}\draw[->](2.8,\y)--(p\i.west);
+\foreach\i/\j in {1/2,2/3,4/5,6/7,7/8}\draw[->](p\i.east)--(p\j.west);
+\end{tikzpicture}

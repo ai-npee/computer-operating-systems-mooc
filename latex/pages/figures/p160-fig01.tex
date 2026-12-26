@@ -1,0 +1,24 @@
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm,>=latex]
+\node[align=left] at (-.32,.9){编译程序产生\\的目标模块};
+\node[draw,rounded corners=5pt,minimum width=.9cm,minimum height=.35cm] at (1.8,2.2){库};
+\draw(1.35,1.65) rectangle(2.25,1.25) (1.35,.85) rectangle(2.25,.45);
+\node at(1.8,.15){\(\vdots\)};
+\draw(2.25,2.2)--(2.65,2.2)--(2.65,0) (2.25,1.45)--(2.65,1.45) (2.25,.65)--(2.65,.65);
+\draw(1.3,1.65)..controls(1.05,1.65)and(1.2,1)..(.96,.98)..controls(1.2,.95)and(1.05,0)..(1.3,0);
+\node[draw,align=center] (l) at(3.6,1.03){链接\\程序};
+\draw[->](2.65,1.03)--(l.west);
+\node[draw] (m) at(5.2,1.03){装入模块};
+\node[draw,align=center] (r) at(6.8,1.03){装入\\程序};
+\draw[->](l)--(m);\draw[->](m)--(r);
+\draw[fill=MOOCTint](8.5,.48)rectangle(9.1,1.57);
+\draw(8.5,-.3)..controls(8.8,-.6)and(8.9,-.25)..(9.1,-.15)--(9.1,2.37)..controls(8.8,2.65)and(8.8,2.25)..(8.5,2.2)--cycle;
+\node at(8.8,2.7){内存};
+\draw[->](r.east)--(8.18,1.03);
+\draw(8.5,1.57)..controls(8.1,1.57)and(8.5,1.03)..(8.18,1.03)..controls(8.5,1.03)and(8.1,.48)..(8.5,.48);
+\foreach \a/\b/\t in {-.8/2.85/第一步,2.85/6/第二步,6/8.5/第三步}{
+\pgfmathsetmacro{\c}{(\a+\b)/2}
+\draw(\a,-.38)..controls(\a,-.65)and(\c,-.4)..(\c,-.78)..controls(\c,-.4)and(\b,-.65)..(\b,-.38);
+\node[text=MOOCBlue]at(\c,-1){\t};}
+\end{tikzpicture}
+\end{center}

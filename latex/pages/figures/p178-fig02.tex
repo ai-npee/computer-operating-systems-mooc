@@ -1,0 +1,35 @@
+\begin{center}
+\begin{tikzpicture}[font=\fontsize{7bp}{7.7bp}\selectfont,x=.9cm,y=.48cm,>=latex]
+\draw(0,5.5)rectangle(3.5,6.4);\draw(1.75,5.5)--(1.75,6.4);
+\node at(.875,5.95){页表起始地址};\node at(2.625,5.95){页表长度};\node at(1.75,6.8){页表寄存器};
+\draw(9,5.5)rectangle(12,6.4);\draw(10.5,5.5)--(10.5,6.4);
+\node at(9.75,5.95){页号（3）};\node at(11.25,5.95){页内地址};\node at(10.5,6.8){逻辑地址};
+\node[draw,fill=MOOCTint,circle,inner sep=2pt](cmp)at(4.9,5.95){\(>\)};
+\node[draw,fill=MOOCTint,circle,inner sep=2pt](sum)at(.875,4.1){+};
+\draw[->](3.5,5.95)--(cmp);
+\draw[->](cmp.east)--++(.9,0)node[right]{越界中断};
+\draw[->](9.75,5.5)--(9.75,4.1)--node[pos=.75,above]{TLB未命中}(sum);
+\draw[->](4.9,4.1)--(cmp.south);
+\draw[->](.875,5.5)--(sum.north);
+\draw(3.5,-.95)rectangle(5.9,3);
+\foreach \i in {1,...,5}{\draw(3.5,{3-.658*\i})--(5.9,{3-.658*\i});}
+\foreach \i in {0,...,3}{\node[anchor=east]at(3.12,2.67-.658*\i){\i};}
+\node at(4.7,.7){\(b\)};
+\node at(2.9,3.48){页号};\node at(4.7,3.48){块号};
+\node at(4.7,-1.42){页表};
+\draw[->](sum.south)--(.875,.28)--(3.18,.28)--(3.18,.7)--(3.5,.7);
+\node[draw,align=center,inner sep=2pt](in)at(7.1,1.2){输\\入\\寄\\存\\器};
+\draw(8.1,-.7)rectangle(10,3.1);\draw(9.05,-.7)--(9.05,3.1);
+\foreach \i in {1,...,4}{\draw(8.1,{3.1-.76*\i})--(10,{3.1-.76*\i});}
+\foreach \i in {0,...,4}{\draw[->](in.east)--(8.1,{2.72-.76*\i});}
+\node at(9.525,1.96){\(b\)};
+\node at(8.575,3.54){页号};\node at(9.525,3.54){块号};
+\node at(9.05,-1.02){快表};
+\draw(7.1,4.1)--(in.north);
+\draw(10,-2.65)rectangle(12,-1.72);\draw(11,-2.65)--(11,-1.72);
+\node at(10.5,-2.2){\(b\)};\node at(11.5,-2.2){\(d\)};\node at(11,-3.1){物理地址};
+\draw[->](11.25,5.5)--(11.25,4.85)--(12.3,4.85)--(12.3,-1.4)--(11.5,-1.4)--(11.5,-1.72);
+\draw[->](10,1.96)--(10.5,1.96)node[anchor=south west,inner sep=1pt]{TLB命中}--(10.5,-1.72);
+\draw[->](5.9,.7)--(6.3,.7)--(6.3,-1.35)--(10.5,-1.35)--(10.5,-1.72);
+\end{tikzpicture}
+\end{center}

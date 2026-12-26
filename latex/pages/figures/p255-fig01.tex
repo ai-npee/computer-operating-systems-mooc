@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1cm,y=.69cm,>=Stealth,font=\fontsize{8}{10}\selectfont]
+\draw(0,3.64)rectangle(2.27,5.45);\node[above]at(1.135,5.45){用户进程};
+\node at(1.135,4.91){处理（$C$）}; \draw(.32,3.94)rectangle(1.81,4.57);\node at(1.065,4.26){工作区};
+\filldraw[fill=MOOCTint](4.65,3.94)rectangle(6.13,4.57);\node at(5.39,4.25){缓冲区};
+\draw[<-](6.13,4.25)--(8.68,4.25)node[right]{I/O设备};\node[above]at(7.42,4.25){输入（$T$）};
+\draw[<-](1.81,4.25)--(4.65,4.25);\node[above]at(3.23,4.25){传送（$M$）};
+\node at(5.39,3.24){（a）分配缓冲区};
+\draw[->](.1,.12)--(9.8,.12)node[below]{$t$};
+\foreach \i in {1,...,4}{
+\pgfmathsetmacro{\x}{.44+2.27*(\i-1)}
+\draw(\x,2.31)--(\x+1.37,2.31);\node[above]at(\x+.68,2.31){$T_{\i}$};
+\ifnum\i<4
+\draw[dashed](\x+1.37,2.31)--(\x+1.37,1.39);\draw(\x+1.37,1.39)--(\x+2.23,1.39);\node[above]at(\x+1.8,1.39){$M_{\i}$};
+\draw[dashed](\x+2.23,1.39)--(\x+2.23,.37);\draw(\x+2.23,.37)--(\x+3.06,.37);\node[above]at(\x+2.64,.37){$C_{\i}$};
+\fi
+}
+\node at(5.02,-.53){（b）操作并行示意};
+\end{tikzpicture}

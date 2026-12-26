@@ -1,0 +1,9 @@
+\begin{center}\begin{tikzpicture}[x=6mm,y=5mm,font=\small,>=Stealth]
+\draw[rounded corners=2mm](0,0)rectangle(6,3.4);
+\node[above]at(3,3.4){虚拟机};\node at(3,2.45){客户机OS};
+\node[draw,minimum width=22mm,minimum height=5.5mm](d)at(3,1.0){设备驱动};
+\draw[rounded corners=2mm,fill=MOOCTint](0,-6)rectangle(6,-.1); \node at(4.7,-.72){VMM};
+\foreach\y/\t in{-1.72/设备仿真,-3.38/{I/O栈},-5.03/设备驱动}{\node[draw,fill=white,minimum width=28.6mm,minimum height=5.5mm]at(3,\y){\t};}
+\draw[<->](3,-.5)--(3,.05);
+\draw(-.07,-7.85)rectangle(6.07,-6.1); \node at(3,-6.95){I/O设备};\draw[<->](3,-6.5)--(3,-5.62);
+\end{tikzpicture}\end{center}

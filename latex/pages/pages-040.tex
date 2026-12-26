@@ -1,0 +1,15 @@
+\MOOCPage{40}
+\MOOCSection{2.1}{前趋图和程序执行}
+在单道批处理系统和早期未配置OS的计算机系统中，程序的执行方式是顺序执行，即在内存中仅装入一道程序，由它独占系统的所有资源；只有在一个程序执行完成后，才允许装入另一个程序并执行（即顺序执行）。可见，这种方式存在浪费资源、系统运行效率低等缺点。而在多道程序系统中，由于内存中可以同时装入多个程序，它们可以共享系统资源、并发执行，这显然可以克服上述缺点。程序的这两种执行方式之间存在着显著的不同，尤其是程序并发执行时的特征，使得在OS中引入进程的概念非常必要。
+
+在此基础上，本节将先后介绍程序的顺序执行和并发执行方式。为了更好地描述程序的这两种执行方式，本节将首先介绍用于描述程序执行先后顺序的前趋图。
+\MOOCSubsection{2.1.1}{前趋图}
+所谓前趋图（precedence graph），是指一个有向无环图（directed acyclic graph，DAG），它用于描述进程之间执行的先后顺序。图中的每个节点均可用于表示一个进程或一段程序，甚至是一条语句，节点间的有向边则表示两个节点之间所存在的偏序（partial order）或前趋关系（precedence relation）。
+
+程序之间的前趋关系可用“$\to$”来表示。如果$\mathrm P_i$和$\mathrm P_j$间存在着前趋关系，则可将它们写成$(\mathrm P_i,\mathrm P_j)\in\,\to$，也可写成$\mathrm P_i\to\mathrm P_j$，表示在$\mathrm P_j$开始执行之前$\mathrm P_i$必须执行完成。此时称$\mathrm P_i$是$\mathrm P_j$的直接前趋，而称$\mathrm P_j$是$\mathrm P_i$的直接后继。在前趋图中，把没有前趋的节点称为初始节点（initial node），把没有后继的节点称为终止节点（final node）。此外，每个节点还具有一个权重（weight），用于表示该节点所含有的程序量或程序的执行时间。在图2-2（a）所示的无循环的前趋图中，存在着如下前趋关系：
+\MOOCShaded{$\mathrm P_1\to\mathrm P_2$，$\mathrm P_1\to\mathrm P_3$，$\mathrm P_1\to\mathrm P_4$，$\mathrm P_2\to\mathrm P_5$，$\mathrm P_3\to\mathrm P_5$，$\mathrm P_4\to\mathrm P_6$，$\mathrm P_4\to\mathrm P_7$，$\mathrm P_5\to\mathrm P_8$，$\mathrm P_6\to\mathrm P_8$，$\mathrm P_7\to\mathrm P_9$，$\mathrm P_8\to\mathrm P_9$。}
+上述关系还可表示为：
+\MOOCShaded{$\mathrm P=\{\mathrm P_1,\,\mathrm P_2,\,\mathrm P_3,\,\mathrm P_4,\,\mathrm P_5,\,\mathrm P_6,\,\mathrm P_7,\,\mathrm P_8,\,\mathrm P_9\}$\\
+$\to=\{(\mathrm P_1,\mathrm P_2)$，$(\mathrm P_1,\mathrm P_3)$，$(\mathrm P_1,\mathrm P_4)$，$(\mathrm P_2,\mathrm P_5)$，$(\mathrm P_3,\mathrm P_5)$，$(\mathrm P_4,\mathrm P_6)$，$(\mathrm P_4,\mathrm P_7)$，$(\mathrm P_5,\mathrm P_8)$，$(\mathrm P_6,\mathrm P_8)$，$(\mathrm P_7,\mathrm P_9)$，$(\mathrm P_8,\mathrm P_9)\}$。}
+\input{pages/figures/p061-fig01}
+应当注意，前趋图中是不允许有循环的，否则必然会产生无法实现的前趋关系。例如，在图2-2（b）所示的有循环的前趋图中，就存在着循环。它一方面要求在$\mathrm S_3$开始执行之前$\mathrm S_2$必须完成，另一方面又要求在$\mathrm S_2$开始执行之前$\mathrm S_3$必须完成，显然，这种关系（即$\mathrm S_2\to\mathrm S_3,\;\mathrm S_3\to\mathrm S_2$）是不可能实现的。

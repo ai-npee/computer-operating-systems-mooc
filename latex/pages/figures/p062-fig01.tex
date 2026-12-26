@@ -1,0 +1,5 @@
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,font=\songti\fontsize{6.7bp}{7.3bp}\selectfont,c/.style={draw,circle,minimum size=5mm,inner sep=0pt}]
+\foreach \x/\s [count=\i] in {0/I_1,14/C_1,28/P_1,42/I_2,56/C_2,70/P_2,85/S_1,99/S_2,113/S_3}{\node[c](n\i)at(\x,0){$\mathrm{\s}$};}
+\foreach \a/\b in {1/2,2/3,3/4,4/5,5/6,7/8,8/9}{\draw[->](n\a)--(n\b);}
+\node at(35,-8){（a）程序的顺序执行};\node at(99,-8){（b）3条语句的顺序执行};
+\end{tikzpicture}\MOOCFigCaption{2-3}{程序顺序执行的前趋图}\end{center}

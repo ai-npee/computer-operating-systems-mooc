@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1cm,y=.83cm,font=\fontsize{8}{10}\selectfont,box/.style={draw,minimum height=.55cm,inner sep=3pt,align=center}]
+\node[box,fill=MOOCTint,minimum width=1.25cm](m)at(0,3.4){存储器};
+\node[box,fill=MOOCTint,minimum width=1.25cm](c1)at(1.75,4.95){通道1};
+\node[box,minimum width=1.25cm](c2)at(1.75,1.85){通道2};
+\draw(m.east)--(.9,3.4)|-(c1.west);\draw(m.east)--(.9,3.4)|-(c2.west);
+\foreach \n/\y/\fill in {1/5.42/white,2/4.48/MOOCTint,3/2.38/white,4/1.42/white}{\node[box,fill=\fill,minimum width=1.72cm](a\n)at(3.76,\y){设备控制器\n};}
+\draw(c1.east)--++(.22,0)|-(a1.west);\draw(c1.east)--++(.22,0)|-(a2.west);
+\draw(c2.east)--++(.22,0)|-(a3.west);\draw(c2.east)--++(.22,0)|-(a4.west);
+\foreach \n/\y/\fill in {1/6.3/white,2/5.5/white,3/4.7/white,4/3.9/MOOCTint,5/3.1/white,6/2.3/white,7/1.5/white}{\node[box,fill=\fill,minimum width=1.15cm](d\n)at(6.32,\y){设备\n};}
+\foreach \a/\d in {1/1,1/2,2/3,2/4,3/5,3/6,4/7}{\draw(a\a.east)--++(.46,0)|-(d\d.west);}
+\end{tikzpicture}

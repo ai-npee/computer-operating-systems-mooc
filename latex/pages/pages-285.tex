@@ -1,0 +1,21 @@
+\MOOCPage{285}\fontsize{9.95bp}{14.1bp}\selectfont
+\MOOCTerm{（2）以簇为单位的FAT文件系统。}
+
+稍加分析便可得知，如果把每个盘块（扇区）的容量均增大\(n\)倍，则磁盘的最大容量便可增加\(n\)倍。但要增加盘块的容量是不方便和不灵活的。为此，引入了簇的概念。簇是一组相邻的扇区，其在FAT中被视作一个虚拟扇区。在进行盘块分配时，以簇为基本分配单位。簇的大小一般是\(2^n\)（\(n\)为整数）个盘块。在实际运用中，簇的容量可以是一个盘块（512B）、两个盘块（1KB）、四个盘块（2KB）、八个盘块（4KB）等，FAT16支持多达64个盘块。一个簇应包含扇区的数量与磁盘容量的大小直接相关。例如，在FAT12中，当一个簇仅有一个扇区时，磁盘的最大容量为8MB；当一个簇包含八个扇区时，磁盘的最大容量便可达到64MB。而在FAT16中，由于FAT表项的位数为16，因此最大表项数为65 536（\(2^{16}\)），此时便能将一个磁盘分区分为65 536（\(2^{16}\)）个簇；如果每个簇中最多有64个盘块，那么可以得出FAT16可以管理的最大分区空间为2 048MB（\(512\mathrm B\times65536\times64\)）。
+
+以簇为基本分配单位的好处是，可使系统能够适应磁盘容量不断增大的情况，还可以减少FAT中的项数（在相同的磁盘容量下，FAT的项数与簇的大小成反比），使FAT占用更少的存储空间，并且可以减少访问FAT的开销。但也会造成更大的簇内碎片（它与存储器管理中的页内零头相似），即簇的容量越大，簇内碎片也越大。例如，在FAT16中，当要求磁盘分区的大小为8GB时，每个簇的大小可达128KB，这意味着内部碎片最大可达（\(128\mathrm K-1\)）B。一般而言，对于容量为1GB～4GB的硬盘来说，其会导致浪费10\%～20\%的存储空间。为了解决这一问题，微软公司推出了FAT32。
+
+FAT32是FAT系列文件系统的最后一个产品。FAT32的每个簇在FAT中的表项均占据4B，其允许管理比FAT16更多的簇，允许采用较小的簇。FAT32在分区大小为2GB～8GB时，簇的大小为4KB；分区大小为8GB～16GB时，簇的大小为8KB；分区大小为16GB～32GB时，簇的大小则达到了16KB。当每个簇为4KB时，FAT32分区格式理论上可以管理的单个最大磁盘空间可达\(4\mathrm{KB}\times2^{32}=16\mathrm{TB}\)。但是，由于引导扇区只使用4B来记录磁盘的扇区总数，即最多只支持4G个扇区（\(2^{32}\)），每个扇区512B，因此支持的磁盘容量最大值为\((2^{32})\times512\mathrm B=2\mathrm{TB}\)。另外，由于FAT32表项的32位中的高4位不用，因此表项数最多为\(2^{28}\)个，在簇的大小为4KB时，支持的最大分区大小为\(2^{28}\times4\mathrm{KB}=1\mathrm{TB}\)。三种FAT文件系统中簇的大小与最大分区的对应关系如表9-1所示。
+\MOOCTabCaption{9-1}{三种FAT文件系统中簇的大小与最大分区的对应关系}
+{\centering\small\renewcommand{\arraystretch}{.92}\arrayrulecolor{MOOCRule}\color{MOOCBlue}\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X}
+\rowcolor{MOOCBlue}\color{white}\bfseries 簇的大小&\multicolumn{3}{c}{\color{white}\bfseries 最大分区}\\
+\rowcolor{MOOCBlue}&\color{white}\bfseries FAT12&\color{white}\bfseries FAT16&\color{white}\bfseries FAT32\\
+0.5KB&2MB&—&—\\\hline
+1KB&4MB&—&—\\\hline
+2KB&8MB&128MB&—\\\hline
+4KB&16MB&256MB&1TB\\\hline
+8KB&—&512MB&2TB\\\hline
+16KB&—&1 024MB&2TB\\\hline
+32KB&—&2 048MB&2TB\\\hline
+\end{tabularx}\par}
+FAT32支持更小的簇，这使其具有更高的存储器利用率。例如，两个磁盘的容量都为2GB，一个磁盘采用了FAT16，簇的大小为32KB；另一个磁盘采用了FAT32，簇的大小为4KB，则在通常情况下，FAT32的存储器利用率相比FAT16可以提高15\%。FAT32主要应用于Windows 98以及后续的Windows系统，同时支持长文件名，能够有效地节省硬盘空间。

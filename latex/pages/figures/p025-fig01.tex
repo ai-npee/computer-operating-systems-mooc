@@ -1,0 +1,8 @@
+\par\smallskip{\centering\begin{tikzpicture}[x=1mm,y=-1mm,font=\songti\fontsize{7.3bp}{9bp}\selectfont,every path/.style={line width=.38bp}]
+\draw[dashed,fill=MOOCTint](17,29)ellipse(18.7mm and 17mm);
+\foreach \x in {-20,17}{\draw[fill=white](\x-11.2,25)rectangle(\x+11.2,39.8);\draw(\x-11.2,29.5)--(\x+11.2,29.5);\node at(\x,27.2){物理接口};\node at(\x,34.7){硬件};}
+\draw(-20,13.2)circle(4.8mm);\node at(-20,13.2){用户};\draw[-Latex](-20,18)--(-20,24.7);\node[anchor=west,inner sep=.4mm] at(-18.6,21.6){机器指令};
+\draw(17,5.1)circle(4.8mm);\node at(17,5.1){用户};\draw[-Latex](17,9.9)--(17,16.6);
+\draw[fill=white](6,16.6)rectangle(28,20.9);\node[text=MOOCBlue]at(17,18.7){I/O软件};\draw[fill=white](16,21)--(18,21)--(18,23.3)--(19.5,23.3)--(17,25)--(14.5,23.3)--(16,23.3)--cycle;
+\node[anchor=west,align=left,inner sep=0]at(25.1,11.4){I/O操作命令\\（read、write）};\node at(17,43.2){虚机器};
+\end{tikzpicture}\par}

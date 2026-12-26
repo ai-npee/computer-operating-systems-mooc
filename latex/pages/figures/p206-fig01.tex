@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,every node/.style={font=\fontsize{8}{10}\selectfont},box/.style={draw,align=center,inner sep=2pt},arr/.style={->}]
+\node[box,rounded corners,minimum width=1.7cm] (a) at (0,2.8){入口};
+\node[box] (b) at (0,1.85){令查寻指针前进一步，\\以指向下一个表目};
+\node[diamond,aspect=3,draw,fill=MOOCTint,inner sep=.6pt] (c) at (0,.7){页面访问位=0?};
+\node[box] (d) at (0,-.45){选择该页面并将其换出};
+\node[box,rounded corners,minimum width=1.7cm] (e) at (0,-1.35){返回};
+\node[box] (f) at (3.15,.7){将该页面的\\访问位置为“0”};
+\draw[arr](a)--(b);\draw[arr](b)--(c);\draw[arr](c)--node[left]{是}(d);\draw[arr](d)--(e);
+\draw[arr](c)--node[above]{否}(f);\draw[arr](f.north)|-(b.east);
+\begin{scope}[shift={(5.25,-1.65)},x=.95cm,y=.51cm]
+\draw(0,0) rectangle(5.4,9.5);
+\foreach \xx in {1.25,2.5,4.05}{\draw(\xx,0)--(\xx,9.5);}
+\foreach \yy in {1,...,8}{\draw(0,\yy)--(5.4,\yy);}
+\node at (.625,8.75){块号};\node at (1.875,8.75){页号};\node at (3.3,8.75){访问位};\node at (4.725,8.75){指针};
+\foreach \n in {0,...,7}{\node at (.625,7.5-\n){\n};}
+\foreach \y/\p/\v in {5.5/4/0,3.5/2/1,1.5/5/0,.5/1/1}{\node at(1.875,\y){\p};\node at(3.3,\y){\v};}
+\draw[MOOCBlue,<-] (5,5.72)--(6,5.72) node[right,align=center,text=black]{替换\\指针};
+\draw[MOOCBlue,->](5,5.45)--(5.78,5.45)--(5.78,3.72)--(5,3.72);
+\draw[MOOCBlue,->](5,3.43)--(5.78,3.43)--(5.78,1.72)--(5,1.72);
+\draw[MOOCBlue,->](5,1.38)--(5.78,1.38)--(5.78,.45)--(5,.45);
+\end{scope}
+\end{tikzpicture}

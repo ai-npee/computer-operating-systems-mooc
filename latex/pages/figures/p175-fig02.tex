@@ -1,0 +1,21 @@
+\begin{center}
+\begin{tikzpicture}[font=\fontsize{6.8bp}{7.2bp}\selectfont,x=1cm,y=.62cm,>=latex,
+bx/.style={draw,align=center,minimum height=.55cm,minimum width=3.35cm},
+dia/.style={draw,diamond,aspect=3.2,fill=MOOCTint,inner sep=1pt,align=center}]
+\node[draw,ellipse,align=center](a)at(2.5,0){请求分配\\u.size分区};
+\node[bx](b)at(2.5,-1.5){检索空闲分区链表};
+\node[dia](c)at(2.5,-3.2){是否找到大于u.size\\的可用分区?};
+\node[dia](d)at(-2.25,-3.2){空闲分区\\总和\(\geq\)u.size?};
+\node[draw,ellipse,align=center](e)at(-5.75,-3.2){无法分配\\返回};
+\node[bx](f)at(-2.25,-5.18){进行“紧凑”以形成\\连续空闲分区};
+\node[bx](g)at(-2.25,-6.6){修改有关的数据结构};
+\node[bx](h)at(2.5,-5.18){按动态分区分配算法\\进行分配};
+\node[bx](i)at(2.5,-6.6){进行“紧凑”以形成\\连续空闲分区};
+\node[draw,rounded corners,align=center](j)at(6,-6.6){返回分区号\\与起始地址};
+\draw[->](a)--(b);\draw[->](b)--(c);
+\draw[->](c)--node[above]{否}(d);\draw[->](d)--node[above]{否}(e);
+\draw[->](d)--node[right]{是}(f);\draw[->](f)--(g);
+\draw[->](g.south)--++(0,-.7)-|(.2,-4.15)--(2.5,-4.15);
+\draw[->](c.south)--node[right,inner sep=.5pt]{是}(h.north);\draw[->](h)--(i);\draw[->](i)--(j);
+\end{tikzpicture}
+\end{center}

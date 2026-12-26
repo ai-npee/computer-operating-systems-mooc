@@ -1,0 +1,19 @@
+\MOOCPage{131}
+\par\noindent\colorbox{MOOCTint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\fontsize{9.4bp}{13bp}\selectfont\begin{tabular}{@{}r@{\quad}l}10&\qquad\quad Ssignal(L,1) ;\\11&\qquad \} while(TRUE) ;\\12&\quad \}\\13&\quad void writer( ) \{\\14&\qquad do \{\\15&\qquad\quad Swait(mx,1,1; L,RN,0) ;\\16&\qquad\quad perform write operation ;\\17&\qquad\quad Ssignal(mx,1) ;\\18&\qquad \} while(TRUE) ;\\19&\quad \}\\20&void main( ) \{\\21&\quad cobegin ;\\22&\quad reader( ) ;\quad writer( ) ;\\23&\quad coend ;\\24&\}\end{tabular}}}\par
+其中，Swait(mx,1,0)语句起着“开关”的作用。只要无writer进程进行写操作，mx=1，reader进程就可以读。但只要有writer进程进行写操作，mx=0，任何reader进程就都无法进行读操作。Swait(mx,1,1;L,RN,0)语句表示，仅当既无writer进程在写(mx=1)，又无reader进程在读(L=RN)时，writer进程才能进入临界区写。
+
+通过分析前述经典的进程同步问题的解决方法，可以总结出进程同步的编程实现方法：首先，编写程序核心代码；然后，分析进程同步关系；最后，分析进程互斥关系。
+
+\MOOCTerm{进程同步分析方法：}\MOOCCirc{1}找出需要同步的代码片段（关键代码）；\MOOCCirc{2}分析所找代码片段的执行次序；\MOOCCirc{3}增加同步信号量并赋初值；\MOOCCirc{4}按照4.5节介绍的方法，在所找代码片段前后加wait(S)和signal(S)操作。
+
+\MOOCTerm{进程互斥分析方法：}\MOOCCirc{1}查找临界资源；\MOOCCirc{2}划分临界区；\MOOCCirc{3}定义互斥信号量并赋初值；\MOOCCirc{4}在临界区前后的进入区和退出区中分别加入wait(S)和signal(S)操作。
+\MOOCSection{4.7}{Linux进程同步机制}
+Linux系统下并发的主要来源介绍如下。
+
+\MOOCTerm{（1）中断处理：}例如，当进程在访问某个临界资源的时候发生了中断，随后进入中断处理程序，如果在中断处理程序中也访问了该临界资源，则虽然不是严格意义上的进程并发，但是也会造成对该资源的竞争使用。
+
+\MOOCTerm{（2）内核态抢占：}例如，当进程在访问某个临界资源的时候发生内核态抢占，随后进入了高优先级的进程，如果该进程也访问了同一临界资源，那么就会造成进程与进程之间的并发。
+
+\MOOCTerm{（3）多处理机并发：}多处理机系统上的进程与进程之间是严格意义上的并发（并行），每个处理机都可以独自调度运行一个进程，在同一时刻有多个进程在同时运行。
+
+采用同步机制的目的就是避免多个进程并发访问同一临界资源。为此，Linux内核提供了一组相当完备的同步方法，这些方法使得内核开发者能够编写出高效的代码。针对资源访问的不同需求而使用不同的同步方法，有些同步方法可以相互适用，但是所依据的法则是：把系统中

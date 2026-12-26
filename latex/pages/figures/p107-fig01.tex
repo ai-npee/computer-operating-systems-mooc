@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=.87cm,y=.8cm,>=stealth,font=\fontsize{7.1bp}{8bp}\selectfont,align=center,every node/.style={inner sep=1pt}]
+\foreach \xx/\yy/\typ/\ask/\endx/\tag/\remark in {0/0/a/0/3.95/{非抢占式轮转调度算法}/{调度实时进程运行},6.2/0/b/.45/3.72/{非抢占式优先级调度算法}/{当前进程运行完成},0/-3.35/c/1.82/3.76/{基于时钟中断的抢占式优先级调度算法}/{时钟中断到来时},6.2/-3.35/d/2/3.52/{立即抢占的优先级调度算法}/{实时进程抢占当前\\进程，并立即执行}}{
+\begin{scope}[shift={(\xx,\yy)}]\def\aa{a}\ifx\typ\aa
+\draw(0,0)rectangle(1.16,.42);\node at (.58,.21){进程1};\draw(1.16,0)rectangle(2.34,.42);\node at (1.75,.21){进程2};\node at (2.54,.21){…};\draw(2.76,0)rectangle(3.95,.42);\node at (3.36,.21){进程$n$};
+\else\draw(0,0)rectangle(\endx,.42);\node at ({\endx/2},.21){当前进程};\fi
+\draw(\endx,0)rectangle++(1.25,.42);\node at (\endx+.625,.21){实时进程};
+\draw[<-,dashed](\ask,.43)--++(0,.44)coordinate (req); \ifdim\yy pt=0pt \node[above]at(req){实时进程请求调度};\else\node[above] at ([xshift=-.4cm]req){实时进程请求调度};\fi\draw[<-,dashed,blue!55!gray](\endx,.43)--++(0,.44)coordinate (run); \ifdim\yy pt=0pt \node[above,text=blue!55!gray]at(run){\remark};\else\node[above,text=blue!55!gray] at ([xshift=.4cm]run){\remark};\fi
+\draw(\ask,0)--++(0,-.52);\draw(\endx,0)--++(0,-.52);\draw[<->](\ask,-.27)--(\endx,-.27)node[midway,fill=white]{调度时间};
+\node at (2.66,-1.05){（\typ）\tag};\end{scope}}
+\end{tikzpicture}

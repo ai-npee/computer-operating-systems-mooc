@@ -1,0 +1,22 @@
+\MOOCPage{219}
+\par\noindent\begingroup\setlength{\fboxsep}{1bp}\colorbox{MOOCTint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\fontsize{9.1bp}{12.7bp}\selectfont
+\begin{tabular}{@{}r@{\quad}l@{}}
+11&\quad /* 写一个16B的记录；假设PAGE\_SIZE是16的倍数 */\\
+12&\quad short\_head += sprintf((char *)short\_head,\textquotedbl\%08u.\%06u/n\textquotedbl,\\
+13&\quad (int)(tv.tv\_sec \% 100000000), (int)(tv.tv\_usec));\\
+14&\quad if (short\_head == short\_buffer + PAGE\_SIZE)\\
+15&\quad short\_head = short\_buffer; /* 绕回来 */\\
+16&\quad wake\_up\_interruptible(\&short\_queue); /* 唤醒所有的读进程 */\\
+17&\}
+\end{tabular}}}\endgroup\par
+用来读取在中断时间里填满的缓冲区的节点是/dev/shortint，它内部的实现为中断的产生和报告做了特别的处理。每向设备写入一个字节都会产生一个中断；而在读设备时则会给出每次中断报告的时间。
+\MOOCLead{3}{注销中断}
+卸载驱动程序时，需要注销相应的中断处理程序，并释放中断请求线。可以调用函数free\_irq来释放中断请求线。
+\MOOCShaded{void free\_irq(unsigned int irq, void *dev\_id)}
+如果指定的中断请求线不是共享的，那么该函数删除中断处理程序的同时，将会禁用该中断请求线。如果中断请求线是共享的，则仅删除dev\_id所对应的中断处理程序，而这条中断线本身只有在删除了最后一个中断处理程序后才会被禁用。
+\MOOCThink{请思考硬件中断和软件中断的区别与联系，并说明为什么 OS 是中断驱动的。}
+\MOOCSection{7.4}{设备驱动程序}
+设备驱动程序通常又称为设备处理程序，它是I/O系统的上层与设备控制器之间的通信程序，其主要任务是接收上层软件发来的抽象I/O要求，如read或write命令，把它们转换为具体要求后发送给设备控制器，进而使其启动设备去执行任务；反之，它也会将设备控制器发来的信号传送给上层软件。由于设备驱动程序与硬件密切相关，故通常会为每类设备配置一种设备驱动程序，例如，打印机和显示器需要不同的驱动程序。
+\MOOCSubsection{7.4.1}{设备驱动程序概述}
+\MOOCLead{1}{设备驱动程序的功能}
+为了实现I/O系统的上层与设备控制器之间的通信，设备驱动程序应具有以下功能：\MOOCCirc{1}接收由与设备无关的软件发来的命令和参数，并将命令中的抽象I/O要求转换为与设备相关的低层操作序列；\MOOCCirc{2}检查用户I/O请求的合法性，了解I/O设备的工作状态，传递与I/O设备操作有关的参数，设置I/O设备的工作方式；\MOOCCirc{3}发出I/O命令，如果I/O设备空闲，则立即启动它，完成指定的I/O操作；如果I/O设备忙碌，则将请求者的请求块挂在I/O设备队列上等待；\MOOCCirc{4}及时响应由设备控制器发来的中断请求，并根据其中断类型，调用相应的中断处理程序进行处理。

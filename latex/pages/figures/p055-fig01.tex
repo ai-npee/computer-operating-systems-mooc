@@ -1,0 +1,9 @@
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm,font=\songti\fontsize{6.6bp}{7.8bp}\selectfont,>=stealth]
+\draw(49,36)rectangle(107,56)(49,48.5)--(107,48.5)(49,42)--(107,42)(78,42)--(78,36);
+\node at(78,52){浏览器};\node at(78,45){万维网服务};\node at(63,39){POSIX};\node at(93,39){TCP};
+\draw(49,20)rectangle(107,26);\node at(78,23){外核};
+\foreach \x in {62,92}{\draw(\x-1.2,27)--(\x+1.2,27)--(\x+1.2,33.8)--(\x+2,33.8)--(\x,35.5)--(\x-2,33.8)--(\x-1.2,33.8)--cycle;}
+\foreach \x/\t in {56/帧缓冲区,70.5/页表缓冲区,85/网络设备,99.5/存储器}{\node[draw,minimum height=4.5mm,minimum width=13.5mm,inner sep=.3mm]at(\x,11.5){\t};\draw[<->](\x,14)--(\x,20);}
+\foreach \y/\t in {52/应用程序,41/库OS,11.5/硬件}{\node[anchor=west,text=MOOCBlue]at(107,\y){\}\;\t};}
+\node[align=center,fill=MOOCBlue!15,inner sep=1.5mm]at(13,10){操作系统服务\\与接口};
+\end{tikzpicture}\MOOCFigCaption{1-12}{具有外核结构的Aegis系统}\end{center}

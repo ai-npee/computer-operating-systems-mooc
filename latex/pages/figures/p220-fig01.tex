@@ -1,0 +1,19 @@
+\begin{center}\resizebox{.90\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=-1mm,font=\songti\fontsize{8bp}{10bp}\selectfont,box/.style={draw=black!85,line width=.35bp,minimum height=6.2mm,inner sep=1mm,align=center},edge/.style={draw=black!80,line width=.35bp}]
+\node[box,fill=MOOCBlue,text=white,minimum width=19mm,minimum height=8mm](r)at(10,43){输入/输出系统};
+\foreach \id/\y/\label in {a/11/{I/O系统的功能、模型与接口},b/26/{I/O设备和设备控制器},c/43/{I/O软件},d/59/缓冲区管理,e/75/磁盘性能概述和磁盘调度}{
+\node[box,minimum width=37mm](\id)at(45,\y){\label};\draw[edge](r.east)--++(3,0)|-(\id.west);}
+\foreach \id/\y/\label in {fa/3/{I/O系统的基本功能},fb/11/{I/O系统的层次结构与模型},fc/19/{I/O系统的接口}}{
+\node[box,minimum width=33mm](\id)at(86,\y){\label};\draw[edge](a.east)--++(2.4,0)|-(\id.west);}
+\foreach \id/\y/\label in {ca/31/中断处理程序,cb/39/设备驱动程序,cc/47/{与设备无关的I/O软件},cd/55/{用户层的I/O软件}}{
+\node[box,minimum width=33mm](\id)at(86,\y){\label};\draw[edge](c.east)--++(2.4,0)|-(\id.west);}
+\foreach \id/\y/\label in {ea/72/磁盘性能概述,eb/80/磁盘调度}{
+\node[box,minimum width=33mm](\id)at(86,\y){\label};\draw[edge](e.east)--++(2.4,0)|-(\id.west);}
+\node[box,minimum width=27mm](cca)at(123,30){设备分配与回收};
+\node[box,minimum width=27mm](ccb)at(123,38){逻辑设备名映射\\到物理设备名};
+\node[box,minimum width=27mm](ccc)at(123,47){I/O调度};
+\foreach \id in {cca,ccb,ccc}{\draw[edge](cc.east)--++(2.4,0)|-(\id.west);}
+\foreach \id/\y/\label in {cda/55/系统调用,cdb/63/库函数,cdc/71/假脱机系统}{
+\node[box,minimum width=27mm](\id)at(123,\y){\label};\draw[edge](cd.east)--++(2.4,0)|-(\id.west);}
+\foreach \id/\y/\label in {eba/80/FCFS调度算法,ebb/88/SSTF调度算法,ebc/96/SCAN调度算法,ebd/104/CSCAN调度算法,ebe/112/{NStepSCAN调度算法\\和FSCAN调度算法}}{
+\node[box,minimum width=27mm](\id)at(123,\y){\label};\draw[edge](eb.east)--++(2.4,0)|-(\id.west);}
+\end{tikzpicture}}\end{center}

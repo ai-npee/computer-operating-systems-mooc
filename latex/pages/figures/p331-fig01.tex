@@ -1,0 +1,14 @@
+\begin{center}\begin{tikzpicture}[font=\scriptsize,line width=.4pt,x=.85cm,y=.44cm]
+\draw (0,0) rectangle (1.55,-3);
+\node at (.775,-1.5){直接块};
+\foreach \r/\t in {3/一级间接块,4.2/二级间接块,5.4/三级间接块}{\draw (0,-\r) rectangle (1.55,-\r-1.2); \node[font=\tiny,inner sep=0pt] at (.775,-\r-.6){\t};}
+\foreach \y in {-.3,-1.36,-2.42}{\node[draw,minimum width=1.05cm,minimum height=.4cm](d) at (3.8,\y){数据};\draw[->] (1.55,\y)--(d.west);}
+\node[draw,align=center,inner sep=1.3pt](i1) at (2.8,-3.96){索\\引\\块};\draw[->] (1.55,-3.6)--(i1.west |- 0,-3.6);
+\foreach \y in {-3.5,-4.45}{\node[draw,minimum width=1.05cm,minimum height=.4cm](d) at (4.75,\y){数据};\draw[->] (i1.east |- d.west)--(d.west);}
+\node[draw,align=center,inner sep=1.3pt](i2) at (5.75,-5.2){索\\引\\块};
+\draw[->] (1.55,-5.22)--(i2.west |- 0,-5.22);
+\foreach \y/\id in {-3.95/1,-6.08/2}{
+\node[draw,align=center,inner sep=1.3pt](j\id) at (7.3,\y){索\\引\\块};
+\draw[->] (i2.east) -- ++(.28,0) |- (j\id.west);
+\foreach \dy in {-.48,.48}{\node[draw,minimum width=1.05cm,minimum height=.4cm](d) at (8.85,{\y+\dy}){数据};\draw[->] (j\id.east |- d.west)--(d.west);}}
+\end{tikzpicture}\end{center}

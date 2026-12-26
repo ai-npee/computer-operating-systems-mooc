@@ -1,0 +1,28 @@
+\MOOCPage{225}
+查，看该设备是否空闲。若空闲，则把该设备分配给请求进程。否则，进程将被阻塞，并放入该设备的请求队列中等待。等到其他进程释放该设备后，如果该设备的请求队列中存在进程，则将队列中的第一个进程唤醒，该进程得到设备后继续运行；否则，将该设备的状态置为“空闲”，实现设备回收。
+\MOOCLead{5}{提供独立于设备的逻辑数据块}
+\par\noindent\begin{minipage}[t]{.66\linewidth}\vspace{0pt}\parindent=2em
+不同类型的设备的数据交换单位是不同的，读取和传输数据的速率也各不相同，如字符设备以单个字节（字）为单位，块设备以一个数据块为单位。即使同一类型的设备，它们的数据交换单位的大小也是有差异的，如不同磁盘由于扇区大小的不同，可能会造成数据块大小的不一致。与设备无关软件应能隐藏这些差异而使用逻辑设备，并向上层软件提供大小统一的逻辑数据块。与设备无关软件的功能层次如图7-17所示。
+\end{minipage}\hfill\begin{minipage}[t]{.32\linewidth}\vspace{0pt}\centering
+\resizebox{.93\linewidth}{!}{\begin{tabular}{|c|}\hline
+\rowcolor{MOOCTint}设备驱动程序的统一接口\\\hline
+缓冲\\\hline
+\rowcolor{MOOCTint}错误报告\\\hline
+分配与释放专用设备\\\hline
+\rowcolor{MOOCTint}提供与设备无关的块大小\\\hline
+\end{tabular}}
+\par{\centering\color{MOOCBlue}\heiti\fontsize{7.5bp}{10bp}\selectfont 图7-17\quad 与设备无关软件的\\功能层次\par}
+\end{minipage}\par
+\MOOCSubsection{7.5.3}{设备分配与回收}
+为实现对独占设备的分配，必须在系统中配置相应的数据结构。
+\MOOCLead{1}{设备分配中的数据结构}
+在用于设备分配的数据结构中，记录了对设备或设备控制器进行控制所需的信息。在进行设备分配时需要用到以下数据结构。
+
+\MOOCTerm{（1）设备控制表。}
+
+系统为每个设备都配置了一张设备控制表（device control table，DCT），用于记录设备的情况，如图7-18所示。
+\par\noindent{\centering\resizebox{.56\linewidth}{!}{\input{pages/figures/p246-fig01}}
+\MOOCFigCaption{7-18}{DCT}}
+在DCT中，除了有用于指示设备类型的字段type和设备标识符deviceid外，还应有下列字段：\MOOCCirc{1}设备队列的队首指针，凡因请求本设备而未得到满足的进程，应将其PCB按照一定的策略排成一个设备请求队列，其队首指针指向队首PCB；\MOOCCirc{2}设备状态，用于表示当前设备的状态（忙/闲）；\MOOCCirc{3}与设备连接的控制器控制表指针，该指针指向该设备所连接的控制器的控制表；\MOOCCirc{4}重复执行次数（或时间），由于外部设备在传送数据时较易发生数据传送错误，因而在许多系统中规定了设备在工作中发生错误时应重复执行的次数，在重复执行时，若能恢复正常传送，则仍认为传送成功，仅当重复执行次数达到规定值而仍不成功时，才认为传送失败。
+
+需要说明的是，当某进程释放某设备，且无其他进程请求该设备时，系统将该设备DCT中的设备状态改为空闲，即可实现“设备回收”。

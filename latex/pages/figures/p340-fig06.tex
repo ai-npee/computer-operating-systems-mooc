@@ -1,0 +1,26 @@
+\begin{center}\resizebox{.77\linewidth}{!}{\begin{tikzpicture}[x=8mm,y=8mm,font=\fontsize{8bp}{9bp}\selectfont]
+\foreach\x/\n in{0/0,4.6/1,9.7/256}{\begin{scope}[xshift=\x*8mm]
+\draw[dashed](0,0)rectangle(4.1,2.18);\node[above]at(2.05,2.18){节点\n};
+\draw(.95,1.3)rectangle(2.03,2.07);\node at(1.49,1.83){CPU};\filldraw[fill=MOOCTint](1.12,1.40)rectangle(1.86,1.58);
+\draw(2.52,1.30)rectangle(3.57,2.07);\node[font=\fontsize{6.6bp}{7.2bp}\selectfont] at(3.04,1.67){存储器};
+\draw(1.49,1.3)--(1.49,.71)(3.04,1.3)--(3.04,.71);
+\draw(.11,.71)--(3.93,.71)(.11,.65)--(3.93,.65);
+\draw[pattern=horizontal lines](.16,.32)rectangle(.89,1.04);\node[above]at(.52,1.04){目录};
+\draw[fill=white](1.33,.55)rectangle(1.65,.85);\draw(1.49,.55)--(1.49,-.13);\node at(2.8,.38){局部总线};
+\end{scope}}
+\node at(9.15,1.14){$\cdots$};\draw(-.25,-.73)rectangle(14.08,-.13);\node at(6.9,-.43){互连模块};
+\node[below]at(6.9,-.73){（a）具有CC-NUMA结构的多处理机};
+\begin{scope}[shift={(1.1,-4.44)}]
+\filldraw[fill=MOOCTint](0,0)rectangle(4.0,.62);\draw(1.12,0)--(1.12,.62)(2.85,0)--(2.85,.62);
+\node at(.56,.31){节点号};\node at(1.99,.31){块号};\node[font=\fontsize{7bp}{8bp}\selectfont] at(3.43,.31){偏移量};
+\node[left]at(0,.78){位};\foreach\x/\t in{.56/8,1.99/18,3.43/6}\node[above]at(\x,.62){\t};
+\node[below]at(2,-.1){（b）32位存储器地址分为3部分};
+\end{scope}
+\begin{scope}[shift={(8.15,-5.55)}]
+\draw(0,0)rectangle(2.35,3.7);\draw(.45,0)--(.45,3.7);
+\foreach\y in{.40,.80,1.2,1.6,2.0,3.30}\draw(0,\y)--(2.35,\y);
+\node at(1.16,2.65){$\vdots$};\node[left]at(0,3.5){$2^{18}-1$};
+\foreach\y/\t in{.20/0,.60/0,1.0/1,1.4/0,1.8/0}\node at(.225,\y){\t};\node at(1.39,1.0){82};
+\node[below]at(1.18,-.06){（c）位于36号节点的目录};
+\end{scope}
+\end{tikzpicture}}\end{center}

@@ -1,0 +1,49 @@
+\MOOCPage{218}
+行成功，则返回0；若返回非0值，则表示有错误发生，此时指定的中断处理程序不会被注册。具体函数说明如下：
+\par\noindent\begingroup\setlength{\fboxsep}{1bp}\colorbox{MOOCTint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\fontsize{9.1bp}{12.7bp}\selectfont
+\begin{tabular}{@{}r@{\quad}l@{}}
+1&int request\_irq(unsigned int irq,\\
+2&\hspace{6em}void(*handler)(int, void*, struct pt\_regs *),\\
+3&\hspace{6em}unsigned long flags, const char*devname, void*dev\_id)
+\end{tabular}}}\endgroup\par
+第1个参数irq：要分配的中断号。
+
+第2个参数*handler：一个指针，指向处理这个中断的实际中断处理函数。
+
+第3个参数flags：与中断管理有关的各种选项，其定义位于文件linux/interrupt.h中，重要标志包括IRQF\_DISABLED、IRQF\_TIMER、IRQF\_SHARED等。
+
+第4个参数*devname：与中断相关的设备名，以ASCII表示，如键盘对应的“keyboard”等。
+
+第5个参数*dev\_id：主要用于共享中断线。
+
+该函数的使用示例如下：
+\par\noindent\begingroup\setlength{\fboxsep}{1bp}\colorbox{MOOCTint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\fontsize{9.1bp}{12.7bp}\selectfont
+\begin{tabular}{@{}r@{\quad}l@{}}
+1&if (request\_irq(irqn,my\_interrupt,SA\_SHIRQ,\textquotedbl my\_device\textquotedbl,dev))\\
+2&\{\\
+3&\quad printk(KERN\_ERR\textquotedbl my\_device: cannot register IRQ \%d, \textbackslash n\textquotedbl, irqn);\\
+4&\quad return --EIO;\\
+5&\}
+\end{tabular}}}\endgroup\par
+\MOOCLead{2}{处理中断}
+在Linux系统中，典型的中断处理程序声明为：
+\MOOCShaded{static irqreturn\_t intr\_handler(int irq, void *dev\_id, struct pt\_regs *regs)}
+该函数的返回值为irqreturn\_t型，实际上为int型。该函数可能返回两个特殊值。
+\MOOCBullet{IRQ\_NONE：当中断处理程序检测到一个中断，但该中断对应的设备并不是在注册中断处理程序期间指定的产生源时，返回该值。}
+\MOOCBullet{IRQ\_HANDLED：当中断处理程序被正确调用且确实是它所对应的设备产生了中断时，返回该值。}
+具体的中断处理程序编写一般包括3个部分：\MOOCCirc{1}检查设备是否产生了中断；\MOOCCirc{2}清除中断产生标志；\MOOCCirc{3}执行相应的硬件操作。中断处理程序的特别之处在于，它是在中断处理时间内运行的，因此它的行为受到了某些限制：不能使用可能引起阻塞的函数；不能使用可能引起调度的函数。
+
+下面所示的共享中断处理程序（short范例），使用中断来调用do\_gettimeofday（功能是取得当前时间），并把当前时间打印到大小为一页的环形缓冲区，最后唤醒所有的读进程。
+\par\noindent\begingroup\setlength{\fboxsep}{1bp}\colorbox{MOOCTint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\fontsize{9.1bp}{12.7bp}\selectfont
+\begin{tabular}{@{}r@{\quad}l@{}}
+1&void short\_sh\_interrupt(int irq, void *dev\_id, struct pt\_regs *regs)\\
+2&\{\\
+3&\quad int value;\\
+4&\quad struct timeval tv;\\
+5&\quad /* 如果不是short，则立即返回 */\\
+6&\quad value = inb(short\_base);\\
+7&\quad if (!(value \& 0x80)) return;\\
+8&\quad /* 清除中断位 */\\
+9&\quad outb(value \& 0x7F, short\_base);\\
+10&\quad do\_gettimeofday(\&tv);
+\end{tabular}}}\endgroup\par

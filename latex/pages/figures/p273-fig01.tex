@@ -1,0 +1,6 @@
+\begin{tikzpicture}[font=\small,x=1cm,y=.78cm,>=Stealth]
+\tikzset{flow/.style={draw,minimum width=4.8cm,minimum height=.47cm}}
+\foreach \i/\s/\c in {0/应用程序/white,1/逻辑文件系统/MOOCTint,2/文件组织模块/MOOCTint,3/基本文件系统/MOOCTint,4/{I/O控制层}/MOOCTint,5/设备/white}
+\node[flow,fill=\c](n\i)at(0,-\i){\s};
+\foreach \i in {0,...,4}{\pgfmathtruncatemacro{\j}{\i+1}\draw[->](n\i.south)--(n\j.north);}
+\end{tikzpicture}

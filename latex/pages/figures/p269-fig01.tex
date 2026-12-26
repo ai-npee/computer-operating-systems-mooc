@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1cm,y=.72cm,font=\songti\fontsize{8bp}{9bp}\selectfont,inner sep=2pt]
+\tikzset{box/.style={draw,minimum height=.55cm,minimum width=1.5cm,align=center},branch/.style={box,minimum width=2.4cm}}
+\node[box,fill=MOOCBlue,text=white,font=\heiti\small,minimum width=1.8cm] (root) at(0,0){文件管理};
+\node[branch] (a) at(3,4.5){文件和文件系统};
+\node[branch] (b) at(3,2){文件的逻辑结构};
+\node[branch] (c) at(3,-1.6){文件目录};
+\node[branch] (d) at(3,-5){文件的共享与保护};
+\foreach \n in {a,b,c,d}\draw(root.east)--++(.43,0)|-(\n.west);
+\foreach \i/\y/\t/\pa in {11/5.5/文件/a,12/4.5/文件系统/a,13/3.5/文件操作/a,21/2.5/无结构文件/b,22/1.5/有结构文件/b,31/.25/{文件控制块\\和索引节点}/c,32/-.85/单级文件目录/c,33/-1.85/两级文件目录/c,34/-2.85/树形目录/c,35/-3.85/无环图目录/c,41/-4.7/文件共享/d,42/-5.7/文件保护/d}{\node[box] (n\i) at(5.6,\y){\t};\draw(\pa.east)--++(.25,0)|-(n\i.west);}
+\foreach \i/\y/\t/\pa in {1/3.5/顺序文件/22,2/2.5/索引文件/22,3/1.5/索引顺序文件/22,4/.5/直接文件/22,5/-.5/哈希文件/22,6/-3.7/利用有向无环图/41,7/-4.7/利用符号链接/41,8/-5.7/保护域/42,9/-6.7/访问矩阵/42}{\node[box,minimum width=1.95cm] (m\i) at(8.1,\y){\t};\draw(n\pa.east)--++(.24,0)|-(m\i.west);}
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+\begin{tikzpicture}[font=\small,x=.60cm,y=.70cm,>=Stealth]
+\tikzset{box/.style={draw,minimum height=.43cm,minimum width=.51cm},f/.style={draw,circle,inner sep=1pt,minimum size=.57cm}}
+\node[box] (root)at(3.6,7){根目录};
+\foreach \x/\n/\fcolor in{0/A/white,1.0/B/white,2.1/C/MOOCTint,6.5/D/MOOCTint}\node[box,fill=\fcolor](\n)at(\x,5.7){\n};
+\foreach \p in{A,B,C,D}\draw[->](root.south)--(\p.north);
+\foreach \x/\n in{1.25/E,2.75/F,5.45/G,7.6/H}\node[box](\n)at(\x,4.45){\n};
+\foreach \a/\b in{C/E,C/F,D/G,D/H}\draw[->](\a.south)--(\b.north);
+\node[f](f1)at(1.25,2.95){f1};\draw[->](E)--(f1);
+\node[box](I)at(5.45,3.1){I};\draw[->](G)--(I);
+\node[box](J)at(4.85,1.85){J};\node[box](K)at(6.05,1.85){K};
+\draw[->](I)--(J);\draw[->](I)--(K);\node[f](f4)at(4.85,.32){f4};\draw[->](J)--(f4);
+\node[f](f2)at(7,2.95){f2};\node[f](f3)at(8.25,2.95){f3};\draw[->](H)--(f2);\draw[->](H)--(f3);
+\draw[dashed,->](C.east)to[out=-8,in=155,looseness=1.4](f4.west);
+\end{tikzpicture}

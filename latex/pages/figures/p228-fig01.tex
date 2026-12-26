@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\fontsize{8}{10}\selectfont,box/.style={draw,align=center,inner sep=3pt}]
+\draw(0,0)rectangle(7.1,4.95);\draw(.35,.3)rectangle(2.6,4.6);
+\node[text=MOOCBlue,above]at(1.2,5.1){设备控制器与CPU接口};
+\node[text=MOOCBlue,above]at(5.7,5.1){设备控制器与设备接口};
+\node[box,minimum width=1.55cm,minimum height=.65cm](dr)at(1.48,3.8){数据寄存器};
+\node[box,minimum width=1.55cm,minimum height=1.12cm](cr)at(1.48,2.38){控制/状态\\寄存器};
+\node[box,fill=MOOCTint,minimum width=1.17cm,minimum height=1.52cm](io)at(3.74,1.07){I/O\\逻辑};
+\node[box,minimum width=1.17cm,minimum height=1.48cm](a)at(5.8,3.86){设备控\\制器与\\设备\\接口1};
+\node[box,minimum width=1.17cm,minimum height=1.48cm](b)at(5.8,1.07){设备控\\制器与\\设备\\接口$i$};
+\node at(5.8,2.53){\vdots};\node at(4.75,1.03){\vdots};
+\draw[->](-1.05,3.8)node[above right]{数据线}--(dr.west);
+\draw[->](-1.05,1.3)node[above right]{地址线}--(.35,1.3);
+\draw[dashed,->](.35,1.3)--(3.155,1.3);
+\draw[->](-1.05,.65)node[above right]{控制线}--(3.155,.65);
+\draw[<->](dr.east)--(3.98,3.8)--(3.98,1.83);
+\draw[->](3.4,1.83)--(3.4,2.38)--(cr.east);
+\draw[<->](io.east |- 0,1.3)--(4.78,1.3)--(4.78,4.08)--(a.west |- 0,4.08);
+\draw[<-](io.east |- 0,.65)--(b.west |- 0,.65);
+\foreach\y in{4.28,1.65}{\draw[<-](6.385,\y)--(7.72,\y)node[right]{数据};\draw[<-](6.385,\y-.5)--(7.72,\y-.5)node[right]{状态};\draw[->](6.385,\y-1)--(7.72,\y-1)node[right]{控制};}
+\end{tikzpicture}

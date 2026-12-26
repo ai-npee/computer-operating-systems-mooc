@@ -1,0 +1,12 @@
+\begin{center}\resizebox{.72\linewidth}{!}{\begin{tikzpicture}[x=7mm,y=7mm,font=\small,>=Stealth]
+\foreach\y/\r/\t in{4/Ring 3/用户应用,3/Ring 2/,2/Ring 1/,1/Ring 0/客户机OS}{\node[text=MOOCBlue]at(2.22,\y){\r};\node[draw,rounded corners=1mm,minimum width=3.4*7mm,minimum height=.65*7mm](u\y)at(4.93,\y){\t};}
+\draw(-.65,4.56)--(6.72,4.56)(-.65,.5)--(6.72,.5)(-.65,-.77)--(6.72,-.77);
+\foreach\y in{1.5,2.5,3.5}\draw(1.5,\y)--(6.72,\y);
+\node[align=center]at(.33,2.53){非根模式\\特权级别};\node[align=center]at(.33,-.12){根模式\\特权级别};
+\node[draw,rounded corners=1mm,minimum width=3.4*7mm,minimum height=.65*7mm](v)at(4.93,-.06){VMM};
+\node[draw,rounded corners=4mm,minimum width=5.15*7mm,minimum height=1*7mm](h)at(4.13,-1.52){计算机硬件};
+\draw[->](u1.east) to[out=-35,in=35] (v.east);\draw[->](v.east) to[out=-35,in=35] (h.east);
+\draw[->](u4.east)--(10.2,4) .. controls (13.35,4) and (13.35,-1.52) .. (10.2,-1.52)--(h.east);
+\node[draw,align=center,fill=white,anchor=west]at(7.1,.26){OS指令不需要二\\进制翻译技术或\\半虚拟化，直接\\陷入VMM};
+\node[draw,align=center,fill=white,anchor=west]at(12.4,3.45){直接执行\\用户态请求};
+\end{tikzpicture}}\end{center}

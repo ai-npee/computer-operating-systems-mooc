@@ -1,0 +1,16 @@
+\begin{tikzpicture}[font=\small,x=.74cm,y=.49cm,>=Stealth]
+\fill[MOOCTint](0,4)rectangle(2,6);\draw(0,0)rectangle(4.2,7);\draw(2,0)--(2,7);
+\foreach \y in {1,...,6}\draw(0,\y)--(4.2,\y);
+\foreach \x/\t in {1/键,3.1/逻辑地址}\node at(\x,6.5){\t};
+\foreach \y/\s in {5.5/An Qi,4.5/Bao Rong,3.5/Chen Lin}\node at(1,\y){\s};
+\node at(3.1,5.5){\(m_0\)};\node at(3.1,4.5){\(m_1\)};
+\fill[MOOCTint](6.6,5)rectangle(8.6,6);
+\fill[MOOCTint](6.6,1)rectangle(8.6,2);
+\draw(6.6,0)rectangle(10.8,7);\draw(8.6,0)--(8.6,7);
+\foreach \y in{1,...,6}\draw(6.6,\y)--(10.8,\y);
+\foreach \x/\t in {7.6/姓名,9.7/其他属性}\node at(\x,6.5){\t};
+\foreach \y/\s in{5.5/An Qi,4.5/An Kang,1.5/Bao Rong,.5/\(\vdots\)}\node at(7.6,\y){\s};
+\fill(3.9,5.5)circle(1.3pt);\fill(3.9,4.5)circle(1.3pt);
+\draw[->](3.9,5.5)--(6.6,6);\draw[->](3.9,4.5)--(6.6,2);
+\node at(8.7,-.8){逻辑文件};
+\end{tikzpicture}

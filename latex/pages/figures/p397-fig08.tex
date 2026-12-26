@@ -1,0 +1,7 @@
+\begin{center}\resizebox{.84\linewidth}{!}{\begin{tikzpicture}[>=Stealth,font=\small,b/.style={draw,align=center,minimum width=36mm,minimum height=36mm}]
+\node[b](a)at(0,0){虚拟地址空间\\[2mm]正常程序状态};
+\node[b](b)at(42mm,0){虚拟地址空间\\[2mm]正常的缓冲区\\和程序状态};
+\node[b](c)at(84mm,0){虚拟地址空间\\[2mm]缓冲区越界\\可能破坏相邻数据};
+\node[below]at(a.south){（a）最初的情况};\node[below]at(b.south){（b）调用A后的情况};\node[below]at(c.south){（c）缓冲区溢出后的情况};
+\node[align=center,font=\small]at(42mm,-28mm){〔原书精确栈布局及控制流覆盖示意省略，仅保留概念。〕};
+\end{tikzpicture}}\end{center}

@@ -1,0 +1,27 @@
+\MOOCPage{247}
+\par{\small\setlength{\tabcolsep}{0pt}\arrayrulecolor{MOOCRule}\renewcommand{\arraystretch}{1.12}\color{MOOCBlue}
+\par\noindent{\color{MOOCBlue}\bfseries\MOOCBold\fontsize{9.5bp}{12bp}\selectfont 表7-1\quad 记录存放布局情况\par}\nobreak\smallskip
+\noindent\begin{tabular}{>{\centering\arraybackslash}p{.122\linewidth}|>{\centering\arraybackslash}p{.875\linewidth}}
+\rowcolor{MOOCBlue}\color{white}\bfseries 块号&\color{white}\bfseries 记录号\\
+1&A\\\hline
+2&B\\\hline
+3&C\\\hline
+4&D\\\arrayrulecolor{MOOCBlue}\hline
+\end{tabular}\par}\vspace{4bp}
+现在要顺序处理这些记录。假定磁盘转速为20ms/r，处理程序每次从磁盘读出一个记录后要花5ms对其进行处理，若磁头现在处于首个逻辑记录的始点位置，则请问：
+
+（1）处理程序处理完这4个记录所花费的时间是多少？
+
+（2）按最优化分布重新安排这4个逻辑记录，写出记录的安排，并计算处理所需要的时间。
+\MOOCQuestion{22}{假定磁盘的磁臂现在处于6号柱面上，有表7-2所示的6个请求进程等待访问磁盘，试列出最省时间的响应次序。}
+\par{\small\setlength{\tabcolsep}{0pt}\arrayrulecolor{MOOCRule}\renewcommand{\arraystretch}{1.12}\color{MOOCBlue}
+\par\smallskip\noindent{\color{MOOCBlue}\bfseries\MOOCBold\fontsize{9.5bp}{12bp}\selectfont 表7-2\quad 请求进程等待访问磁盘位置\par}\nobreak\smallskip
+\noindent\begin{tabular}{>{\centering\arraybackslash}p{.17\linewidth}|>{\centering\arraybackslash}p{.126\linewidth}|>{\centering\arraybackslash}p{.126\linewidth}|>{\centering\arraybackslash}p{.574\linewidth}}
+\rowcolor{MOOCBlue}\color{white}\bfseries 请求进程序号&\color{white}\bfseries 柱面号&\color{white}\bfseries 磁头号&\color{white}\bfseries 块号\\
+1&7&6&2\\\hline
+2&5&5&6\\\hline
+3&15&20&6\\\hline
+4&7&4&4\\\hline
+5&20&9&5\\\hline
+6&5&15&2\\\arrayrulecolor{MOOCBlue}\hline
+\end{tabular}\par}

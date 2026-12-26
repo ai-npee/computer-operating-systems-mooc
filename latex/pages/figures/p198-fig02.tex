@@ -1,0 +1,21 @@
+\resizebox{.68\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=-1mm,>=Stealth,arr/.style={-Stealth,line width=.45bp},box/.style={draw,minimum width=32mm,minimum height=4.8mm,inner sep=.4mm,align=center},test/.style={diamond,draw,fill=MOOCTint,aspect=4.4,inner sep=0pt,minimum width=32mm,minimum height=7mm},font=\songti\fontsize{7.2bp}{8.1bp}\selectfont]
+\node[box,rounded corners=2pt,minimum width=12mm](start)at(64,3){开始};
+\node[anchor=east,text=MOOCBlue,align=center](req)at(56,1){程序请求\\访问一页};\draw[arr](req.east)--(start.west);
+\node[test](bound)at(82,11){页号$>$页表长度?};\node[box,rounded corners=2pt,minimum width=15mm](over)at(116,11){越界中断};
+\node[box](cpu)at(82,21){CPU检索快表};\node[test](hit)at(82,32){页表项是否在快表内?};
+\node[box](table)at(82,42){访问页表};\node[test](in)at(82,52){页是否在内存中?};
+\node[box](mod)at(82,64){修改快表};\node[box](flags)at(82,73){修改访问位和修改位};\node[box](addr)at(82,81){形成物理地址};\node[box,rounded corners=2pt](end)at(82,89){地址变换结束};
+\draw[arr](start.east)-|(bound.north);\draw[arr](bound.east)--node[above]{是}(over.west);
+\draw[arr](bound)--node[left]{否}(cpu);\draw[arr](cpu)--(hit);\draw[arr](hit)--node[left]{否}(table);\draw[arr](table)--(in);
+\draw[arr](in)--node[left]{是}(mod);\draw[arr](mod)--(flags);\draw[arr](flags)--(addr);\draw[arr](addr)--(end);
+\draw[arr](hit.east)--node[above]{是}++(8,0)|-([yshift=3mm]flags.north);
+\node[box](save)at(18,5){保留CPU现场环境};\node[box](find)at(18,13){从外存中找到缺页};
+\node[test](full)at(18,22){内存是否已满?};\node[box](choose)at(18,32){选择一页换出};\node[test](dirty)at(18,42){该页是否被修改?};
+\node[box](write)at(18,51){将该页写回外存};\node[box](read)at(18,60){OS命令CPU从外存读缺页};\node[box](io)at(18,68){启动I/O硬件};\node[box](swap)at(18,77){将第一页从外存换入内存};\node[box](fix)at(18,87){修改页表};
+\draw[arr](in.west)--node[above]{否}(41,52)--(41,0)--(18,0)--(save);
+\draw[arr](save)--(find);\draw[arr](find)--(full);\draw[arr](full)--node[left]{是}(choose);\draw[arr](choose)--(dirty);\draw[arr](dirty)--node[left]{是}(write);\draw[arr](write)--(read);
+\draw[arr](full.east)--node[above]{否}++(4,0)|-([yshift=1mm]read.north);
+\draw[arr](dirty.west)--node[above]{否}++(-4,0)|-([yshift=1mm]read.north);
+\draw[arr](read)--(io);\draw[arr](io)--(swap);\draw[arr](swap)--(fix);
+\draw[arr](fix.south)--(18,92)--(112,92)--(112,58)--([yshift=2mm]mod.north);
+\end{tikzpicture}}

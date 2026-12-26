@@ -1,0 +1,12 @@
+\MOOCPage{127}
+\par\noindent\colorbox{MOOCTint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\fontsize{9.4bp}{13bp}\selectfont\begin{tabular}{@{}r@{\quad}l}1&do \{\\2&\quad wait(chopstick[i]) ;\\3&\quad wait(chopstick[(i+1)\%5]) ;\\4&\qquad $\cdots$\\5&\quad //eat\\6&\qquad $\cdots$\\7&\quad signal(chopstick[i]) ;\\8&\quad signal(chopstick[(i+1)\%5]) ;\\9&\qquad $\cdots$\\10&\quad //think\\11&\qquad $\cdots$\\12&\} while[TRUE];\end{tabular}}}\par
+在上述描述中，哲学家饥饿时总是会先去拿他左边的筷子，即执行wait(chopstick[i])；成功后，再去拿他右边的筷子，即执行wait(chopstick [(i+1)\%5])；又成功后便可进餐。进餐毕，先放下他左边的筷子，再放下他右边的筷子。虽然上述解法可保证不会有两个相邻的哲学家同时进餐，但是有可能引起死锁。假如5位哲学家同时饥饿而各自拿起左边的筷子，这时就会使5个信号量chopstick均为0；当他们再试图去拿右边的筷子时，都将会因无筷子可拿而进行无限期的等待。对于这样的死锁问题，可采取以下3种方法进行解决。
+
+（1）至多只允许有4位哲学家同时去拿左边的筷子，最终能保证至少有1位哲学家能够进餐，并在进餐毕时能释放出他用过的2根筷子，从而使更多的哲学家能够进餐。
+
+（2）仅当哲学家的左右两根筷子均可用时，才允许他拿起筷子进餐。
+
+（3）规定奇数号哲学家先拿他左边的筷子，然后再去拿他右边的筷子；而偶数号哲学家则相反。按此规定，1号、2号哲学家将竞争1号筷子；3号、4号哲学家将竞争3号筷子。即5位哲学家都先竞争奇数号筷子，获得后，再去竞争偶数号筷子，最后总会有一位哲学家能获得两根筷子而进餐。
+\MOOCLead{2}{利用 AND 信号量机制解决哲学家进餐问题}
+在哲学家进餐问题中，要求每个哲学家先获得两个临界资源（筷子）后方能进餐，这在本质上就是前面所介绍的AND同步问题，故用AND信号量机制可获得更简捷的解法。
+\par\noindent\colorbox{MOOCTint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\fontsize{9.4bp}{13bp}\selectfont\begin{tabular}{@{}r@{\quad}l}1&semaphore chopstick chopstick[5]=\{1,1,1,1,1\} ;\\2&\quad do \{\\3&\qquad\quad $\cdots$\\4&\qquad //think\\5&\qquad\quad $\cdots$\\6&\qquad Swait(chopstick[(i+1)\%5], chopstick[i]) ;\\7&\qquad\quad $\cdots$\\8&\qquad //eat\\9&\qquad\quad $\cdots$\\10&\qquad Ssignal(chopstick[(i+1)\%5], chopstick[i]) ;\\11&\quad \} while[TRUE] ;\end{tabular}}}\par

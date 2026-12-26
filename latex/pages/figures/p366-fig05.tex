@@ -1,0 +1,11 @@
+\begin{center}\resizebox{.58\linewidth}{!}{\begin{tikzpicture}[x=7mm,y=7mm,font=\small,>=Stealth]
+\foreach\y/\r/\t in{4/Ring 3/用户应用,3/Ring 2/,2/Ring 1/客户机OS}{\node[text=MOOCBlue]at(.6,\y){\r};\node[draw,rounded corners=1mm,fill=white,minimum width=2.2*7mm,minimum height=.65*7mm](u\y)at(3,\y){\t};}
+\node[text=MOOCBlue]at(.6,1){Ring 0};
+\node[draw,rounded corners=1mm,fill=MOOCTint,minimum width=2.2*7mm,minimum height=.65*7mm](u1)at(3,1){VMM};
+\foreach\y in{1.5,2.5,3.5}\draw(-.1,\y)--(4.15,\y);
+\node[draw,rounded corners=4mm,minimum width=4.1*7mm,minimum height=7mm](h)at(2.02,-.07){计算机硬件};
+\draw[->](u2.east) to[out=-35,in=35] (u1.east);\draw[->](u1.east) to[out=-35,in=35] (h.east);
+\draw[->](u4.east)--(7.45,4) .. controls (10.3,4) and (10.3,-.07) .. (7.45,-.07)--(h.east);
+\node[draw,align=center,fill=white,anchor=west]at(4.8,1.35){对内核态请求\\进行二进制翻译};
+\node[draw,align=center,fill=white,anchor=west]at(9.70,3.03){直接执行\\用户态请求};
+\end{tikzpicture}}\end{center}

@@ -1,0 +1,32 @@
+\MOOCPage{62}\fontsize{9.85bp}{14.4bp}\selectfont
+{\par\begingroup\setlength{\fboxsep}{0pt}
+\begin{SaveVerbatim}{moocbodyexcerpt}
+    fwrite(buf, 1, 80, out_file);
+    fclose(out_file);
+}
+\end{SaveVerbatim}
+\noindent\colorbox{MOOCTint}{\parbox{\linewidth}{\fontsize{8.6bp}{12.1bp}\selectfont\UseVerbatim[fontfamily=rm,numbers=left,firstnumber=20,numbersep=6pt,xleftmargin=2em]{moocbodyexcerpt}}}\par\endgroup}
+\MOOCLead{2}{信号}
+使用信号进行通信是一种比较复杂的通信方式，用于通知接收进程有某种事件发生。信号除了可以用于进程间通信外，还可以被进程发送给其自身。Linux除了支持UNIX系统早期信号语义函数signal()外，还支持语义符合可移植操作系统接口（portable operating system interface，POSIX）标准的信号函数sigaction。
+\MOOCLead{3}{消息队列}
+Linux消息队列支持POSIX消息队列和System V消息队列。消息队列用在运行于同一台机器上的进程间通信中，它和管道很相似，是一个在系统内核中用来保存消息的队列，它在系统内核中以消息链表的形式出现。消息链表中节点的结构用msg声明。有足够权限的进程可以向队列中添加消息，被赋予读权限的进程可以读取队列中的消息。消息队列克服了信号承载信息量少、管道只能承载无格式字节流以及缓冲区大小受限等缺点。
+\MOOCLead{4}{共享内存}
+共享内存可以使运行在同一台机器上的进程间通信最快，因为数据无须在不同的进程间进行复制。通常由一个进程在内存中创建一块共享存储区，其余进程对这块存储区进行读/写。得到共享存储区的方式有两种：映射/dev/mem设备和内存映像文件。前一种方式不会给系统带来额外的开销，但在现实中并不常用，因为它控制的将会是实际的物理内存，而在Linux系统下，这只有通过限制Linux系统存取的内存才可以实现，这当然不太实际。常用的方式是通过shmXXX函数族来实现利用共享存储区进行存储。
+
+首先使用shmget()函数获得一个共享存储标识符：
+{\par\begingroup\setlength{\fboxsep}{0pt}
+\begin{SaveVerbatim}{moocbodyexcerpt}
+#include <sys/types.h>
+#include <sys/ipc.h>
+#include <sys/shm.h>
+int shmget(key_t key, int size, int flag);
+\end{SaveVerbatim}
+\noindent\colorbox{MOOCTint}{\parbox{\linewidth}{\fontsize{8.6bp}{12.1bp}\selectfont\UseVerbatim[fontfamily=rm,numbers=left,firstnumber=1,numbersep=6pt,xleftmargin=2em]{moocbodyexcerpt}}}\par\endgroup}
+shmget()函数类似于大家所熟悉的malloc()函数，系统会将其请求分配size大小的内存用作共享存储区。当共享存储区被创建后，其余进程即可通过调用shmat()将其连接到自身的地址空间中：
+\MOOCShaded{void *shmat(int shmid, void *addr, int flag);}
+
+shmid为shmget()函数返回的共享存储标识符，addr和flag参数决定了以什么方式来确定连接的地址，函数的返回值就是该进程数据段所连接的实际地址，进程可以对此地址所对应的内存进行读/写操作。
+
+使用共享存储区来实现进程间通信的注意点是对数据存取的同步，必须确保当一个进程去读取数据时，它所想要的数据已经写好了。通常，信号量会被用于实现对共享存储数据存取的同步，另外，也可通过使用shmctl()函数设置共享存储区的某些标志位（如SHM\_LOCK、SHM\_UNLOCK等）来实现。
+\MOOCLead{5}{信号量}
+信号量是一个计数器，可以用来控制多个进程对共享资源的访问。它常会被作为一种锁机
